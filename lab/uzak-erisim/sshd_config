@@ -1,0 +1,13 @@
+Port 22
+UsePAM yes
+PermitRootLogin no
+Subsystem sftp internal-sftp
+
+# Çalışanlar iki adımla girer: önce parola, sonra kendi anahtarları.
+# Lab'da çok faktörlü doğrulamanın (MFA) yerini bu tutuyor.
+AuthenticationMethods password,publickey
+AuthorizedKeysFile /anahtarlar/%u.pub
+
+# Colonial'daki açık: kullanımdan kalkmış ama kapatılmamış hesap, yalnızca parolayla giriyor.
+Match User eski-vpn
+    AuthenticationMethods password

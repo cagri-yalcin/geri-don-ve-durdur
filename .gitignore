@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+# Lab her çalıştığında yeniden oluşur; teslim edilecek kayıtlar kayitlar/ klasörüne kopyalanır
+lab/loglar/*
+!lab/loglar/.gitkeep
+# Kişisel çalışma notları ve alarm çıktıları teslim edilmez
+notlar/
+/alarmlar.jsonl

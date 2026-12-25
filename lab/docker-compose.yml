@@ -1,0 +1,71 @@
+# Geri Dön ve Durdur: Olay 5, Colonial Pipeline (2021) lab'ı
+#
+#   docker compose up -d --build
+#
+# Üç ağın üçü de "internal": konteynerlerin internete çıkış yolu yoktur.
+# IP adresleri belgeler için ayrılmış bloklardan seçildi (RFC 5737), kimseye ait değildir.
+name: geri-don-lab
+
+services:
+  log-sunucu:
+    build: { context: ., target: log-sunucu }
+    networks:
+      ofis: { ipv4_address: 10.20.0.10 }
+    volumes:
+      - ./loglar:/loglar
+
+  uzak-erisim:
+    build: { context: ., target: uzak-erisim }
+    hostname: uzak-erisim
+    depends_on: [log-sunucu]
+    networks:
+      ofis: { ipv4_address: 10.20.0.20 }
+      ev: { ipv4_address: 198.51.100.10 }
+      dis: { ipv4_address: 203.0.113.10 }
+    volumes:
+      - anahtarlar:/anahtarlar
+
+  # Sunucunun gördüğü SSH trafiğini kaydeder (pcap)
+  trafik:
+    build: { context: ., target: log-sunucu }
+    depends_on: [uzak-erisim]
+    network_mode: "service:uzak-erisim"
+    command: sh -c "exec tcpdump -i any -U -w - tcp port 22 > /loglar/trafik.pcap"
+    volumes:
+      - ./loglar:/loglar
+
+  # Evinden bağlanan çalışan
+  calisan:
+    build: { context: ., target: istemci }
+    hostname: calisan
+    depends_on: [uzak-erisim]
+    networks:
+      ev: { ipv4_address: 198.51.100.24 }
+    volumes:
+      - anahtarlar:/anahtarlar:ro
+      - ./istemci:/istemci:ro
+      - ./hesaplar.txt:/hesaplar.txt:ro
+
+  # Saldırganın bilgisayarı: ne parola listesini ne anahtarları görür
+  saldirgan:
+    build: { context: ., target: istemci }
+    hostname: saldirgan
+    depends_on: [uzak-erisim]
+    networks:
+      dis: { ipv4_address: 203.0.113.66 }
+    volumes:
+      - ./istemci/saldiri.sh:/istemci/saldiri.sh:ro
+
+networks:
+  ofis:
+    internal: true
+    ipam: { config: [{ subnet: 10.20.0.0/24 }] }
+  ev:
+    internal: true
+    ipam: { config: [{ subnet: 198.51.100.0/24 }] }
+  dis:
+    internal: true
+    ipam: { config: [{ subnet: 203.0.113.0/24 }] }
+
+volumes:
+  anahtarlar:

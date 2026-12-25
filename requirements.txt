@@ -1,0 +1,2 @@
+# Aracın kendisi ek kütüphane istemez; yalnızca testler için
+pytest>=8

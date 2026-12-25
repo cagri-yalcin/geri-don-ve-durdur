@@ -1,0 +1,786 @@
+2026-12-01T03:05:53.558075+03:00 uzak-erisim sshd[7711]: Failed password for invalid user oracle from 198.18.219.53 port 39064 ssh2
+2026-12-01T08:15:21.679411+03:00 uzak-erisim sshd[13390]: Failed password for invalid user oracle from 198.18.214.164 port 41271 ssh2
+2026-12-01T08:26:20.270861+03:00 uzak-erisim sshd[22904]: Partial password for fatma from 10.20.0.37 port 41965 ssh2
+2026-12-01T08:26:21.421558+03:00 uzak-erisim sshd[5988]: Accepted publickey for fatma from 10.20.0.37 port 41965 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-01T09:21:39.514862+03:00 uzak-erisim sshd[31615]: Failed password for nobetci from 10.20.0.40 port 39485 ssh2
+2026-12-01T09:21:40.520580+03:00 uzak-erisim sshd[22839]: Failed password for nobetci from 10.20.0.40 port 59354 ssh2
+2026-12-01T09:22:03.751301+03:00 uzak-erisim sshd[8462]: Partial password for nobetci from 10.20.0.40 port 46874 ssh2
+2026-12-01T09:22:04.957208+03:00 uzak-erisim sshd[18365]: Accepted publickey for nobetci from 10.20.0.40 port 46874 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-01T10:01:22.634697+03:00 uzak-erisim sshd[26267]: Failed password for invalid user postgres from 198.18.158.72 port 49437 ssh2
+2026-12-01T11:27:53.409366+03:00 uzak-erisim sshd[26916]: Failed password for burak from 198.51.100.112 port 33503 ssh2
+2026-12-01T11:28:11.524710+03:00 uzak-erisim sshd[9930]: Partial password for burak from 198.51.100.112 port 52747 ssh2
+2026-12-01T11:28:12.834837+03:00 uzak-erisim sshd[31607]: Accepted publickey for burak from 198.51.100.112 port 52747 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-01T13:20:10.911433+03:00 uzak-erisim sshd[13641]: Partial password for ayse from 10.20.0.31 port 58712 ssh2
+2026-12-01T13:20:11.454436+03:00 uzak-erisim sshd[18376]: Accepted publickey for ayse from 10.20.0.31 port 58712 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-01T13:40:51.661771+03:00 uzak-erisim sshd[23833]: Partial password for selin from 198.51.100.199 port 52687 ssh2
+2026-12-01T13:40:52.154968+03:00 uzak-erisim sshd[28671]: Accepted publickey for selin from 198.51.100.199 port 52687 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-01T14:06:56.191302+03:00 uzak-erisim sshd[28128]: Partial password for yusuf from 198.51.100.210 port 41973 ssh2
+2026-12-01T14:06:57.423284+03:00 uzak-erisim sshd[21585]: Accepted publickey for yusuf from 198.51.100.210 port 41973 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-01T14:34:50.371240+03:00 uzak-erisim sshd[21047]: Partial password for nobetci from 10.20.0.40 port 42684 ssh2
+2026-12-01T14:34:51.983110+03:00 uzak-erisim sshd[26521]: Accepted publickey for nobetci from 10.20.0.40 port 42684 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-01T14:59:33.982462+03:00 uzak-erisim sshd[21282]: Failed password for zeynep from 10.20.0.33 port 33017 ssh2
+2026-12-01T14:59:53.146877+03:00 uzak-erisim sshd[9926]: Partial password for zeynep from 10.20.0.33 port 59372 ssh2
+2026-12-01T14:59:54.382748+03:00 uzak-erisim sshd[1801]: Accepted publickey for zeynep from 10.20.0.33 port 59372 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-01T15:45:43.114380+03:00 uzak-erisim sshd[31766]: Partial password for can from 198.51.100.61 port 39903 ssh2
+2026-12-01T15:45:44.873489+03:00 uzak-erisim sshd[17341]: Accepted publickey for can from 198.51.100.61 port 39903 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-01T16:28:05.213608+03:00 uzak-erisim sshd[539]: Partial password for zeynep from 10.20.0.33 port 52083 ssh2
+2026-12-01T16:28:06.413061+03:00 uzak-erisim sshd[8559]: Accepted publickey for zeynep from 10.20.0.33 port 52083 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-01T16:53:13.123628+03:00 uzak-erisim sshd[27563]: Partial password for hakan from 192.0.2.23 port 39287 ssh2
+2026-12-01T16:53:14.412044+03:00 uzak-erisim sshd[2977]: Accepted publickey for hakan from 192.0.2.23 port 39287 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-01T17:16:27.966067+03:00 uzak-erisim sshd[18548]: Partial password for mehmet from 192.0.2.88 port 55031 ssh2
+2026-12-01T17:16:28.252148+03:00 uzak-erisim sshd[25940]: Accepted publickey for mehmet from 192.0.2.88 port 55031 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-01T17:19:54.534925+03:00 uzak-erisim sshd[9051]: Partial password for deniz from 198.51.100.73 port 60617 ssh2
+2026-12-01T17:19:55.464499+03:00 uzak-erisim sshd[4140]: Accepted publickey for deniz from 198.51.100.73 port 60617 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-01T17:49:05.831982+03:00 uzak-erisim sshd[28106]: Failed password for nobetci from 198.51.100.90 port 51129 ssh2
+2026-12-01T17:49:23.947467+03:00 uzak-erisim sshd[13813]: Partial password for nobetci from 198.51.100.90 port 51332 ssh2
+2026-12-01T17:49:24.689668+03:00 uzak-erisim sshd[1859]: Accepted publickey for nobetci from 198.51.100.90 port 51332 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-01T18:01:09.669350+03:00 uzak-erisim sshd[17595]: Partial password for deniz from 198.51.100.73 port 38805 ssh2
+2026-12-01T18:01:10.009003+03:00 uzak-erisim sshd[20573]: Accepted publickey for deniz from 198.51.100.73 port 38805 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-01T18:36:35.116732+03:00 uzak-erisim sshd[4602]: Failed password for mehmet from 192.0.2.17 port 41998 ssh2
+2026-12-01T18:36:50.782270+03:00 uzak-erisim sshd[27719]: Failed password for mehmet from 192.0.2.17 port 42067 ssh2
+2026-12-01T18:37:05.022775+03:00 uzak-erisim sshd[22765]: Partial password for mehmet from 192.0.2.17 port 56342 ssh2
+2026-12-01T18:37:06.196841+03:00 uzak-erisim sshd[14116]: Accepted publickey for mehmet from 192.0.2.17 port 56342 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-01T19:01:44.325651+03:00 uzak-erisim sshd[15868]: Partial password for selin from 198.51.100.199 port 37319 ssh2
+2026-12-01T19:01:45.695217+03:00 uzak-erisim sshd[9906]: Accepted publickey for selin from 198.51.100.199 port 37319 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-01T21:55:15.810922+03:00 uzak-erisim sshd[17035]: Failed password for root from 198.18.198.160 port 59659 ssh2
+2026-12-01T22:03:49.476150+03:00 uzak-erisim sshd[4060]: Failed password for invalid user admin from 198.18.4.142 port 52677 ssh2
+2026-12-02T06:23:54.090358+03:00 uzak-erisim sshd[23051]: Failed password for invalid user postgres from 198.18.58.40 port 33163 ssh2
+2026-12-02T07:22:38.907049+03:00 uzak-erisim sshd[2348]: Failed password for invalid user oracle from 198.18.229.231 port 36635 ssh2
+2026-12-02T08:43:13.094631+03:00 uzak-erisim sshd[12794]: Failed password for invalid user oracle from 198.18.150.205 port 39868 ssh2
+2026-12-02T09:11:31.844414+03:00 uzak-erisim sshd[12848]: Partial password for hakan from 192.0.2.23 port 46375 ssh2
+2026-12-02T09:11:32.090822+03:00 uzak-erisim sshd[31439]: Accepted publickey for hakan from 192.0.2.23 port 46375 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-02T09:23:36.163604+03:00 uzak-erisim sshd[26060]: Failed password for burak from 198.51.100.112 port 39828 ssh2
+2026-12-02T09:23:36.971695+03:00 uzak-erisim sshd[15207]: Failed password for burak from 198.51.100.112 port 34115 ssh2
+2026-12-02T09:24:00.793888+03:00 uzak-erisim sshd[21453]: Failed password for burak from 198.51.100.112 port 33965 ssh2
+2026-12-02T09:24:16.420150+03:00 uzak-erisim sshd[16244]: Failed password for burak from 198.51.100.112 port 58446 ssh2
+2026-12-02T09:24:36.329119+03:00 uzak-erisim sshd[1613]: Partial password for burak from 198.51.100.112 port 54168 ssh2
+2026-12-02T09:24:37.263269+03:00 uzak-erisim sshd[5104]: Accepted publickey for burak from 198.51.100.112 port 54168 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-02T09:43:53.556289+03:00 uzak-erisim sshd[26512]: Partial password for zeynep from 198.51.100.77 port 55126 ssh2
+2026-12-02T09:43:54.672946+03:00 uzak-erisim sshd[6759]: Accepted publickey for zeynep from 198.51.100.77 port 55126 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-02T09:59:19.167206+03:00 uzak-erisim sshd[5548]: Failed password for invalid user git from 198.18.105.153 port 57566 ssh2
+2026-12-02T11:05:27.671471+03:00 uzak-erisim sshd[7968]: Partial password for ayse from 198.51.100.24 port 48753 ssh2
+2026-12-02T11:05:28.173370+03:00 uzak-erisim sshd[26786]: Accepted publickey for ayse from 198.51.100.24 port 48753 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-02T11:10:31.243048+03:00 uzak-erisim sshd[22851]: Failed password for ayse from 10.20.0.31 port 44351 ssh2
+2026-12-02T11:10:40.351114+03:00 uzak-erisim sshd[21453]: Failed password for ayse from 10.20.0.31 port 37282 ssh2
+2026-12-02T11:11:05.295879+03:00 uzak-erisim sshd[17855]: Partial password for ayse from 10.20.0.31 port 35214 ssh2
+2026-12-02T11:11:06.139994+03:00 uzak-erisim sshd[12815]: Accepted publickey for ayse from 10.20.0.31 port 35214 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-02T11:31:19.428224+03:00 uzak-erisim sshd[1926]: Partial password for mehmet from 192.0.2.88 port 37629 ssh2
+2026-12-02T11:31:20.218839+03:00 uzak-erisim sshd[7774]: Accepted publickey for mehmet from 192.0.2.88 port 37629 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-02T12:40:58.538152+03:00 uzak-erisim sshd[21135]: Partial password for deniz from 198.51.100.73 port 56743 ssh2
+2026-12-02T12:40:59.033967+03:00 uzak-erisim sshd[6091]: Accepted publickey for deniz from 198.51.100.73 port 56743 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-02T12:41:25.981388+03:00 uzak-erisim sshd[24167]: Partial password for fatma from 198.51.100.155 port 47699 ssh2
+2026-12-02T12:41:26.463373+03:00 uzak-erisim sshd[17849]: Accepted publickey for fatma from 198.51.100.155 port 47699 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-02T13:37:50.495384+03:00 uzak-erisim sshd[17029]: Failed password for nobetci from 198.51.100.90 port 45891 ssh2
+2026-12-02T13:37:52.234632+03:00 uzak-erisim sshd[16936]: Failed password for nobetci from 198.51.100.90 port 56422 ssh2
+2026-12-02T13:38:08.001522+03:00 uzak-erisim sshd[27071]: Partial password for nobetci from 198.51.100.90 port 58328 ssh2
+2026-12-02T13:38:09.698806+03:00 uzak-erisim sshd[18029]: Accepted publickey for nobetci from 198.51.100.90 port 58328 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-02T14:45:19.610276+03:00 uzak-erisim sshd[21725]: Partial password for zeynep from 10.20.0.33 port 58138 ssh2
+2026-12-02T14:45:20.409314+03:00 uzak-erisim sshd[23914]: Accepted publickey for zeynep from 10.20.0.33 port 58138 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-02T15:49:02.303229+03:00 uzak-erisim sshd[14918]: Partial password for mehmet from 198.51.100.40 port 42022 ssh2
+2026-12-02T15:49:03.517890+03:00 uzak-erisim sshd[7882]: Accepted publickey for mehmet from 198.51.100.40 port 42022 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-02T16:02:22.571163+03:00 uzak-erisim sshd[16851]: Partial password for yusuf from 198.51.100.210 port 46884 ssh2
+2026-12-02T16:02:23.848389+03:00 uzak-erisim sshd[15381]: Accepted publickey for yusuf from 198.51.100.210 port 46884 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-02T16:08:20.239565+03:00 uzak-erisim sshd[29654]: Partial password for selin from 198.51.100.199 port 58359 ssh2
+2026-12-02T16:08:21.545102+03:00 uzak-erisim sshd[26730]: Accepted publickey for selin from 198.51.100.199 port 58359 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-02T16:19:39.683519+03:00 uzak-erisim sshd[23341]: Partial password for burak from 198.51.100.112 port 45810 ssh2
+2026-12-02T16:19:40.179588+03:00 uzak-erisim sshd[28010]: Accepted publickey for burak from 198.51.100.112 port 45810 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-02T16:24:01.921325+03:00 uzak-erisim sshd[29030]: Partial password for burak from 198.51.100.112 port 45537 ssh2
+2026-12-02T16:24:02.030602+03:00 uzak-erisim sshd[19273]: Accepted publickey for burak from 198.51.100.112 port 45537 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-02T16:46:24.484943+03:00 uzak-erisim sshd[27743]: Partial password for can from 10.20.0.36 port 57710 ssh2
+2026-12-02T16:46:25.279561+03:00 uzak-erisim sshd[10240]: Accepted publickey for can from 10.20.0.36 port 57710 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-02T17:04:25.383734+03:00 uzak-erisim sshd[14740]: Failed password for invalid user ubuntu from 198.18.10.237 port 45173 ssh2
+2026-12-02T22:05:33.974482+03:00 uzak-erisim sshd[4538]: Partial password for nobetci from 198.51.100.90 port 37592 ssh2
+2026-12-02T22:05:34.485711+03:00 uzak-erisim sshd[8364]: Accepted publickey for nobetci from 198.51.100.90 port 37592 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-02T23:45:09.876761+03:00 uzak-erisim sshd[20635]: Failed password for invalid user test from 198.18.51.9 port 55631 ssh2
+2026-12-03T01:47:17.969351+03:00 uzak-erisim sshd[19579]: Failed password for invalid user oracle from 198.18.224.201 port 44973 ssh2
+2026-12-03T01:51:04.235751+03:00 uzak-erisim sshd[10498]: Failed password for root from 198.18.90.209 port 48213 ssh2
+2026-12-03T02:57:59.678655+03:00 uzak-erisim sshd[21934]: Failed password for invalid user ubuntu from 198.18.0.152 port 57169 ssh2
+2026-12-03T06:18:08.146979+03:00 uzak-erisim sshd[22161]: Partial password for nobetci from 10.20.0.40 port 58294 ssh2
+2026-12-03T06:18:09.338568+03:00 uzak-erisim sshd[25924]: Accepted publickey for nobetci from 10.20.0.40 port 58294 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-03T08:08:55.235580+03:00 uzak-erisim sshd[11218]: Partial password for mehmet from 192.0.2.17 port 49084 ssh2
+2026-12-03T08:08:56.025317+03:00 uzak-erisim sshd[8419]: Accepted publickey for mehmet from 192.0.2.17 port 49084 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-03T08:19:13.410283+03:00 uzak-erisim sshd[3701]: Failed password for invalid user oracle from 198.18.46.17 port 57371 ssh2
+2026-12-03T09:28:30.732096+03:00 uzak-erisim sshd[2397]: Failed password for invalid user oracle from 198.18.193.10 port 39662 ssh2
+2026-12-03T09:45:56.888151+03:00 uzak-erisim sshd[25146]: Partial password for burak from 198.51.100.112 port 54473 ssh2
+2026-12-03T09:45:57.450046+03:00 uzak-erisim sshd[8056]: Accepted publickey for burak from 198.51.100.112 port 54473 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-03T10:34:33.599658+03:00 uzak-erisim sshd[11572]: Partial password for zeynep from 10.20.0.33 port 53937 ssh2
+2026-12-03T10:34:34.414137+03:00 uzak-erisim sshd[28002]: Accepted publickey for zeynep from 10.20.0.33 port 53937 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-03T10:44:45.937707+03:00 uzak-erisim sshd[23524]: Failed password for fatma from 10.20.0.37 port 45687 ssh2
+2026-12-03T10:45:04.829260+03:00 uzak-erisim sshd[22579]: Partial password for fatma from 10.20.0.37 port 49064 ssh2
+2026-12-03T10:45:05.745470+03:00 uzak-erisim sshd[31086]: Accepted publickey for fatma from 10.20.0.37 port 49064 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-03T10:46:12.422734+03:00 uzak-erisim sshd[24248]: Failed password for invalid user user from 198.18.254.110 port 47176 ssh2
+2026-12-03T11:24:02.000068+03:00 uzak-erisim sshd[3075]: Failed password for elif from 198.51.100.140 port 46614 ssh2
+2026-12-03T11:24:12.045703+03:00 uzak-erisim sshd[11556]: Failed password for elif from 198.51.100.140 port 33360 ssh2
+2026-12-03T11:24:20.710342+03:00 uzak-erisim sshd[28607]: Partial password for elif from 198.51.100.140 port 58579 ssh2
+2026-12-03T11:24:21.033464+03:00 uzak-erisim sshd[28990]: Accepted publickey for elif from 198.51.100.140 port 58579 ssh2: ED25519 SHA256:CKXfhUqYPIVzWWKFV15i90uWnvT9hHmQXjDCWZi2VEZ
+2026-12-03T11:52:54.338426+03:00 uzak-erisim sshd[23542]: Failed password for invalid user admin from 198.18.237.118 port 45398 ssh2
+2026-12-03T11:58:35.738952+03:00 uzak-erisim sshd[4662]: Failed password for invalid user test from 198.18.174.198 port 46101 ssh2
+2026-12-03T13:35:37.084971+03:00 uzak-erisim sshd[7481]: Partial password for burak from 198.51.100.112 port 47224 ssh2
+2026-12-03T13:35:38.322280+03:00 uzak-erisim sshd[24781]: Accepted publickey for burak from 198.51.100.112 port 47224 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-03T14:25:37.702268+03:00 uzak-erisim sshd[10558]: Partial password for hakan from 192.0.2.23 port 50730 ssh2
+2026-12-03T14:25:38.568788+03:00 uzak-erisim sshd[5369]: Accepted publickey for hakan from 192.0.2.23 port 50730 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-03T14:33:59.962772+03:00 uzak-erisim sshd[31334]: Failed password for deniz from 198.51.100.73 port 56588 ssh2
+2026-12-03T14:34:09.460506+03:00 uzak-erisim sshd[27253]: Partial password for deniz from 198.51.100.73 port 59377 ssh2
+2026-12-03T14:34:10.026878+03:00 uzak-erisim sshd[16977]: Accepted publickey for deniz from 198.51.100.73 port 59377 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-03T14:40:27.158370+03:00 uzak-erisim sshd[28044]: Failed password for invalid user oracle from 198.18.15.86 port 60414 ssh2
+2026-12-03T15:18:39.950686+03:00 uzak-erisim sshd[18302]: Partial password for mehmet from 192.0.2.17 port 37054 ssh2
+2026-12-03T15:18:40.737802+03:00 uzak-erisim sshd[4422]: Accepted publickey for mehmet from 192.0.2.17 port 37054 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-03T15:25:42.918804+03:00 uzak-erisim sshd[20920]: Partial password for selin from 198.51.100.199 port 52569 ssh2
+2026-12-03T15:25:43.139115+03:00 uzak-erisim sshd[4502]: Accepted publickey for selin from 198.51.100.199 port 52569 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-03T15:32:39.854289+03:00 uzak-erisim sshd[30486]: Partial password for ayse from 198.51.100.24 port 44478 ssh2
+2026-12-03T15:32:40.537390+03:00 uzak-erisim sshd[7007]: Accepted publickey for ayse from 198.51.100.24 port 44478 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-03T15:55:43.239504+03:00 uzak-erisim sshd[16945]: Partial password for zeynep from 10.20.0.33 port 34973 ssh2
+2026-12-03T15:55:44.329263+03:00 uzak-erisim sshd[18575]: Accepted publickey for zeynep from 10.20.0.33 port 34973 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-03T16:11:24.023938+03:00 uzak-erisim sshd[1268]: Partial password for can from 198.51.100.61 port 38966 ssh2
+2026-12-03T16:11:25.828998+03:00 uzak-erisim sshd[1889]: Accepted publickey for can from 198.51.100.61 port 38966 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-03T16:32:04.642974+03:00 uzak-erisim sshd[7666]: Partial password for yusuf from 198.51.100.210 port 41187 ssh2
+2026-12-03T16:32:05.382201+03:00 uzak-erisim sshd[18968]: Accepted publickey for yusuf from 198.51.100.210 port 41187 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-03T16:39:55.897586+03:00 uzak-erisim sshd[29024]: Failed password for invalid user test from 198.18.3.65 port 40612 ssh2
+2026-12-03T16:55:03.565867+03:00 uzak-erisim sshd[1308]: Partial password for hakan from 198.51.100.181 port 51338 ssh2
+2026-12-03T16:55:04.017630+03:00 uzak-erisim sshd[12769]: Accepted publickey for hakan from 198.51.100.181 port 51338 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-03T17:51:30.129738+03:00 uzak-erisim sshd[17706]: Failed password for invalid user user from 198.18.228.92 port 44393 ssh2
+2026-12-03T18:47:26.947134+03:00 uzak-erisim sshd[26397]: Partial password for nobetci from 198.51.100.90 port 38588 ssh2
+2026-12-03T18:47:27.033527+03:00 uzak-erisim sshd[25408]: Accepted publickey for nobetci from 198.51.100.90 port 38588 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-03T20:10:54.646921+03:00 uzak-erisim sshd[17814]: Failed password for invalid user ubuntu from 198.18.91.126 port 37687 ssh2
+2026-12-03T22:40:51.780048+03:00 uzak-erisim sshd[18436]: Failed password for invalid user postgres from 198.18.238.56 port 44367 ssh2
+2026-12-03T22:47:11.572752+03:00 uzak-erisim sshd[11472]: Failed password for invalid user ubuntu from 198.18.3.38 port 36613 ssh2
+2026-12-04T00:31:01.584729+03:00 uzak-erisim sshd[19004]: Partial password for nobetci from 10.20.0.40 port 42318 ssh2
+2026-12-04T00:31:02.163137+03:00 uzak-erisim sshd[790]: Accepted publickey for nobetci from 10.20.0.40 port 42318 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-04T02:51:43.114320+03:00 uzak-erisim sshd[8417]: Failed password for invalid user admin from 198.18.29.210 port 35975 ssh2
+2026-12-04T09:30:39.675296+03:00 uzak-erisim sshd[5196]: Failed password for invalid user admin from 198.18.168.198 port 34995 ssh2
+2026-12-04T09:45:03.599644+03:00 uzak-erisim sshd[4783]: Partial password for ayse from 10.20.0.31 port 46287 ssh2
+2026-12-04T09:45:04.509103+03:00 uzak-erisim sshd[2327]: Accepted publickey for ayse from 10.20.0.31 port 46287 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-04T09:58:15.191243+03:00 uzak-erisim sshd[25775]: Partial password for fatma from 10.20.0.37 port 45296 ssh2
+2026-12-04T09:58:16.158117+03:00 uzak-erisim sshd[16991]: Accepted publickey for fatma from 10.20.0.37 port 45296 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-04T10:13:21.506930+03:00 uzak-erisim sshd[30384]: Partial password for hakan from 198.51.100.181 port 39681 ssh2
+2026-12-04T10:13:22.528145+03:00 uzak-erisim sshd[21820]: Accepted publickey for hakan from 198.51.100.181 port 39681 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-04T10:36:46.815255+03:00 uzak-erisim sshd[14929]: Failed password for invalid user postgres from 198.18.116.57 port 39877 ssh2
+2026-12-04T11:00:27.138783+03:00 uzak-erisim sshd[8999]: Partial password for ayse from 198.51.100.24 port 58555 ssh2
+2026-12-04T11:00:28.687490+03:00 uzak-erisim sshd[21718]: Accepted publickey for ayse from 198.51.100.24 port 58555 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-04T11:32:53.499298+03:00 uzak-erisim sshd[13508]: Partial password for yusuf from 10.20.0.39 port 58134 ssh2
+2026-12-04T11:32:54.637628+03:00 uzak-erisim sshd[9238]: Accepted publickey for yusuf from 10.20.0.39 port 58134 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-04T12:54:44.206652+03:00 uzak-erisim sshd[8633]: Failed password for invalid user oracle from 198.18.126.207 port 35015 ssh2
+2026-12-04T13:03:25.899704+03:00 uzak-erisim sshd[14811]: Failed password for zeynep from 198.51.100.77 port 32855 ssh2
+2026-12-04T13:03:52.518264+03:00 uzak-erisim sshd[9233]: Failed password for zeynep from 198.51.100.77 port 36290 ssh2
+2026-12-04T13:04:19.058022+03:00 uzak-erisim sshd[13636]: Failed password for zeynep from 198.51.100.77 port 42753 ssh2
+2026-12-04T13:04:40.651790+03:00 uzak-erisim sshd[18366]: Partial password for zeynep from 198.51.100.77 port 56667 ssh2
+2026-12-04T13:04:41.043028+03:00 uzak-erisim sshd[7695]: Accepted publickey for zeynep from 198.51.100.77 port 56667 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-04T13:47:32.077944+03:00 uzak-erisim sshd[30247]: Partial password for hakan from 192.0.2.23 port 50684 ssh2
+2026-12-04T13:47:33.822410+03:00 uzak-erisim sshd[8913]: Accepted publickey for hakan from 192.0.2.23 port 50684 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-04T14:22:35.505494+03:00 uzak-erisim sshd[7686]: Failed password for deniz from 198.51.100.73 port 40192 ssh2
+2026-12-04T14:22:43.314554+03:00 uzak-erisim sshd[10542]: Failed password for deniz from 198.51.100.73 port 43699 ssh2
+2026-12-04T14:23:07.735233+03:00 uzak-erisim sshd[27011]: Partial password for deniz from 198.51.100.73 port 57190 ssh2
+2026-12-04T14:23:08.908368+03:00 uzak-erisim sshd[28536]: Accepted publickey for deniz from 198.51.100.73 port 57190 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-04T15:25:22.700019+03:00 uzak-erisim sshd[23841]: Partial password for can from 10.20.0.36 port 43544 ssh2
+2026-12-04T15:25:23.215363+03:00 uzak-erisim sshd[23640]: Accepted publickey for can from 10.20.0.36 port 43544 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-04T15:26:26.755256+03:00 uzak-erisim sshd[2165]: Partial password for selin from 198.51.100.199 port 54077 ssh2
+2026-12-04T15:26:27.986835+03:00 uzak-erisim sshd[3984]: Accepted publickey for selin from 198.51.100.199 port 54077 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-04T15:44:09.715108+03:00 uzak-erisim sshd[28106]: Partial password for zeynep from 10.20.0.33 port 37952 ssh2
+2026-12-04T15:44:10.059325+03:00 uzak-erisim sshd[27774]: Accepted publickey for zeynep from 10.20.0.33 port 37952 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-04T16:40:51.519697+03:00 uzak-erisim sshd[21516]: Partial password for burak from 198.51.100.112 port 33088 ssh2
+2026-12-04T16:40:52.120816+03:00 uzak-erisim sshd[30000]: Accepted publickey for burak from 198.51.100.112 port 33088 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-04T16:44:10.060074+03:00 uzak-erisim sshd[26707]: Partial password for fatma from 10.20.0.37 port 47575 ssh2
+2026-12-04T16:44:11.189602+03:00 uzak-erisim sshd[26584]: Accepted publickey for fatma from 10.20.0.37 port 47575 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-04T16:58:43.438044+03:00 uzak-erisim sshd[23704]: Partial password for mehmet from 192.0.2.17 port 58198 ssh2
+2026-12-04T16:58:44.267592+03:00 uzak-erisim sshd[25341]: Accepted publickey for mehmet from 192.0.2.17 port 58198 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-04T17:00:11.817952+03:00 uzak-erisim sshd[28283]: Partial password for mehmet from 192.0.2.88 port 40555 ssh2
+2026-12-04T17:00:12.451156+03:00 uzak-erisim sshd[25914]: Accepted publickey for mehmet from 192.0.2.88 port 40555 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-04T18:02:53.573128+03:00 uzak-erisim sshd[28142]: Failed password for invalid user postgres from 198.18.253.217 port 43471 ssh2
+2026-12-04T19:04:15.210724+03:00 uzak-erisim sshd[27836]: Partial password for nobetci from 10.20.0.40 port 59629 ssh2
+2026-12-04T19:04:16.327992+03:00 uzak-erisim sshd[8664]: Accepted publickey for nobetci from 10.20.0.40 port 59629 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-04T19:31:03.630803+03:00 uzak-erisim sshd[26246]: Failed password for invalid user user from 198.18.50.108 port 38862 ssh2
+2026-12-04T23:28:28.664339+03:00 uzak-erisim sshd[4671]: Partial password for nobetci from 198.51.100.90 port 52334 ssh2
+2026-12-04T23:28:29.345226+03:00 uzak-erisim sshd[3610]: Accepted publickey for nobetci from 198.51.100.90 port 52334 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-05T03:11:28.432397+03:00 uzak-erisim sshd[21751]: Failed password for invalid user oracle from 198.18.242.190 port 52116 ssh2
+2026-12-05T04:26:47.135659+03:00 uzak-erisim sshd[24368]: Failed password for root from 198.18.197.234 port 56471 ssh2
+2026-12-05T04:45:06.433165+03:00 uzak-erisim sshd[2326]: Partial password for nobetci from 198.51.100.90 port 60121 ssh2
+2026-12-05T04:45:07.595936+03:00 uzak-erisim sshd[20092]: Accepted publickey for nobetci from 198.51.100.90 port 60121 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-05T08:12:53.641973+03:00 uzak-erisim sshd[23223]: Failed password for invalid user ubuntu from 198.18.4.139 port 45129 ssh2
+2026-12-05T09:07:39.606673+03:00 uzak-erisim sshd[14964]: Partial password for hakan from 198.51.100.181 port 37633 ssh2
+2026-12-05T09:07:40.148132+03:00 uzak-erisim sshd[13320]: Accepted publickey for hakan from 198.51.100.181 port 37633 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-05T09:23:26.749965+03:00 uzak-erisim sshd[11307]: Partial password for hakan from 192.0.2.23 port 53817 ssh2
+2026-12-05T09:23:27.032711+03:00 uzak-erisim sshd[22856]: Accepted publickey for hakan from 192.0.2.23 port 53817 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-05T09:50:29.167189+03:00 uzak-erisim sshd[27481]: Partial password for mehmet from 192.0.2.17 port 55310 ssh2
+2026-12-05T09:50:30.355755+03:00 uzak-erisim sshd[25849]: Accepted publickey for mehmet from 192.0.2.17 port 55310 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-05T10:17:56.290574+03:00 uzak-erisim sshd[285]: Failed password for invalid user git from 198.18.216.35 port 58558 ssh2
+2026-12-05T10:56:57.167705+03:00 uzak-erisim sshd[10182]: Failed password for invalid user test from 198.18.183.52 port 54566 ssh2
+2026-12-05T11:10:44.100898+03:00 uzak-erisim sshd[22287]: Failed password for invalid user oracle from 198.18.100.253 port 37131 ssh2
+2026-12-05T11:24:09.152968+03:00 uzak-erisim sshd[27028]: Partial password for nobetci from 198.51.100.90 port 43245 ssh2
+2026-12-05T11:24:10.061900+03:00 uzak-erisim sshd[24881]: Accepted publickey for nobetci from 198.51.100.90 port 43245 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-05T11:34:54.094501+03:00 uzak-erisim sshd[31092]: Failed password for invalid user test from 198.18.142.214 port 45553 ssh2
+2026-12-05T12:42:34.551318+03:00 uzak-erisim sshd[10422]: Partial password for mehmet from 192.0.2.17 port 46947 ssh2
+2026-12-05T12:42:35.865270+03:00 uzak-erisim sshd[27628]: Accepted publickey for mehmet from 192.0.2.17 port 46947 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-05T23:36:59.212879+03:00 uzak-erisim sshd[2366]: Partial password for nobetci from 10.20.0.40 port 56255 ssh2
+2026-12-05T23:37:00.750678+03:00 uzak-erisim sshd[23575]: Accepted publickey for nobetci from 10.20.0.40 port 56255 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-06T00:16:01.428412+03:00 uzak-erisim sshd[19375]: Failed password for invalid user ubuntu from 198.18.239.198 port 38375 ssh2
+2026-12-06T00:19:51.188163+03:00 uzak-erisim sshd[9239]: Failed password for invalid user admin from 198.18.162.27 port 47703 ssh2
+2026-12-06T01:10:25.358556+03:00 uzak-erisim sshd[12848]: Failed password for nobetci from 10.20.0.40 port 60885 ssh2
+2026-12-06T01:10:46.867434+03:00 uzak-erisim sshd[31192]: Partial password for nobetci from 10.20.0.40 port 39218 ssh2
+2026-12-06T01:10:47.693496+03:00 uzak-erisim sshd[24334]: Accepted publickey for nobetci from 10.20.0.40 port 39218 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-06T02:48:02.163045+03:00 uzak-erisim sshd[29465]: Failed password for invalid user postgres from 198.18.197.252 port 50290 ssh2
+2026-12-06T03:01:05.794400+03:00 uzak-erisim sshd[14050]: Failed password for invalid user git from 198.18.31.239 port 39941 ssh2
+2026-12-06T08:33:56.033684+03:00 uzak-erisim sshd[1534]: Failed password for invalid user git from 198.18.170.216 port 48390 ssh2
+2026-12-06T09:44:08.794092+03:00 uzak-erisim sshd[17847]: Failed password for invalid user admin from 198.18.121.254 port 50119 ssh2
+2026-12-06T16:09:28.712989+03:00 uzak-erisim sshd[21525]: Failed password for invalid user ubuntu from 198.18.195.9 port 46877 ssh2
+2026-12-06T16:21:26.770089+03:00 uzak-erisim sshd[30058]: Failed password for invalid user ubuntu from 198.18.251.224 port 54888 ssh2
+2026-12-06T18:28:40.703095+03:00 uzak-erisim sshd[17077]: Failed password for invalid user test from 198.18.236.227 port 41687 ssh2
+2026-12-06T19:53:17.874213+03:00 uzak-erisim sshd[20421]: Failed password for invalid user admin from 198.18.118.89 port 49114 ssh2
+2026-12-06T20:13:23.539099+03:00 uzak-erisim sshd[27357]: Failed password for nobetci from 10.20.0.40 port 50573 ssh2
+2026-12-06T20:13:48.694175+03:00 uzak-erisim sshd[24545]: Failed password for nobetci from 10.20.0.40 port 53427 ssh2
+2026-12-06T20:14:03.647996+03:00 uzak-erisim sshd[19778]: Partial password for nobetci from 10.20.0.40 port 35696 ssh2
+2026-12-06T20:14:04.384639+03:00 uzak-erisim sshd[7954]: Accepted publickey for nobetci from 10.20.0.40 port 35696 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-06T22:41:30.884713+03:00 uzak-erisim sshd[5107]: Failed password for invalid user postgres from 198.18.243.135 port 59263 ssh2
+2026-12-06T23:34:09.410457+03:00 uzak-erisim sshd[12032]: Failed password for invalid user user from 198.18.105.83 port 57257 ssh2
+2026-12-07T01:14:54.982014+03:00 uzak-erisim sshd[15917]: Partial password for nobetci from 198.51.100.90 port 47493 ssh2
+2026-12-07T01:14:55.423884+03:00 uzak-erisim sshd[21479]: Accepted publickey for nobetci from 198.51.100.90 port 47493 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-07T04:19:12.519715+03:00 uzak-erisim sshd[26332]: Failed password for invalid user git from 198.18.21.210 port 33974 ssh2
+2026-12-07T06:46:54.040528+03:00 uzak-erisim sshd[8775]: Partial password for nobetci from 198.51.100.90 port 43637 ssh2
+2026-12-07T06:46:55.653415+03:00 uzak-erisim sshd[20419]: Accepted publickey for nobetci from 198.51.100.90 port 43637 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-07T06:59:06.927335+03:00 uzak-erisim sshd[12368]: Failed password for root from 198.18.162.236 port 44125 ssh2
+2026-12-07T08:58:45.162140+03:00 uzak-erisim sshd[12261]: Failed password for root from 198.18.122.136 port 40998 ssh2
+2026-12-07T09:22:53.061286+03:00 uzak-erisim sshd[18542]: Partial password for can from 198.51.100.61 port 41850 ssh2
+2026-12-07T09:22:54.105945+03:00 uzak-erisim sshd[17638]: Accepted publickey for can from 198.51.100.61 port 41850 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-07T10:27:56.372902+03:00 uzak-erisim sshd[5745]: Partial password for selin from 198.51.100.199 port 55270 ssh2
+2026-12-07T10:27:57.976469+03:00 uzak-erisim sshd[9438]: Accepted publickey for selin from 198.51.100.199 port 55270 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-07T10:31:49.592540+03:00 uzak-erisim sshd[11554]: Partial password for mehmet from 192.0.2.88 port 40240 ssh2
+2026-12-07T10:31:50.963824+03:00 uzak-erisim sshd[5971]: Accepted publickey for mehmet from 192.0.2.88 port 40240 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-07T10:49:53.629425+03:00 uzak-erisim sshd[14895]: Partial password for zeynep from 198.51.100.77 port 39996 ssh2
+2026-12-07T10:49:54.969313+03:00 uzak-erisim sshd[23258]: Accepted publickey for zeynep from 198.51.100.77 port 39996 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-07T11:03:19.621405+03:00 uzak-erisim sshd[5795]: Partial password for hakan from 198.51.100.181 port 43917 ssh2
+2026-12-07T11:03:20.816664+03:00 uzak-erisim sshd[22573]: Accepted publickey for hakan from 198.51.100.181 port 43917 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-07T11:48:49.199594+03:00 uzak-erisim sshd[22201]: Partial password for elif from 192.0.2.51 port 51522 ssh2
+2026-12-07T11:48:50.290132+03:00 uzak-erisim sshd[24775]: Accepted publickey for elif from 192.0.2.51 port 51522 ssh2: ED25519 SHA256:CKXfhUqYPIVzWWKFV15i90uWnvT9hHmQXjDCWZi2VEZ
+2026-12-07T11:50:09.874269+03:00 uzak-erisim sshd[29114]: Failed password for root from 198.18.146.195 port 48527 ssh2
+2026-12-07T11:54:34.614378+03:00 uzak-erisim sshd[18505]: Failed password for invalid user git from 198.18.104.240 port 36002 ssh2
+2026-12-07T11:58:04.265374+03:00 uzak-erisim sshd[31116]: Partial password for mehmet from 192.0.2.17 port 37989 ssh2
+2026-12-07T11:58:05.119523+03:00 uzak-erisim sshd[6914]: Accepted publickey for mehmet from 192.0.2.17 port 37989 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-07T12:02:39.803029+03:00 uzak-erisim sshd[9122]: Partial password for ayse from 198.51.100.24 port 42542 ssh2
+2026-12-07T12:02:40.052526+03:00 uzak-erisim sshd[772]: Accepted publickey for ayse from 198.51.100.24 port 42542 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-07T12:11:45.314153+03:00 uzak-erisim sshd[8020]: Failed password for invalid user git from 198.18.118.226 port 58793 ssh2
+2026-12-07T12:43:13.259355+03:00 uzak-erisim sshd[28258]: Partial password for yusuf from 198.51.100.210 port 59541 ssh2
+2026-12-07T12:43:14.778313+03:00 uzak-erisim sshd[19876]: Accepted publickey for yusuf from 198.51.100.210 port 59541 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-07T14:23:17.762143+03:00 uzak-erisim sshd[25308]: Partial password for fatma from 198.51.100.155 port 45073 ssh2
+2026-12-07T14:23:18.717802+03:00 uzak-erisim sshd[31940]: Accepted publickey for fatma from 198.51.100.155 port 45073 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-07T15:47:03.016256+03:00 uzak-erisim sshd[30032]: Partial password for deniz from 198.51.100.73 port 51527 ssh2
+2026-12-07T15:47:04.371815+03:00 uzak-erisim sshd[3825]: Accepted publickey for deniz from 198.51.100.73 port 51527 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-07T15:49:10.332863+03:00 uzak-erisim sshd[29363]: Failed password for invalid user admin from 198.18.111.3 port 57794 ssh2
+2026-12-07T16:01:38.490164+03:00 uzak-erisim sshd[15244]: Partial password for burak from 198.51.100.112 port 51302 ssh2
+2026-12-07T16:01:39.135396+03:00 uzak-erisim sshd[5815]: Accepted publickey for burak from 198.51.100.112 port 51302 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-07T16:15:04.048780+03:00 uzak-erisim sshd[17957]: Failed password for invalid user postgres from 198.18.157.248 port 36433 ssh2
+2026-12-07T16:15:58.310767+03:00 uzak-erisim sshd[13362]: Failed password for zeynep from 198.51.100.77 port 52399 ssh2
+2026-12-07T16:16:13.472192+03:00 uzak-erisim sshd[4201]: Failed password for zeynep from 198.51.100.77 port 48316 ssh2
+2026-12-07T16:16:22.567598+03:00 uzak-erisim sshd[29122]: Partial password for zeynep from 198.51.100.77 port 50000 ssh2
+2026-12-07T16:16:23.924036+03:00 uzak-erisim sshd[24323]: Accepted publickey for zeynep from 198.51.100.77 port 50000 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-07T16:35:02.289656+03:00 uzak-erisim sshd[23532]: Failed password for invalid user git from 198.18.36.199 port 48406 ssh2
+2026-12-07T16:35:15.331688+03:00 uzak-erisim sshd[20762]: Partial password for hakan from 192.0.2.23 port 54935 ssh2
+2026-12-07T16:35:16.141299+03:00 uzak-erisim sshd[29067]: Accepted publickey for hakan from 192.0.2.23 port 54935 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-07T17:19:01.382868+03:00 uzak-erisim sshd[10745]: Partial password for nobetci from 198.51.100.90 port 44848 ssh2
+2026-12-07T17:19:02.193999+03:00 uzak-erisim sshd[1295]: Accepted publickey for nobetci from 198.51.100.90 port 44848 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-07T18:13:25.780106+03:00 uzak-erisim sshd[23936]: Failed password for root from 198.18.224.51 port 56604 ssh2
+2026-12-07T22:08:55.375027+03:00 uzak-erisim sshd[6730]: Failed password for invalid user user from 198.18.48.241 port 53640 ssh2
+2026-12-07T23:18:52.743803+03:00 uzak-erisim sshd[8643]: Failed password for invalid user ubuntu from 198.18.171.194 port 52202 ssh2
+2026-12-08T07:27:06.789115+03:00 uzak-erisim sshd[26427]: Failed password for invalid user admin from 198.18.169.98 port 45796 ssh2
+2026-12-08T08:27:45.305371+03:00 uzak-erisim sshd[11896]: Partial password for ayse from 10.20.0.31 port 56162 ssh2
+2026-12-08T08:27:46.333355+03:00 uzak-erisim sshd[28912]: Accepted publickey for ayse from 10.20.0.31 port 56162 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-08T08:57:30.816817+03:00 uzak-erisim sshd[21255]: Failed password for invalid user admin from 198.18.151.8 port 47088 ssh2
+2026-12-08T09:30:05.034900+03:00 uzak-erisim sshd[2138]: Partial password for zeynep from 10.20.0.33 port 51269 ssh2
+2026-12-08T09:30:06.009510+03:00 uzak-erisim sshd[15643]: Accepted publickey for zeynep from 10.20.0.33 port 51269 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-08T09:30:41.963567+03:00 uzak-erisim sshd[19104]: Partial password for hakan from 198.51.100.181 port 34304 ssh2
+2026-12-08T09:30:42.961159+03:00 uzak-erisim sshd[803]: Accepted publickey for hakan from 198.51.100.181 port 34304 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-08T10:15:09.584298+03:00 uzak-erisim sshd[27695]: Partial password for fatma from 198.51.100.155 port 58012 ssh2
+2026-12-08T10:15:10.085494+03:00 uzak-erisim sshd[11180]: Accepted publickey for fatma from 198.51.100.155 port 58012 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-08T10:24:25.408247+03:00 uzak-erisim sshd[6826]: Partial password for elif from 198.51.100.140 port 56325 ssh2
+2026-12-08T10:24:26.781524+03:00 uzak-erisim sshd[23422]: Accepted publickey for elif from 198.51.100.140 port 56325 ssh2: ED25519 SHA256:CKXfhUqYPIVzWWKFV15i90uWnvT9hHmQXjDCWZi2VEZ
+2026-12-08T10:46:40.819735+03:00 uzak-erisim sshd[6268]: Failed password for hakan from 198.51.100.181 port 39500 ssh2
+2026-12-08T10:46:54.984145+03:00 uzak-erisim sshd[10987]: Failed password for hakan from 198.51.100.181 port 40442 ssh2
+2026-12-08T10:47:08.868718+03:00 uzak-erisim sshd[4462]: Partial password for hakan from 198.51.100.181 port 37048 ssh2
+2026-12-08T10:47:09.591135+03:00 uzak-erisim sshd[13541]: Accepted publickey for hakan from 198.51.100.181 port 37048 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-08T12:29:55.637623+03:00 uzak-erisim sshd[18131]: Failed password for invalid user ubuntu from 198.18.255.135 port 48942 ssh2
+2026-12-08T12:32:36.636794+03:00 uzak-erisim sshd[22298]: Partial password for mehmet from 100.64.9.146 port 42892 ssh2
+2026-12-08T12:32:37.783089+03:00 uzak-erisim sshd[25607]: Accepted publickey for mehmet from 100.64.9.146 port 42892 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-08T13:22:46.518421+03:00 uzak-erisim sshd[14472]: Partial password for nobetci from 198.51.100.90 port 54080 ssh2
+2026-12-08T13:22:47.605827+03:00 uzak-erisim sshd[16605]: Accepted publickey for nobetci from 198.51.100.90 port 54080 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-08T13:55:47.462214+03:00 uzak-erisim sshd[9774]: Partial password for ayse from 10.20.0.31 port 37228 ssh2
+2026-12-08T13:55:48.258496+03:00 uzak-erisim sshd[27254]: Accepted publickey for ayse from 10.20.0.31 port 37228 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-08T14:00:03.743466+03:00 uzak-erisim sshd[29015]: Partial password for selin from 198.51.100.199 port 36054 ssh2
+2026-12-08T14:00:04.661055+03:00 uzak-erisim sshd[3667]: Accepted publickey for selin from 198.51.100.199 port 36054 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-08T15:50:55.138128+03:00 uzak-erisim sshd[25399]: Partial password for burak from 198.51.100.112 port 52531 ssh2
+2026-12-08T15:50:56.981341+03:00 uzak-erisim sshd[26896]: Accepted publickey for burak from 198.51.100.112 port 52531 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-08T15:54:47.247926+03:00 uzak-erisim sshd[31708]: Partial password for deniz from 198.51.100.73 port 37592 ssh2
+2026-12-08T15:54:48.474230+03:00 uzak-erisim sshd[21121]: Accepted publickey for deniz from 198.51.100.73 port 37592 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-08T15:56:28.832473+03:00 uzak-erisim sshd[15603]: Partial password for mehmet from 198.51.100.40 port 55110 ssh2
+2026-12-08T15:56:29.006781+03:00 uzak-erisim sshd[31692]: Accepted publickey for mehmet from 198.51.100.40 port 55110 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-08T15:56:52.713346+03:00 uzak-erisim sshd[22484]: Partial password for mehmet from 192.0.2.17 port 57532 ssh2
+2026-12-08T15:56:53.213612+03:00 uzak-erisim sshd[15265]: Accepted publickey for mehmet from 192.0.2.17 port 57532 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-08T16:04:36.308620+03:00 uzak-erisim sshd[18742]: Partial password for yusuf from 198.51.100.210 port 60321 ssh2
+2026-12-08T16:04:37.350342+03:00 uzak-erisim sshd[29309]: Accepted publickey for yusuf from 198.51.100.210 port 60321 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-08T16:38:23.654099+03:00 uzak-erisim sshd[29005]: Partial password for can from 10.20.0.36 port 46734 ssh2
+2026-12-08T16:38:24.121449+03:00 uzak-erisim sshd[28451]: Accepted publickey for can from 10.20.0.36 port 46734 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-08T17:26:41.537845+03:00 uzak-erisim sshd[24150]: Partial password for deniz from 198.51.100.73 port 46412 ssh2
+2026-12-08T17:26:42.268648+03:00 uzak-erisim sshd[17023]: Accepted publickey for deniz from 198.51.100.73 port 46412 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-08T17:42:11.634909+03:00 uzak-erisim sshd[2155]: Partial password for selin from 198.51.100.199 port 34925 ssh2
+2026-12-08T17:42:12.306310+03:00 uzak-erisim sshd[8662]: Accepted publickey for selin from 198.51.100.199 port 34925 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-08T18:54:09.455739+03:00 uzak-erisim sshd[12212]: Partial password for zeynep from 198.51.100.77 port 47265 ssh2
+2026-12-08T18:54:10.172684+03:00 uzak-erisim sshd[28553]: Accepted publickey for zeynep from 198.51.100.77 port 47265 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-08T18:56:37.436249+03:00 uzak-erisim sshd[13598]: Failed password for nobetci from 10.20.0.40 port 42325 ssh2
+2026-12-08T18:56:55.687933+03:00 uzak-erisim sshd[5301]: Partial password for nobetci from 10.20.0.40 port 41621 ssh2
+2026-12-08T18:56:56.600107+03:00 uzak-erisim sshd[16249]: Accepted publickey for nobetci from 10.20.0.40 port 41621 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-08T22:12:52.112426+03:00 uzak-erisim sshd[1252]: Failed password for invalid user user from 198.18.108.133 port 42968 ssh2
+2026-12-09T01:36:09.269562+03:00 uzak-erisim sshd[18831]: Partial password for nobetci from 198.51.100.90 port 33296 ssh2
+2026-12-09T01:36:10.303394+03:00 uzak-erisim sshd[2978]: Accepted publickey for nobetci from 198.51.100.90 port 33296 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-09T02:44:07.642270+03:00 uzak-erisim sshd[29812]: Failed password for invalid user user from 198.18.122.68 port 41957 ssh2
+2026-12-09T02:50:04.503866+03:00 uzak-erisim sshd[26139]: Failed password for root from 198.18.17.1 port 58888 ssh2
+2026-12-09T03:36:03.233834+03:00 uzak-erisim sshd[19772]: Partial password for nobetci from 198.51.100.90 port 44026 ssh2
+2026-12-09T03:36:04.005598+03:00 uzak-erisim sshd[24589]: Accepted publickey for nobetci from 198.51.100.90 port 44026 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-09T06:20:55.629918+03:00 uzak-erisim sshd[6976]: Failed password for invalid user ubuntu from 198.18.28.102 port 38208 ssh2
+2026-12-09T08:56:33.157304+03:00 uzak-erisim sshd[29636]: Failed password for yusuf from 198.51.100.210 port 35033 ssh2
+2026-12-09T08:56:49.150777+03:00 uzak-erisim sshd[3777]: Partial password for yusuf from 198.51.100.210 port 38165 ssh2
+2026-12-09T08:56:50.720053+03:00 uzak-erisim sshd[5242]: Accepted publickey for yusuf from 198.51.100.210 port 38165 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-09T09:00:54.883792+03:00 uzak-erisim sshd[18370]: Failed password for invalid user test from 198.18.206.231 port 58530 ssh2
+2026-12-09T09:16:46.996501+03:00 uzak-erisim sshd[26487]: Failed password for invalid user postgres from 198.18.225.6 port 56491 ssh2
+2026-12-09T09:20:00.393444+03:00 uzak-erisim sshd[15561]: Partial password for ayse from 198.51.100.24 port 33334 ssh2
+2026-12-09T09:20:01.024245+03:00 uzak-erisim sshd[30227]: Accepted publickey for ayse from 198.51.100.24 port 33334 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-09T09:37:23.247233+03:00 uzak-erisim sshd[6839]: Failed password for invalid user ubuntu from 198.18.7.108 port 37747 ssh2
+2026-12-09T09:51:19.295921+03:00 uzak-erisim sshd[15685]: Partial password for hakan from 198.51.100.181 port 60931 ssh2
+2026-12-09T09:51:20.600326+03:00 uzak-erisim sshd[29959]: Accepted publickey for hakan from 198.51.100.181 port 60931 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-09T10:18:17.392776+03:00 uzak-erisim sshd[5279]: Partial password for burak from 198.51.100.112 port 58544 ssh2
+2026-12-09T10:18:18.818051+03:00 uzak-erisim sshd[3400]: Accepted publickey for burak from 198.51.100.112 port 58544 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-09T10:24:06.148598+03:00 uzak-erisim sshd[10774]: Partial password for nobetci from 198.51.100.90 port 39537 ssh2
+2026-12-09T10:24:07.576653+03:00 uzak-erisim sshd[26915]: Accepted publickey for nobetci from 198.51.100.90 port 39537 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-09T11:10:46.532617+03:00 uzak-erisim sshd[21307]: Partial password for deniz from 198.51.100.73 port 46365 ssh2
+2026-12-09T11:10:47.420211+03:00 uzak-erisim sshd[10745]: Accepted publickey for deniz from 198.51.100.73 port 46365 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-09T12:16:47.912533+03:00 uzak-erisim sshd[28455]: Partial password for mehmet from 192.0.2.17 port 53610 ssh2
+2026-12-09T12:16:48.836765+03:00 uzak-erisim sshd[14383]: Accepted publickey for mehmet from 192.0.2.17 port 53610 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-09T13:35:52.488061+03:00 uzak-erisim sshd[12868]: Partial password for hakan from 192.0.2.23 port 32881 ssh2
+2026-12-09T13:35:53.472761+03:00 uzak-erisim sshd[30408]: Accepted publickey for hakan from 192.0.2.23 port 32881 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-09T13:36:48.819233+03:00 uzak-erisim sshd[24920]: Failed password for root from 198.18.153.25 port 35367 ssh2
+2026-12-09T14:15:34.842507+03:00 uzak-erisim sshd[6573]: Partial password for mehmet from 100.64.9.231 port 54082 ssh2
+2026-12-09T14:15:35.918129+03:00 uzak-erisim sshd[9250]: Accepted publickey for mehmet from 100.64.9.231 port 54082 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-09T14:22:01.268102+03:00 uzak-erisim sshd[6201]: Partial password for mehmet from 192.0.2.88 port 55575 ssh2
+2026-12-09T14:22:02.611975+03:00 uzak-erisim sshd[4257]: Accepted publickey for mehmet from 192.0.2.88 port 55575 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-09T14:43:07.307919+03:00 uzak-erisim sshd[21442]: Failed password for can from 198.51.100.61 port 45447 ssh2
+2026-12-09T14:43:22.370845+03:00 uzak-erisim sshd[1877]: Partial password for can from 198.51.100.61 port 42468 ssh2
+2026-12-09T14:43:23.902473+03:00 uzak-erisim sshd[21622]: Accepted publickey for can from 198.51.100.61 port 42468 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-09T15:57:21.685654+03:00 uzak-erisim sshd[24504]: Partial password for zeynep from 198.51.100.77 port 58122 ssh2
+2026-12-09T15:57:22.952652+03:00 uzak-erisim sshd[25414]: Accepted publickey for zeynep from 198.51.100.77 port 58122 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-09T16:09:10.130135+03:00 uzak-erisim sshd[1382]: Failed password for invalid user ubuntu from 198.18.46.241 port 38648 ssh2
+2026-12-09T16:12:00.009573+03:00 uzak-erisim sshd[8874]: Partial password for ayse from 198.51.100.24 port 52723 ssh2
+2026-12-09T16:12:01.584833+03:00 uzak-erisim sshd[3663]: Accepted publickey for ayse from 198.51.100.24 port 52723 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-09T16:14:42.655969+03:00 uzak-erisim sshd[26158]: Partial password for fatma from 198.51.100.155 port 38859 ssh2
+2026-12-09T16:14:43.099153+03:00 uzak-erisim sshd[3481]: Accepted publickey for fatma from 198.51.100.155 port 38859 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-09T16:32:17.194296+03:00 uzak-erisim sshd[30897]: Failed password for invalid user admin from 198.18.249.127 port 58536 ssh2
+2026-12-09T17:00:12.381049+03:00 uzak-erisim sshd[23175]: Partial password for elif from 192.0.2.51 port 60797 ssh2
+2026-12-09T17:00:13.836650+03:00 uzak-erisim sshd[12557]: Accepted publickey for elif from 192.0.2.51 port 60797 ssh2: ED25519 SHA256:CKXfhUqYPIVzWWKFV15i90uWnvT9hHmQXjDCWZi2VEZ
+2026-12-09T17:21:38.008510+03:00 uzak-erisim sshd[2541]: Failed password for invalid user user from 198.18.142.85 port 44756 ssh2
+2026-12-09T18:08:40.541579+03:00 uzak-erisim sshd[30513]: Partial password for selin from 198.51.100.199 port 57980 ssh2
+2026-12-09T18:08:41.227839+03:00 uzak-erisim sshd[19139]: Accepted publickey for selin from 198.51.100.199 port 57980 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-09T18:49:57.397441+03:00 uzak-erisim sshd[23066]: Failed password for zeynep from 10.20.0.33 port 54686 ssh2
+2026-12-09T18:50:15.963672+03:00 uzak-erisim sshd[30162]: Partial password for zeynep from 10.20.0.33 port 60499 ssh2
+2026-12-09T18:50:16.796176+03:00 uzak-erisim sshd[27039]: Accepted publickey for zeynep from 10.20.0.33 port 60499 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-09T19:35:50.352432+03:00 uzak-erisim sshd[17677]: Failed password for root from 198.18.149.188 port 37836 ssh2
+2026-12-09T20:44:51.136529+03:00 uzak-erisim sshd[6425]: Failed password for invalid user user from 198.18.198.230 port 34549 ssh2
+2026-12-09T22:00:03.777253+03:00 uzak-erisim sshd[31597]: Failed password for root from 198.18.231.176 port 36289 ssh2
+2026-12-10T00:00:13.108765+03:00 uzak-erisim sshd[31937]: Failed password for invalid user oracle from 198.18.79.143 port 42098 ssh2
+2026-12-10T01:31:19.884572+03:00 uzak-erisim sshd[13755]: Failed password for invalid user oracle from 198.18.81.182 port 39686 ssh2
+2026-12-10T03:44:34.722488+03:00 uzak-erisim sshd[11520]: Failed password for invalid user git from 198.18.251.29 port 34176 ssh2
+2026-12-10T05:00:52.294798+03:00 uzak-erisim sshd[26746]: Failed password for invalid user admin from 198.18.51.174 port 34325 ssh2
+2026-12-10T06:53:29.427907+03:00 uzak-erisim sshd[4089]: Failed password for invalid user oracle from 198.18.75.35 port 42272 ssh2
+2026-12-10T07:09:23.689182+03:00 uzak-erisim sshd[15778]: Failed password for invalid user admin from 198.18.228.78 port 53912 ssh2
+2026-12-10T08:23:38.249177+03:00 uzak-erisim sshd[25729]: Failed password for invalid user oracle from 198.18.26.17 port 51444 ssh2
+2026-12-10T08:34:36.012252+03:00 uzak-erisim sshd[7792]: Failed password for invalid user test from 198.18.221.242 port 54301 ssh2
+2026-12-10T09:03:11.792475+03:00 uzak-erisim sshd[11924]: Partial password for mehmet from 100.64.9.124 port 33048 ssh2
+2026-12-10T09:03:12.949290+03:00 uzak-erisim sshd[12504]: Accepted publickey for mehmet from 100.64.9.124 port 33048 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-10T09:38:12.456004+03:00 uzak-erisim sshd[11291]: Partial password for zeynep from 198.51.100.77 port 55452 ssh2
+2026-12-10T09:38:13.741736+03:00 uzak-erisim sshd[16459]: Accepted publickey for zeynep from 198.51.100.77 port 55452 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-10T11:07:59.103457+03:00 uzak-erisim sshd[1580]: Partial password for deniz from 198.51.100.73 port 34907 ssh2
+2026-12-10T11:08:00.917729+03:00 uzak-erisim sshd[17945]: Accepted publickey for deniz from 198.51.100.73 port 34907 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-10T11:20:41.881257+03:00 uzak-erisim sshd[27482]: Failed password for root from 198.18.151.207 port 58914 ssh2
+2026-12-10T12:13:57.693182+03:00 uzak-erisim sshd[11365]: Failed password for yusuf from 10.20.0.39 port 51408 ssh2
+2026-12-10T12:14:24.641400+03:00 uzak-erisim sshd[9071]: Failed password for yusuf from 10.20.0.39 port 54444 ssh2
+2026-12-10T12:14:37.295191+03:00 uzak-erisim sshd[10649]: Partial password for yusuf from 10.20.0.39 port 48280 ssh2
+2026-12-10T12:14:38.699408+03:00 uzak-erisim sshd[2135]: Accepted publickey for yusuf from 10.20.0.39 port 48280 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-10T12:49:05.838386+03:00 uzak-erisim sshd[8767]: Failed password for invalid user postgres from 198.18.19.120 port 44737 ssh2
+2026-12-10T13:28:18.834343+03:00 uzak-erisim sshd[17400]: Partial password for ayse from 198.51.100.24 port 46726 ssh2
+2026-12-10T13:28:19.809250+03:00 uzak-erisim sshd[6057]: Accepted publickey for ayse from 198.51.100.24 port 46726 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-10T14:29:35.114228+03:00 uzak-erisim sshd[6079]: Partial password for hakan from 198.51.100.181 port 33587 ssh2
+2026-12-10T14:29:36.213059+03:00 uzak-erisim sshd[22001]: Accepted publickey for hakan from 198.51.100.181 port 33587 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-10T14:40:44.790630+03:00 uzak-erisim sshd[3125]: Partial password for burak from 198.51.100.112 port 51828 ssh2
+2026-12-10T14:40:45.252572+03:00 uzak-erisim sshd[18089]: Accepted publickey for burak from 198.51.100.112 port 51828 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-10T15:13:20.629955+03:00 uzak-erisim sshd[14819]: Partial password for ayse from 198.51.100.24 port 48913 ssh2
+2026-12-10T15:13:21.195396+03:00 uzak-erisim sshd[18581]: Accepted publickey for ayse from 198.51.100.24 port 48913 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-10T15:36:55.129701+03:00 uzak-erisim sshd[29450]: Failed password for invalid user postgres from 198.18.4.146 port 51311 ssh2
+2026-12-10T16:15:37.608292+03:00 uzak-erisim sshd[5786]: Partial password for fatma from 198.51.100.155 port 39383 ssh2
+2026-12-10T16:15:38.741542+03:00 uzak-erisim sshd[21678]: Accepted publickey for fatma from 198.51.100.155 port 39383 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-10T16:48:18.757085+03:00 uzak-erisim sshd[8512]: Failed password for selin from 198.51.100.199 port 41437 ssh2
+2026-12-10T16:48:42.116508+03:00 uzak-erisim sshd[28379]: Partial password for selin from 198.51.100.199 port 48894 ssh2
+2026-12-10T16:48:43.963563+03:00 uzak-erisim sshd[20927]: Accepted publickey for selin from 198.51.100.199 port 48894 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-10T16:52:21.103317+03:00 uzak-erisim sshd[13944]: Partial password for mehmet from 192.0.2.17 port 37898 ssh2
+2026-12-10T16:52:22.250011+03:00 uzak-erisim sshd[2450]: Accepted publickey for mehmet from 192.0.2.17 port 37898 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-10T17:37:00.665396+03:00 uzak-erisim sshd[923]: Partial password for mehmet from 192.0.2.17 port 36780 ssh2
+2026-12-10T17:37:01.768570+03:00 uzak-erisim sshd[7937]: Accepted publickey for mehmet from 192.0.2.17 port 36780 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-10T17:47:44.957354+03:00 uzak-erisim sshd[23211]: Partial password for can from 10.20.0.36 port 57059 ssh2
+2026-12-10T17:47:45.020788+03:00 uzak-erisim sshd[1083]: Accepted publickey for can from 10.20.0.36 port 57059 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-10T18:48:07.059277+03:00 uzak-erisim sshd[29301]: Failed password for invalid user user from 198.18.182.195 port 33064 ssh2
+2026-12-10T18:49:58.821852+03:00 uzak-erisim sshd[7024]: Partial password for deniz from 198.51.100.73 port 47237 ssh2
+2026-12-10T18:49:59.366789+03:00 uzak-erisim sshd[13581]: Accepted publickey for deniz from 198.51.100.73 port 47237 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-10T19:53:04.683763+03:00 uzak-erisim sshd[31053]: Partial password for selin from 198.51.100.199 port 34076 ssh2
+2026-12-10T19:53:05.127510+03:00 uzak-erisim sshd[21311]: Accepted publickey for selin from 198.51.100.199 port 34076 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-10T21:11:30.061034+03:00 uzak-erisim sshd[12227]: Partial password for nobetci from 198.51.100.90 port 43937 ssh2
+2026-12-10T21:11:31.951240+03:00 uzak-erisim sshd[24967]: Accepted publickey for nobetci from 198.51.100.90 port 43937 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-10T21:14:12.319744+03:00 uzak-erisim sshd[20668]: Partial password for nobetci from 10.20.0.40 port 44246 ssh2
+2026-12-10T21:14:13.847057+03:00 uzak-erisim sshd[8056]: Accepted publickey for nobetci from 10.20.0.40 port 44246 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-11T02:37:01.516278+03:00 uzak-erisim sshd[29449]: Failed password for root from 198.18.183.32 port 38580 ssh2
+2026-12-11T06:17:47.817107+03:00 uzak-erisim sshd[20687]: Failed password for invalid user user from 198.18.158.202 port 55741 ssh2
+2026-12-11T07:51:53.415221+03:00 uzak-erisim sshd[18303]: Partial password for mehmet from 198.51.100.40 port 41179 ssh2
+2026-12-11T07:51:54.648613+03:00 uzak-erisim sshd[16815]: Accepted publickey for mehmet from 198.51.100.40 port 41179 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-11T08:01:45.272463+03:00 uzak-erisim sshd[6212]: Partial password for ayse from 198.51.100.24 port 46285 ssh2
+2026-12-11T08:01:46.590077+03:00 uzak-erisim sshd[30877]: Accepted publickey for ayse from 198.51.100.24 port 46285 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-11T08:21:25.294651+03:00 uzak-erisim sshd[5563]: Failed password for fatma from 198.51.100.155 port 55166 ssh2
+2026-12-11T08:21:45.874573+03:00 uzak-erisim sshd[26799]: Partial password for fatma from 198.51.100.155 port 48130 ssh2
+2026-12-11T08:21:46.196810+03:00 uzak-erisim sshd[353]: Accepted publickey for fatma from 198.51.100.155 port 48130 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-11T09:49:35.170514+03:00 uzak-erisim sshd[15511]: Partial password for nobetci from 198.51.100.90 port 35885 ssh2
+2026-12-11T09:49:36.790728+03:00 uzak-erisim sshd[26878]: Accepted publickey for nobetci from 198.51.100.90 port 35885 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-11T09:57:47.649778+03:00 uzak-erisim sshd[18468]: Partial password for yusuf from 10.20.0.39 port 60927 ssh2
+2026-12-11T09:57:48.263396+03:00 uzak-erisim sshd[24030]: Accepted publickey for yusuf from 10.20.0.39 port 60927 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-11T10:10:06.672497+03:00 uzak-erisim sshd[28976]: Partial password for can from 10.20.0.36 port 48715 ssh2
+2026-12-11T10:10:07.574459+03:00 uzak-erisim sshd[26679]: Accepted publickey for can from 10.20.0.36 port 48715 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-11T10:38:29.401086+03:00 uzak-erisim sshd[24173]: Partial password for nobetci from 10.20.0.40 port 44315 ssh2
+2026-12-11T10:38:30.942940+03:00 uzak-erisim sshd[2055]: Accepted publickey for nobetci from 10.20.0.40 port 44315 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-11T11:09:54.697827+03:00 uzak-erisim sshd[445]: Failed password for invalid user oracle from 198.18.125.155 port 54237 ssh2
+2026-12-11T11:12:29.549929+03:00 uzak-erisim sshd[28805]: Partial password for zeynep from 198.51.100.77 port 46718 ssh2
+2026-12-11T11:12:30.118510+03:00 uzak-erisim sshd[19686]: Accepted publickey for zeynep from 198.51.100.77 port 46718 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-11T11:56:45.129812+03:00 uzak-erisim sshd[7861]: Partial password for deniz from 198.51.100.73 port 49344 ssh2
+2026-12-11T11:56:46.093215+03:00 uzak-erisim sshd[16019]: Accepted publickey for deniz from 198.51.100.73 port 49344 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-11T13:00:21.930406+03:00 uzak-erisim sshd[26536]: Partial password for burak from 198.51.100.112 port 60127 ssh2
+2026-12-11T13:00:22.446307+03:00 uzak-erisim sshd[1386]: Accepted publickey for burak from 198.51.100.112 port 60127 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-11T13:58:01.798875+03:00 uzak-erisim sshd[798]: Partial password for fatma from 10.20.0.37 port 55535 ssh2
+2026-12-11T13:58:02.081218+03:00 uzak-erisim sshd[31157]: Accepted publickey for fatma from 10.20.0.37 port 55535 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-11T14:38:52.343489+03:00 uzak-erisim sshd[23842]: Partial password for selin from 198.51.100.199 port 41617 ssh2
+2026-12-11T14:38:53.222523+03:00 uzak-erisim sshd[11735]: Accepted publickey for selin from 198.51.100.199 port 41617 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-11T14:47:25.924012+03:00 uzak-erisim sshd[30653]: Partial password for deniz from 198.51.100.73 port 43273 ssh2
+2026-12-11T14:47:26.025815+03:00 uzak-erisim sshd[13118]: Accepted publickey for deniz from 198.51.100.73 port 43273 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-11T15:51:42.192267+03:00 uzak-erisim sshd[28414]: Failed password for hakan from 198.51.100.181 port 50217 ssh2
+2026-12-11T15:52:13.796274+03:00 uzak-erisim sshd[31139]: Failed password for hakan from 198.51.100.181 port 49700 ssh2
+2026-12-11T15:52:22.414904+03:00 uzak-erisim sshd[22880]: Partial password for hakan from 198.51.100.181 port 45044 ssh2
+2026-12-11T15:52:23.185280+03:00 uzak-erisim sshd[488]: Accepted publickey for hakan from 198.51.100.181 port 45044 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-11T15:57:07.972764+03:00 uzak-erisim sshd[3145]: Failed password for can from 10.20.0.36 port 51439 ssh2
+2026-12-11T15:57:24.099608+03:00 uzak-erisim sshd[2671]: Partial password for can from 10.20.0.36 port 33719 ssh2
+2026-12-11T15:57:25.544466+03:00 uzak-erisim sshd[19116]: Accepted publickey for can from 10.20.0.36 port 33719 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-11T16:15:01.186928+03:00 uzak-erisim sshd[30116]: Partial password for selin from 198.51.100.199 port 44460 ssh2
+2026-12-11T16:15:02.288154+03:00 uzak-erisim sshd[12772]: Accepted publickey for selin from 198.51.100.199 port 44460 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-11T16:55:17.293977+03:00 uzak-erisim sshd[31566]: Partial password for zeynep from 198.51.100.77 port 52183 ssh2
+2026-12-11T16:55:18.720676+03:00 uzak-erisim sshd[1582]: Accepted publickey for zeynep from 198.51.100.77 port 52183 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-11T17:12:27.699577+03:00 uzak-erisim sshd[356]: Partial password for mehmet from 192.0.2.17 port 32919 ssh2
+2026-12-11T17:12:28.369519+03:00 uzak-erisim sshd[15114]: Accepted publickey for mehmet from 192.0.2.17 port 32919 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-11T17:48:14.993362+03:00 uzak-erisim sshd[25742]: Failed password for invalid user postgres from 198.18.139.108 port 50031 ssh2
+2026-12-11T19:10:51.427086+03:00 uzak-erisim sshd[15215]: Failed password for invalid user git from 198.18.14.29 port 53801 ssh2
+2026-12-11T23:47:06.176515+03:00 uzak-erisim sshd[5477]: Partial password for zeynep from 198.51.100.77 port 48526 ssh2
+2026-12-11T23:47:07.539890+03:00 uzak-erisim sshd[6512]: Accepted publickey for zeynep from 198.51.100.77 port 48526 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-11T23:49:13.975020+03:00 uzak-erisim sshd[27525]: Failed password for root from 198.18.2.30 port 53077 ssh2
+2026-12-12T05:44:44.503574+03:00 uzak-erisim sshd[17782]: Failed password for invalid user user from 198.18.3.119 port 52223 ssh2
+2026-12-12T07:15:37.796575+03:00 uzak-erisim sshd[13746]: Failed password for invalid user postgres from 198.18.231.31 port 34290 ssh2
+2026-12-12T07:42:02.882511+03:00 uzak-erisim sshd[2954]: Failed password for nobetci from 10.20.0.40 port 59167 ssh2
+2026-12-12T07:42:18.829689+03:00 uzak-erisim sshd[6845]: Failed password for nobetci from 10.20.0.40 port 41900 ssh2
+2026-12-12T07:42:28.074058+03:00 uzak-erisim sshd[18835]: Partial password for nobetci from 10.20.0.40 port 47099 ssh2
+2026-12-12T07:42:29.486705+03:00 uzak-erisim sshd[19894]: Accepted publickey for nobetci from 10.20.0.40 port 47099 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-12T08:09:24.838875+03:00 uzak-erisim sshd[29650]: Partial password for nobetci from 10.20.0.40 port 53687 ssh2
+2026-12-12T08:09:25.818641+03:00 uzak-erisim sshd[18477]: Accepted publickey for nobetci from 10.20.0.40 port 53687 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-12T11:17:24.572888+03:00 uzak-erisim sshd[5666]: Failed password for mehmet from 198.51.100.40 port 55232 ssh2
+2026-12-12T11:17:42.663595+03:00 uzak-erisim sshd[2387]: Partial password for mehmet from 198.51.100.40 port 33008 ssh2
+2026-12-12T11:17:43.139273+03:00 uzak-erisim sshd[2761]: Accepted publickey for mehmet from 198.51.100.40 port 33008 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-12T11:25:09.758838+03:00 uzak-erisim sshd[15658]: Partial password for nobetci from 10.20.0.40 port 42937 ssh2
+2026-12-12T11:25:10.420773+03:00 uzak-erisim sshd[21253]: Accepted publickey for nobetci from 10.20.0.40 port 42937 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-12T14:23:23.512867+03:00 uzak-erisim sshd[24210]: Partial password for hakan from 198.51.100.181 port 58447 ssh2
+2026-12-12T14:23:24.540719+03:00 uzak-erisim sshd[562]: Accepted publickey for hakan from 198.51.100.181 port 58447 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-12T15:00:26.598046+03:00 uzak-erisim sshd[10200]: Failed password for invalid user postgres from 198.18.163.188 port 39234 ssh2
+2026-12-12T16:02:31.683354+03:00 uzak-erisim sshd[10249]: Partial password for hakan from 198.51.100.181 port 38554 ssh2
+2026-12-12T16:02:32.084417+03:00 uzak-erisim sshd[15465]: Accepted publickey for hakan from 198.51.100.181 port 38554 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-12T18:01:53.116711+03:00 uzak-erisim sshd[16876]: Partial password for mehmet from 192.0.2.88 port 56695 ssh2
+2026-12-12T18:01:54.522809+03:00 uzak-erisim sshd[5649]: Accepted publickey for mehmet from 192.0.2.88 port 56695 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-12T19:25:30.674531+03:00 uzak-erisim sshd[21981]: Failed password for invalid user user from 198.18.240.101 port 58273 ssh2
+2026-12-12T19:37:37.895024+03:00 uzak-erisim sshd[27153]: Failed password for invalid user git from 198.18.185.214 port 39051 ssh2
+2026-12-13T00:37:12.483296+03:00 uzak-erisim sshd[11128]: Failed password for invalid user oracle from 198.18.176.93 port 56955 ssh2
+2026-12-13T00:38:10.964702+03:00 uzak-erisim sshd[13101]: Partial password for nobetci from 198.51.100.90 port 60162 ssh2
+2026-12-13T00:38:11.972681+03:00 uzak-erisim sshd[8400]: Accepted publickey for nobetci from 198.51.100.90 port 60162 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-13T02:46:48.582194+03:00 uzak-erisim sshd[271]: Failed password for invalid user user from 198.18.160.17 port 32770 ssh2
+2026-12-13T03:24:58.451551+03:00 uzak-erisim sshd[17006]: Failed password for root from 198.18.223.93 port 54132 ssh2
+2026-12-13T04:52:42.831739+03:00 uzak-erisim sshd[20593]: Failed password for invalid user git from 198.18.40.191 port 34222 ssh2
+2026-12-13T05:06:24.355871+03:00 uzak-erisim sshd[21168]: Failed password for invalid user ubuntu from 198.18.130.206 port 45443 ssh2
+2026-12-13T06:24:04.298795+03:00 uzak-erisim sshd[2693]: Failed password for invalid user ubuntu from 198.18.154.9 port 53774 ssh2
+2026-12-13T06:46:17.936391+03:00 uzak-erisim sshd[5092]: Failed password for invalid user test from 198.18.119.103 port 55221 ssh2
+2026-12-13T07:17:17.975523+03:00 uzak-erisim sshd[22390]: Partial password for nobetci from 10.20.0.40 port 33056 ssh2
+2026-12-13T07:17:18.916142+03:00 uzak-erisim sshd[28111]: Accepted publickey for nobetci from 10.20.0.40 port 33056 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-13T10:54:20.415897+03:00 uzak-erisim sshd[29414]: Failed password for invalid user postgres from 198.18.220.105 port 35695 ssh2
+2026-12-13T13:02:13.656270+03:00 uzak-erisim sshd[14155]: Failed password for invalid user oracle from 198.18.114.52 port 56340 ssh2
+2026-12-13T13:26:18.433054+03:00 uzak-erisim sshd[16041]: Failed password for invalid user admin from 198.18.130.2 port 60679 ssh2
+2026-12-13T16:54:09.270543+03:00 uzak-erisim sshd[11769]: Failed password for invalid user ubuntu from 198.18.24.202 port 57273 ssh2
+2026-12-13T17:26:32.334437+03:00 uzak-erisim sshd[26822]: Partial password for nobetci from 10.20.0.40 port 57008 ssh2
+2026-12-13T17:26:33.181831+03:00 uzak-erisim sshd[9787]: Accepted publickey for nobetci from 10.20.0.40 port 57008 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-14T00:37:32.935647+03:00 uzak-erisim sshd[18346]: Failed password for invalid user test from 198.18.95.18 port 57186 ssh2
+2026-12-14T01:05:38.342904+03:00 uzak-erisim sshd[20784]: Failed password for invalid user admin from 198.18.63.114 port 38677 ssh2
+2026-12-14T01:16:58.899671+03:00 uzak-erisim sshd[3284]: Failed password for invalid user postgres from 198.18.179.21 port 53218 ssh2
+2026-12-14T01:17:36.508525+03:00 uzak-erisim sshd[9571]: Failed password for invalid user admin from 198.18.9.221 port 45682 ssh2
+2026-12-14T03:57:00.990940+03:00 uzak-erisim sshd[23421]: Failed password for root from 198.18.195.243 port 32851 ssh2
+2026-12-14T07:02:46.376500+03:00 uzak-erisim sshd[31264]: Partial password for hakan from 198.51.100.181 port 33854 ssh2
+2026-12-14T07:02:47.484756+03:00 uzak-erisim sshd[26775]: Accepted publickey for hakan from 198.51.100.181 port 33854 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-14T10:25:34.633148+03:00 uzak-erisim sshd[23229]: Failed password for invalid user admin from 198.18.69.127 port 42200 ssh2
+2026-12-14T10:29:26.441066+03:00 uzak-erisim sshd[11118]: Partial password for can from 10.20.0.36 port 53313 ssh2
+2026-12-14T10:29:27.619268+03:00 uzak-erisim sshd[20635]: Accepted publickey for can from 10.20.0.36 port 53313 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-14T10:43:44.478705+03:00 uzak-erisim sshd[27109]: Partial password for selin from 198.51.100.199 port 59912 ssh2
+2026-12-14T10:43:45.603574+03:00 uzak-erisim sshd[3674]: Accepted publickey for selin from 198.51.100.199 port 59912 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-14T10:52:40.078158+03:00 uzak-erisim sshd[15579]: Failed password for fatma from 198.51.100.155 port 44155 ssh2
+2026-12-14T10:53:00.446279+03:00 uzak-erisim sshd[7576]: Partial password for fatma from 198.51.100.155 port 50081 ssh2
+2026-12-14T10:53:01.625873+03:00 uzak-erisim sshd[15396]: Accepted publickey for fatma from 198.51.100.155 port 50081 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-14T10:57:46.456778+03:00 uzak-erisim sshd[4259]: Partial password for zeynep from 198.51.100.77 port 51927 ssh2
+2026-12-14T10:57:47.213940+03:00 uzak-erisim sshd[722]: Accepted publickey for zeynep from 198.51.100.77 port 51927 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-14T11:03:08.528760+03:00 uzak-erisim sshd[13996]: Failed password for invalid user ubuntu from 198.18.189.204 port 55355 ssh2
+2026-12-14T11:04:26.315231+03:00 uzak-erisim sshd[21564]: Partial password for can from 10.20.0.36 port 60929 ssh2
+2026-12-14T11:04:27.219730+03:00 uzak-erisim sshd[25953]: Accepted publickey for can from 10.20.0.36 port 60929 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-14T12:10:50.717175+03:00 uzak-erisim sshd[23560]: Failed password for elif from 198.51.100.140 port 47445 ssh2
+2026-12-14T12:11:01.902927+03:00 uzak-erisim sshd[4583]: Partial password for elif from 198.51.100.140 port 36411 ssh2
+2026-12-14T12:11:02.951032+03:00 uzak-erisim sshd[7401]: Accepted publickey for elif from 198.51.100.140 port 36411 ssh2: ED25519 SHA256:CKXfhUqYPIVzWWKFV15i90uWnvT9hHmQXjDCWZi2VEZ
+2026-12-14T12:23:45.759122+03:00 uzak-erisim sshd[29563]: Partial password for burak from 198.51.100.112 port 45931 ssh2
+2026-12-14T12:23:46.464718+03:00 uzak-erisim sshd[17818]: Accepted publickey for burak from 198.51.100.112 port 45931 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-14T13:23:13.899939+03:00 uzak-erisim sshd[20911]: Failed password for invalid user admin from 198.18.47.168 port 54329 ssh2
+2026-12-14T13:25:25.426377+03:00 uzak-erisim sshd[21445]: Partial password for deniz from 198.51.100.73 port 58067 ssh2
+2026-12-14T13:25:26.843552+03:00 uzak-erisim sshd[30408]: Accepted publickey for deniz from 198.51.100.73 port 58067 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-14T14:24:26.220528+03:00 uzak-erisim sshd[28002]: Partial password for hakan from 192.0.2.23 port 54766 ssh2
+2026-12-14T14:24:27.350090+03:00 uzak-erisim sshd[9169]: Accepted publickey for hakan from 192.0.2.23 port 54766 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-14T15:11:15.720484+03:00 uzak-erisim sshd[17695]: Partial password for nobetci from 198.51.100.90 port 59447 ssh2
+2026-12-14T15:11:16.248369+03:00 uzak-erisim sshd[20301]: Accepted publickey for nobetci from 198.51.100.90 port 59447 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-14T15:13:41.624846+03:00 uzak-erisim sshd[24646]: Partial password for ayse from 10.20.0.31 port 51995 ssh2
+2026-12-14T15:13:42.062796+03:00 uzak-erisim sshd[2641]: Accepted publickey for ayse from 10.20.0.31 port 51995 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-14T15:22:28.046746+03:00 uzak-erisim sshd[16910]: Partial password for mehmet from 198.51.100.40 port 38253 ssh2
+2026-12-14T15:22:29.016190+03:00 uzak-erisim sshd[26748]: Accepted publickey for mehmet from 198.51.100.40 port 38253 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-14T15:39:46.416584+03:00 uzak-erisim sshd[23578]: Partial password for mehmet from 198.51.100.40 port 44436 ssh2
+2026-12-14T15:39:47.749307+03:00 uzak-erisim sshd[12871]: Accepted publickey for mehmet from 198.51.100.40 port 44436 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-14T15:51:32.618373+03:00 uzak-erisim sshd[2886]: Failed password for yusuf from 10.20.0.39 port 34177 ssh2
+2026-12-14T15:51:52.288849+03:00 uzak-erisim sshd[1634]: Partial password for yusuf from 10.20.0.39 port 36354 ssh2
+2026-12-14T15:51:53.478895+03:00 uzak-erisim sshd[30270]: Accepted publickey for yusuf from 10.20.0.39 port 36354 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-14T15:54:31.541121+03:00 uzak-erisim sshd[2427]: Failed password for invalid user admin from 198.18.54.12 port 42581 ssh2
+2026-12-14T16:22:45.139091+03:00 uzak-erisim sshd[661]: Partial password for ayse from 10.20.0.31 port 39601 ssh2
+2026-12-14T16:22:46.559394+03:00 uzak-erisim sshd[29712]: Accepted publickey for ayse from 10.20.0.31 port 39601 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-14T16:36:24.613491+03:00 uzak-erisim sshd[27538]: Failed password for invalid user oracle from 198.18.233.73 port 38799 ssh2
+2026-12-14T17:12:22.351978+03:00 uzak-erisim sshd[24780]: Failed password for yusuf from 198.51.100.210 port 41655 ssh2
+2026-12-14T17:12:44.234250+03:00 uzak-erisim sshd[6348]: Partial password for yusuf from 198.51.100.210 port 46664 ssh2
+2026-12-14T17:12:45.549781+03:00 uzak-erisim sshd[11041]: Accepted publickey for yusuf from 198.51.100.210 port 46664 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-14T18:08:28.401334+03:00 uzak-erisim sshd[14598]: Partial password for nobetci from 10.20.0.40 port 35895 ssh2
+2026-12-14T18:08:29.178506+03:00 uzak-erisim sshd[4381]: Accepted publickey for nobetci from 10.20.0.40 port 35895 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-14T18:40:07.349956+03:00 uzak-erisim sshd[28479]: Partial password for selin from 198.51.100.199 port 41588 ssh2
+2026-12-14T18:40:08.329955+03:00 uzak-erisim sshd[2448]: Accepted publickey for selin from 198.51.100.199 port 41588 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-14T19:14:01.204107+03:00 uzak-erisim sshd[24917]: Partial password for zeynep from 10.20.0.33 port 55333 ssh2
+2026-12-14T19:14:02.954584+03:00 uzak-erisim sshd[16439]: Accepted publickey for zeynep from 10.20.0.33 port 55333 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-14T19:19:28.637410+03:00 uzak-erisim sshd[9416]: Partial password for nobetci from 198.51.100.90 port 60772 ssh2
+2026-12-14T19:19:29.089762+03:00 uzak-erisim sshd[1490]: Accepted publickey for nobetci from 198.51.100.90 port 60772 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-15T02:21:41.796641+03:00 uzak-erisim sshd[20527]: Failed password for invalid user oracle from 198.18.93.29 port 53706 ssh2
+2026-12-15T03:07:01.250547+03:00 uzak-erisim sshd[8083]: Failed password for invalid user postgres from 198.18.200.83 port 58899 ssh2
+2026-12-15T03:56:37.946467+03:00 uzak-erisim sshd[4710]: Failed password for invalid user oracle from 198.18.211.148 port 59586 ssh2
+2026-12-15T04:45:29.739646+03:00 uzak-erisim sshd[26659]: Partial password for nobetci from 10.20.0.40 port 37261 ssh2
+2026-12-15T04:45:30.605027+03:00 uzak-erisim sshd[19881]: Accepted publickey for nobetci from 10.20.0.40 port 37261 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-15T08:15:54.858102+03:00 uzak-erisim sshd[30642]: Partial password for yusuf from 10.20.0.39 port 53137 ssh2
+2026-12-15T08:15:55.577867+03:00 uzak-erisim sshd[17313]: Accepted publickey for yusuf from 10.20.0.39 port 53137 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-15T08:27:51.629345+03:00 uzak-erisim sshd[22870]: Partial password for ayse from 198.51.100.24 port 33473 ssh2
+2026-12-15T08:27:52.459392+03:00 uzak-erisim sshd[26918]: Accepted publickey for ayse from 198.51.100.24 port 33473 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-15T09:13:20.893135+03:00 uzak-erisim sshd[10313]: Failed password for burak from 198.51.100.112 port 40000 ssh2
+2026-12-15T09:13:44.671289+03:00 uzak-erisim sshd[26592]: Partial password for burak from 198.51.100.112 port 39540 ssh2
+2026-12-15T09:13:45.195536+03:00 uzak-erisim sshd[23402]: Accepted publickey for burak from 198.51.100.112 port 39540 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-15T09:20:36.179867+03:00 uzak-erisim sshd[31846]: Partial password for can from 10.20.0.36 port 53219 ssh2
+2026-12-15T09:20:37.214093+03:00 uzak-erisim sshd[3846]: Accepted publickey for can from 10.20.0.36 port 53219 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-15T10:41:41.965714+03:00 uzak-erisim sshd[18052]: Failed password for invalid user ubuntu from 198.18.11.62 port 44296 ssh2
+2026-12-15T10:52:01.432525+03:00 uzak-erisim sshd[20241]: Partial password for mehmet from 192.0.2.17 port 52576 ssh2
+2026-12-15T10:52:02.421391+03:00 uzak-erisim sshd[4801]: Accepted publickey for mehmet from 192.0.2.17 port 52576 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-15T11:15:21.453280+03:00 uzak-erisim sshd[20232]: Failed password for can from 10.20.0.36 port 55133 ssh2
+2026-12-15T11:15:43.937616+03:00 uzak-erisim sshd[11335]: Partial password for can from 10.20.0.36 port 43935 ssh2
+2026-12-15T11:15:44.211246+03:00 uzak-erisim sshd[10047]: Accepted publickey for can from 10.20.0.36 port 43935 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-15T11:27:20.780226+03:00 uzak-erisim sshd[13109]: Failed password for invalid user git from 198.18.133.215 port 38743 ssh2
+2026-12-15T11:57:39.005392+03:00 uzak-erisim sshd[22179]: Failed password for invalid user test from 198.18.123.111 port 56586 ssh2
+2026-12-15T12:16:17.744297+03:00 uzak-erisim sshd[11200]: Partial password for selin from 198.51.100.199 port 49954 ssh2
+2026-12-15T12:16:18.397795+03:00 uzak-erisim sshd[12007]: Accepted publickey for selin from 198.51.100.199 port 49954 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-15T13:41:25.944982+03:00 uzak-erisim sshd[16030]: Partial password for deniz from 198.51.100.73 port 34355 ssh2
+2026-12-15T13:41:26.129732+03:00 uzak-erisim sshd[25901]: Accepted publickey for deniz from 198.51.100.73 port 34355 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-15T14:23:56.260100+03:00 uzak-erisim sshd[26495]: Partial password for fatma from 10.20.0.37 port 35971 ssh2
+2026-12-15T14:23:57.547692+03:00 uzak-erisim sshd[10125]: Accepted publickey for fatma from 10.20.0.37 port 35971 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-15T14:29:35.154317+03:00 uzak-erisim sshd[26194]: Partial password for hakan from 198.51.100.181 port 54630 ssh2
+2026-12-15T14:29:36.569428+03:00 uzak-erisim sshd[15035]: Accepted publickey for hakan from 198.51.100.181 port 54630 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-15T14:41:28.381592+03:00 uzak-erisim sshd[8911]: Partial password for zeynep from 198.51.100.77 port 52433 ssh2
+2026-12-15T14:41:29.212248+03:00 uzak-erisim sshd[28025]: Accepted publickey for zeynep from 198.51.100.77 port 52433 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-15T16:18:43.045402+03:00 uzak-erisim sshd[31798]: Partial password for ayse from 198.51.100.24 port 36487 ssh2
+2026-12-15T16:18:44.647872+03:00 uzak-erisim sshd[9889]: Accepted publickey for ayse from 198.51.100.24 port 36487 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-15T16:39:49.733257+03:00 uzak-erisim sshd[20137]: Partial password for elif from 192.0.2.51 port 45782 ssh2
+2026-12-15T16:39:50.000852+03:00 uzak-erisim sshd[28298]: Accepted publickey for elif from 192.0.2.51 port 45782 ssh2: ED25519 SHA256:CKXfhUqYPIVzWWKFV15i90uWnvT9hHmQXjDCWZi2VEZ
+2026-12-15T17:35:20.420817+03:00 uzak-erisim sshd[4669]: Partial password for mehmet from 192.0.2.17 port 40842 ssh2
+2026-12-15T17:35:21.228079+03:00 uzak-erisim sshd[25001]: Accepted publickey for mehmet from 192.0.2.17 port 40842 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-15T18:43:27.754070+03:00 uzak-erisim sshd[4331]: Failed password for zeynep from 10.20.0.33 port 42742 ssh2
+2026-12-15T18:43:51.526824+03:00 uzak-erisim sshd[15266]: Partial password for zeynep from 10.20.0.33 port 45454 ssh2
+2026-12-15T18:43:52.450220+03:00 uzak-erisim sshd[26266]: Accepted publickey for zeynep from 10.20.0.33 port 45454 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-15T22:38:33.306987+03:00 uzak-erisim sshd[2790]: Partial password for nobetci from 10.20.0.40 port 55275 ssh2
+2026-12-15T22:38:34.732141+03:00 uzak-erisim sshd[8976]: Accepted publickey for nobetci from 10.20.0.40 port 55275 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-16T04:24:38.438623+03:00 uzak-erisim sshd[30206]: Partial password for nobetci from 10.20.0.40 port 38516 ssh2
+2026-12-16T04:24:39.374399+03:00 uzak-erisim sshd[29293]: Accepted publickey for nobetci from 10.20.0.40 port 38516 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-16T06:03:37.910218+03:00 uzak-erisim sshd[31024]: Partial password for fatma from 198.51.100.155 port 60115 ssh2
+2026-12-16T06:03:38.561266+03:00 uzak-erisim sshd[31626]: Accepted publickey for fatma from 198.51.100.155 port 60115 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-16T07:52:31.354938+03:00 uzak-erisim sshd[30473]: Failed password for invalid user admin from 198.18.82.236 port 56761 ssh2
+2026-12-16T08:07:57.412190+03:00 uzak-erisim sshd[27308]: Partial password for mehmet from 192.0.2.88 port 52961 ssh2
+2026-12-16T08:07:58.685447+03:00 uzak-erisim sshd[11142]: Accepted publickey for mehmet from 192.0.2.88 port 52961 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-16T08:34:29.088361+03:00 uzak-erisim sshd[11960]: Partial password for can from 198.51.100.61 port 35605 ssh2
+2026-12-16T08:34:30.927409+03:00 uzak-erisim sshd[23138]: Accepted publickey for can from 198.51.100.61 port 35605 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-16T09:02:42.035251+03:00 uzak-erisim sshd[4792]: Partial password for nobetci from 10.20.0.40 port 35556 ssh2
+2026-12-16T09:02:43.321346+03:00 uzak-erisim sshd[10127]: Accepted publickey for nobetci from 10.20.0.40 port 35556 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-16T10:04:51.671724+03:00 uzak-erisim sshd[28890]: Partial password for zeynep from 10.20.0.33 port 33202 ssh2
+2026-12-16T10:04:52.531415+03:00 uzak-erisim sshd[27849]: Accepted publickey for zeynep from 10.20.0.33 port 33202 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-16T10:05:11.770095+03:00 uzak-erisim sshd[23529]: Partial password for fatma from 198.51.100.155 port 42018 ssh2
+2026-12-16T10:05:12.177005+03:00 uzak-erisim sshd[14765]: Accepted publickey for fatma from 198.51.100.155 port 42018 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-16T10:15:39.133598+03:00 uzak-erisim sshd[27066]: Partial password for selin from 198.51.100.199 port 46241 ssh2
+2026-12-16T10:15:40.867014+03:00 uzak-erisim sshd[7349]: Accepted publickey for selin from 198.51.100.199 port 46241 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-16T10:27:12.742197+03:00 uzak-erisim sshd[11196]: Failed password for invalid user user from 198.18.247.45 port 52215 ssh2
+2026-12-16T10:48:36.595394+03:00 uzak-erisim sshd[8340]: Partial password for zeynep from 10.20.0.33 port 40142 ssh2
+2026-12-16T10:48:37.114277+03:00 uzak-erisim sshd[1175]: Accepted publickey for zeynep from 10.20.0.33 port 40142 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-16T11:26:26.480621+03:00 uzak-erisim sshd[5974]: Failed password for invalid user git from 198.18.226.221 port 37462 ssh2
+2026-12-16T12:14:43.496616+03:00 uzak-erisim sshd[27375]: Partial password for elif from 192.0.2.51 port 39621 ssh2
+2026-12-16T12:14:44.169974+03:00 uzak-erisim sshd[14212]: Accepted publickey for elif from 192.0.2.51 port 39621 ssh2: ED25519 SHA256:CKXfhUqYPIVzWWKFV15i90uWnvT9hHmQXjDCWZi2VEZ
+2026-12-16T12:43:59.804877+03:00 uzak-erisim sshd[15277]: Partial password for deniz from 198.51.100.73 port 44351 ssh2
+2026-12-16T12:44:00.520553+03:00 uzak-erisim sshd[29349]: Accepted publickey for deniz from 198.51.100.73 port 44351 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-16T12:46:37.184865+03:00 uzak-erisim sshd[15349]: Failed password for invalid user oracle from 198.18.152.188 port 48038 ssh2
+2026-12-16T13:11:48.651025+03:00 uzak-erisim sshd[20686]: Partial password for yusuf from 10.20.0.39 port 41837 ssh2
+2026-12-16T13:11:49.357472+03:00 uzak-erisim sshd[11304]: Accepted publickey for yusuf from 10.20.0.39 port 41837 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-16T14:47:59.336655+03:00 uzak-erisim sshd[833]: Partial password for deniz from 198.51.100.73 port 58218 ssh2
+2026-12-16T14:48:00.959284+03:00 uzak-erisim sshd[11512]: Accepted publickey for deniz from 198.51.100.73 port 58218 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-16T14:51:30.297625+03:00 uzak-erisim sshd[22809]: Partial password for hakan from 198.51.100.181 port 60939 ssh2
+2026-12-16T14:51:31.379590+03:00 uzak-erisim sshd[26486]: Accepted publickey for hakan from 198.51.100.181 port 60939 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-16T14:56:36.247700+03:00 uzak-erisim sshd[29402]: Partial password for burak from 198.51.100.112 port 60158 ssh2
+2026-12-16T14:56:37.167486+03:00 uzak-erisim sshd[28355]: Accepted publickey for burak from 198.51.100.112 port 60158 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-16T15:29:59.929260+03:00 uzak-erisim sshd[25288]: Partial password for selin from 198.51.100.199 port 55768 ssh2
+2026-12-16T15:30:00.139537+03:00 uzak-erisim sshd[22025]: Accepted publickey for selin from 198.51.100.199 port 55768 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-16T15:37:59.608206+03:00 uzak-erisim sshd[11568]: Partial password for nobetci from 10.20.0.40 port 43548 ssh2
+2026-12-16T15:38:00.810884+03:00 uzak-erisim sshd[26884]: Accepted publickey for nobetci from 10.20.0.40 port 43548 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-16T15:49:00.888252+03:00 uzak-erisim sshd[5708]: Failed password for burak from 198.51.100.112 port 53068 ssh2
+2026-12-16T15:49:08.375781+03:00 uzak-erisim sshd[20831]: Failed password for burak from 198.51.100.112 port 58771 ssh2
+2026-12-16T15:49:30.171355+03:00 uzak-erisim sshd[23643]: Partial password for burak from 198.51.100.112 port 43877 ssh2
+2026-12-16T15:49:31.564219+03:00 uzak-erisim sshd[25709]: Accepted publickey for burak from 198.51.100.112 port 43877 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-16T15:53:39.353889+03:00 uzak-erisim sshd[27703]: Partial password for ayse from 10.20.0.31 port 40132 ssh2
+2026-12-16T15:53:40.564886+03:00 uzak-erisim sshd[2288]: Accepted publickey for ayse from 10.20.0.31 port 40132 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-16T15:59:32.219356+03:00 uzak-erisim sshd[28802]: Partial password for ayse from 10.20.0.31 port 54267 ssh2
+2026-12-16T15:59:33.945374+03:00 uzak-erisim sshd[10105]: Accepted publickey for ayse from 10.20.0.31 port 54267 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-16T16:33:35.781072+03:00 uzak-erisim sshd[19268]: Partial password for can from 10.20.0.36 port 49548 ssh2
+2026-12-16T16:33:36.515404+03:00 uzak-erisim sshd[26353]: Accepted publickey for can from 10.20.0.36 port 49548 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-16T16:57:14.040582+03:00 uzak-erisim sshd[8130]: Failed password for invalid user oracle from 198.18.222.214 port 53397 ssh2
+2026-12-16T17:20:49.661504+03:00 uzak-erisim sshd[25039]: Failed password for invalid user admin from 198.18.168.2 port 35984 ssh2
+2026-12-16T17:36:36.495367+03:00 uzak-erisim sshd[19930]: Failed password for invalid user test from 198.18.157.2 port 60633 ssh2
+2026-12-16T18:50:44.016985+03:00 uzak-erisim sshd[10042]: Partial password for mehmet from 198.51.100.40 port 47054 ssh2
+2026-12-16T18:50:45.947585+03:00 uzak-erisim sshd[5566]: Accepted publickey for mehmet from 198.51.100.40 port 47054 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-16T19:00:04.475970+03:00 uzak-erisim sshd[9553]: Failed password for invalid user test from 198.18.206.19 port 57625 ssh2
+2026-12-16T21:49:47.286128+03:00 uzak-erisim sshd[14531]: Failed password for invalid user user from 198.18.79.38 port 41417 ssh2
+2026-12-16T23:38:54.602501+03:00 uzak-erisim sshd[1676]: Failed password for invalid user ubuntu from 198.18.197.254 port 37656 ssh2
+2026-12-17T02:41:42.704511+03:00 uzak-erisim sshd[7713]: Failed password for invalid user postgres from 198.18.57.114 port 54038 ssh2
+2026-12-17T03:38:01.900505+03:00 uzak-erisim sshd[17558]: Failed password for invalid user postgres from 198.18.184.249 port 53218 ssh2
+2026-12-17T05:06:11.193199+03:00 uzak-erisim sshd[19565]: Failed password for invalid user ubuntu from 198.18.189.240 port 48014 ssh2
+2026-12-17T06:55:42.476853+03:00 uzak-erisim sshd[20934]: Failed password for invalid user ubuntu from 198.18.74.81 port 46077 ssh2
+2026-12-17T07:03:47.472676+03:00 uzak-erisim sshd[21224]: Partial password for mehmet from 192.0.2.17 port 60334 ssh2
+2026-12-17T07:03:48.141042+03:00 uzak-erisim sshd[17208]: Accepted publickey for mehmet from 192.0.2.17 port 60334 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-17T07:06:26.072112+03:00 uzak-erisim sshd[14217]: Partial password for nobetci from 10.20.0.40 port 55775 ssh2
+2026-12-17T07:06:27.714814+03:00 uzak-erisim sshd[3082]: Accepted publickey for nobetci from 10.20.0.40 port 55775 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-17T09:08:43.102226+03:00 uzak-erisim sshd[31046]: Failed password for root from 198.18.197.246 port 55569 ssh2
+2026-12-17T10:17:34.440684+03:00 uzak-erisim sshd[7711]: Partial password for zeynep from 198.51.100.77 port 48868 ssh2
+2026-12-17T10:17:35.453960+03:00 uzak-erisim sshd[4516]: Accepted publickey for zeynep from 198.51.100.77 port 48868 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-17T10:39:59.355442+03:00 uzak-erisim sshd[11589]: Partial password for deniz from 198.51.100.73 port 54204 ssh2
+2026-12-17T10:40:00.400856+03:00 uzak-erisim sshd[7146]: Accepted publickey for deniz from 198.51.100.73 port 54204 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-17T13:50:25.848275+03:00 uzak-erisim sshd[13517]: Partial password for yusuf from 10.20.0.39 port 40576 ssh2
+2026-12-17T13:50:26.019854+03:00 uzak-erisim sshd[20481]: Accepted publickey for yusuf from 10.20.0.39 port 40576 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-17T14:04:11.682949+03:00 uzak-erisim sshd[18946]: Failed password for selin from 198.51.100.199 port 48699 ssh2
+2026-12-17T14:04:25.605678+03:00 uzak-erisim sshd[12882]: Partial password for selin from 198.51.100.199 port 36113 ssh2
+2026-12-17T14:04:26.849066+03:00 uzak-erisim sshd[23742]: Accepted publickey for selin from 198.51.100.199 port 36113 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-17T15:00:21.067926+03:00 uzak-erisim sshd[23947]: Failed password for invalid user postgres from 198.18.96.126 port 38881 ssh2
+2026-12-17T15:04:45.326224+03:00 uzak-erisim sshd[23642]: Partial password for burak from 198.51.100.112 port 54820 ssh2
+2026-12-17T15:04:46.509803+03:00 uzak-erisim sshd[15770]: Accepted publickey for burak from 198.51.100.112 port 54820 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-17T15:17:04.914089+03:00 uzak-erisim sshd[21886]: Partial password for nobetci from 198.51.100.90 port 35303 ssh2
+2026-12-17T15:17:05.830599+03:00 uzak-erisim sshd[1671]: Accepted publickey for nobetci from 198.51.100.90 port 35303 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-17T15:28:06.903833+03:00 uzak-erisim sshd[3009]: Partial password for hakan from 192.0.2.23 port 40087 ssh2
+2026-12-17T15:28:07.464815+03:00 uzak-erisim sshd[30123]: Accepted publickey for hakan from 192.0.2.23 port 40087 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-17T15:49:59.153785+03:00 uzak-erisim sshd[25760]: Partial password for fatma from 198.51.100.155 port 53089 ssh2
+2026-12-17T15:50:00.672303+03:00 uzak-erisim sshd[28882]: Accepted publickey for fatma from 198.51.100.155 port 53089 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-17T15:54:29.588415+03:00 uzak-erisim sshd[957]: Partial password for can from 10.20.0.36 port 55957 ssh2
+2026-12-17T15:54:30.833349+03:00 uzak-erisim sshd[27290]: Accepted publickey for can from 10.20.0.36 port 55957 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-17T16:04:45.513310+03:00 uzak-erisim sshd[12268]: Failed password for invalid user user from 198.18.250.42 port 54774 ssh2
+2026-12-17T17:12:51.857667+03:00 uzak-erisim sshd[5922]: Partial password for ayse from 10.20.0.31 port 54276 ssh2
+2026-12-17T17:12:52.572351+03:00 uzak-erisim sshd[9284]: Accepted publickey for ayse from 10.20.0.31 port 54276 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-17T18:21:19.525255+03:00 uzak-erisim sshd[20632]: Partial password for deniz from 198.51.100.73 port 38590 ssh2
+2026-12-17T18:21:20.451344+03:00 uzak-erisim sshd[14737]: Accepted publickey for deniz from 198.51.100.73 port 38590 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-17T18:47:07.711158+03:00 uzak-erisim sshd[22581]: Partial password for mehmet from 198.51.100.40 port 53691 ssh2
+2026-12-17T18:47:08.978288+03:00 uzak-erisim sshd[3661]: Accepted publickey for mehmet from 198.51.100.40 port 53691 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-17T18:49:30.435616+03:00 uzak-erisim sshd[9633]: Failed password for invalid user oracle from 198.18.82.149 port 51032 ssh2
+2026-12-17T19:18:35.501917+03:00 uzak-erisim sshd[3324]: Failed password for invalid user ubuntu from 198.18.159.66 port 52809 ssh2
+2026-12-17T19:22:53.581602+03:00 uzak-erisim sshd[18487]: Failed password for invalid user oracle from 198.18.8.163 port 56963 ssh2
+2026-12-18T03:03:55.881371+03:00 uzak-erisim sshd[27723]: Failed password for invalid user test from 198.18.108.86 port 42237 ssh2
+2026-12-18T03:58:55.062502+03:00 uzak-erisim sshd[15033]: Partial password for nobetci from 10.20.0.40 port 53441 ssh2
+2026-12-18T03:58:56.459702+03:00 uzak-erisim sshd[3544]: Accepted publickey for nobetci from 10.20.0.40 port 53441 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-18T06:39:47.661986+03:00 uzak-erisim sshd[8382]: Failed password for invalid user git from 198.18.53.40 port 48119 ssh2
+2026-12-18T06:48:07.965860+03:00 uzak-erisim sshd[16774]: Partial password for nobetci from 10.20.0.40 port 44396 ssh2
+2026-12-18T06:48:08.624953+03:00 uzak-erisim sshd[18335]: Accepted publickey for nobetci from 10.20.0.40 port 44396 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-18T08:50:58.541531+03:00 uzak-erisim sshd[17500]: Partial password for burak from 198.51.100.112 port 45476 ssh2
+2026-12-18T08:50:59.885729+03:00 uzak-erisim sshd[31822]: Accepted publickey for burak from 198.51.100.112 port 45476 ssh2: ED25519 SHA256:S1h7juh1TUPSGPC8ry1APGYHaizR7wqo0UJxWUVoFT4
+2026-12-18T09:24:43.067269+03:00 uzak-erisim sshd[29835]: Partial password for can from 10.20.0.36 port 44507 ssh2
+2026-12-18T09:24:44.375107+03:00 uzak-erisim sshd[20299]: Accepted publickey for can from 10.20.0.36 port 44507 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-18T09:31:36.646919+03:00 uzak-erisim sshd[21465]: Partial password for can from 10.20.0.36 port 55500 ssh2
+2026-12-18T09:31:37.368675+03:00 uzak-erisim sshd[2005]: Accepted publickey for can from 10.20.0.36 port 55500 ssh2: ED25519 SHA256:tTOtiLTcT3qBKecwPWlL0R785UT4p6nGmL2FgEzgtD5
+2026-12-18T10:22:12.532962+03:00 uzak-erisim sshd[17251]: Failed password for invalid user admin from 198.18.37.226 port 33595 ssh2
+2026-12-18T10:26:13.059357+03:00 uzak-erisim sshd[5473]: Partial password for yusuf from 198.51.100.210 port 51238 ssh2
+2026-12-18T10:26:14.834922+03:00 uzak-erisim sshd[13355]: Accepted publickey for yusuf from 198.51.100.210 port 51238 ssh2: ED25519 SHA256:pHdmMvVEx2q8D5nb8uLkyq2YTBcXHORjMHmJzdtzGxV
+2026-12-18T10:44:12.674282+03:00 uzak-erisim sshd[13841]: Partial password for mehmet from 192.0.2.88 port 37489 ssh2
+2026-12-18T10:44:13.938171+03:00 uzak-erisim sshd[5131]: Accepted publickey for mehmet from 192.0.2.88 port 37489 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-18T11:03:21.581772+03:00 uzak-erisim sshd[28776]: Partial password for zeynep from 198.51.100.77 port 53128 ssh2
+2026-12-18T11:03:22.172937+03:00 uzak-erisim sshd[1212]: Accepted publickey for zeynep from 198.51.100.77 port 53128 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-18T11:29:20.624252+03:00 uzak-erisim sshd[9476]: Partial password for mehmet from 198.51.100.40 port 43027 ssh2
+2026-12-18T11:29:21.195345+03:00 uzak-erisim sshd[27346]: Accepted publickey for mehmet from 198.51.100.40 port 43027 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-18T12:35:44.223630+03:00 uzak-erisim sshd[10956]: Partial password for deniz from 198.51.100.73 port 33523 ssh2
+2026-12-18T12:35:45.973252+03:00 uzak-erisim sshd[5318]: Accepted publickey for deniz from 198.51.100.73 port 33523 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-18T14:56:09.650885+03:00 uzak-erisim sshd[10149]: Partial password for fatma from 198.51.100.155 port 55862 ssh2
+2026-12-18T14:56:10.547096+03:00 uzak-erisim sshd[14334]: Accepted publickey for fatma from 198.51.100.155 port 55862 ssh2: ED25519 SHA256:ldd3c1fQJh9hF99MbiY8IgMAtGHR8pUiDWX7KTdaID4
+2026-12-18T15:18:34.963985+03:00 uzak-erisim sshd[22786]: Partial password for hakan from 198.51.100.181 port 39418 ssh2
+2026-12-18T15:18:35.882685+03:00 uzak-erisim sshd[29682]: Accepted publickey for hakan from 198.51.100.181 port 39418 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-18T15:54:27.453526+03:00 uzak-erisim sshd[24129]: Partial password for ayse from 198.51.100.24 port 55630 ssh2
+2026-12-18T15:54:28.325119+03:00 uzak-erisim sshd[20860]: Accepted publickey for ayse from 198.51.100.24 port 55630 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-18T16:39:51.024063+03:00 uzak-erisim sshd[14310]: Failed password for invalid user test from 198.18.240.5 port 56613 ssh2
+2026-12-18T17:21:08.026931+03:00 uzak-erisim sshd[23225]: Failed password for ayse from 10.20.0.31 port 43769 ssh2
+2026-12-18T17:21:28.941018+03:00 uzak-erisim sshd[13304]: Partial password for ayse from 10.20.0.31 port 46503 ssh2
+2026-12-18T17:21:29.975557+03:00 uzak-erisim sshd[17647]: Accepted publickey for ayse from 10.20.0.31 port 46503 ssh2: ED25519 SHA256:Z1HpN8DdqD4kZUPHdZCm4B9Zruxygn8BhHCriaH2mkY
+2026-12-18T17:43:35.818106+03:00 uzak-erisim sshd[19088]: Partial password for hakan from 198.51.100.181 port 33770 ssh2
+2026-12-18T17:43:36.347817+03:00 uzak-erisim sshd[20159]: Accepted publickey for hakan from 198.51.100.181 port 33770 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-18T17:45:48.477142+03:00 uzak-erisim sshd[1839]: Partial password for deniz from 198.51.100.73 port 60048 ssh2
+2026-12-18T17:45:49.228588+03:00 uzak-erisim sshd[24511]: Accepted publickey for deniz from 198.51.100.73 port 60048 ssh2: ED25519 SHA256:2tNVU6NXHMzuxYlMxXz0xB4Vs5cZhFHvOkABwDtcGXo
+2026-12-18T18:11:57.688191+03:00 uzak-erisim sshd[28035]: Failed password for zeynep from 198.51.100.77 port 40365 ssh2
+2026-12-18T18:12:20.315122+03:00 uzak-erisim sshd[27779]: Partial password for zeynep from 198.51.100.77 port 59260 ssh2
+2026-12-18T18:12:21.015352+03:00 uzak-erisim sshd[7405]: Accepted publickey for zeynep from 198.51.100.77 port 59260 ssh2: ED25519 SHA256:Ql5czcy7woLFuWKGktkbEjCnNIId8lrSmardzekFdWX
+2026-12-18T18:38:59.653016+03:00 uzak-erisim sshd[15219]: Failed password for selin from 198.51.100.199 port 34424 ssh2
+2026-12-18T18:39:16.650341+03:00 uzak-erisim sshd[4942]: Partial password for selin from 198.51.100.199 port 58261 ssh2
+2026-12-18T18:39:17.840481+03:00 uzak-erisim sshd[10393]: Accepted publickey for selin from 198.51.100.199 port 58261 ssh2: ED25519 SHA256:DvOli0ialEF5deXwhgX0YjgMZma46h7rpVVzWlTlZh3
+2026-12-18T20:23:51.661960+03:00 uzak-erisim sshd[5837]: Failed password for invalid user user from 198.18.144.22 port 39544 ssh2
+2026-12-18T20:54:03.509820+03:00 uzak-erisim sshd[20273]: Failed password for invalid user admin from 198.18.135.198 port 52274 ssh2
+2026-12-19T05:58:41.004536+03:00 uzak-erisim sshd[10265]: Partial password for nobetci from 10.20.0.40 port 60698 ssh2
+2026-12-19T05:58:42.383095+03:00 uzak-erisim sshd[2111]: Accepted publickey for nobetci from 10.20.0.40 port 60698 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-19T07:46:42.107841+03:00 uzak-erisim sshd[17826]: Failed password for invalid user user from 198.18.244.177 port 43271 ssh2
+2026-12-19T10:16:29.988303+03:00 uzak-erisim sshd[11993]: Failed password for invalid user ubuntu from 198.18.74.146 port 35272 ssh2
+2026-12-19T10:26:47.272711+03:00 uzak-erisim sshd[19877]: Partial password for nobetci from 198.51.100.90 port 59121 ssh2
+2026-12-19T10:26:48.019713+03:00 uzak-erisim sshd[7734]: Accepted publickey for nobetci from 198.51.100.90 port 59121 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-19T12:08:32.780912+03:00 uzak-erisim sshd[15805]: Failed password for invalid user oracle from 198.18.209.186 port 45398 ssh2
+2026-12-19T14:32:30.119630+03:00 uzak-erisim sshd[20948]: Partial password for hakan from 192.0.2.23 port 33600 ssh2
+2026-12-19T14:32:31.424674+03:00 uzak-erisim sshd[7328]: Accepted publickey for hakan from 192.0.2.23 port 33600 ssh2: ED25519 SHA256:DfBY0FKEH2iKXg4GTKAeFooffizl8xKW1WRCILCnp8n
+2026-12-19T14:53:18.740772+03:00 uzak-erisim sshd[15541]: Failed password for invalid user oracle from 198.18.81.145 port 34753 ssh2
+2026-12-19T15:49:00.188037+03:00 uzak-erisim sshd[13445]: Partial password for mehmet from 192.0.2.17 port 34319 ssh2
+2026-12-19T15:49:01.257271+03:00 uzak-erisim sshd[28716]: Accepted publickey for mehmet from 192.0.2.17 port 34319 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-19T16:10:33.408113+03:00 uzak-erisim sshd[16366]: Failed password for nobetci from 198.51.100.90 port 58438 ssh2
+2026-12-19T16:10:42.856627+03:00 uzak-erisim sshd[26201]: Partial password for nobetci from 198.51.100.90 port 46007 ssh2
+2026-12-19T16:10:43.880236+03:00 uzak-erisim sshd[7928]: Accepted publickey for nobetci from 198.51.100.90 port 46007 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-19T17:35:20.910942+03:00 uzak-erisim sshd[15674]: Partial password for mehmet from 198.51.100.40 port 46422 ssh2
+2026-12-19T17:35:21.464650+03:00 uzak-erisim sshd[29185]: Accepted publickey for mehmet from 198.51.100.40 port 46422 ssh2: ED25519 SHA256:yKwYdekKRJN5yqkAMQ5ga5sNe6AKSgyXmebTHcUrSbK
+2026-12-19T21:56:11.152635+03:00 uzak-erisim sshd[5268]: Failed password for invalid user postgres from 198.18.39.144 port 60450 ssh2
+2026-12-20T00:55:07.206157+03:00 uzak-erisim sshd[21372]: Partial password for nobetci from 198.51.100.90 port 32977 ssh2
+2026-12-20T00:55:08.537484+03:00 uzak-erisim sshd[28487]: Accepted publickey for nobetci from 198.51.100.90 port 32977 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-20T01:45:03.985381+03:00 uzak-erisim sshd[11536]: Failed password for root from 198.18.105.118 port 46162 ssh2
+2026-12-20T02:39:17.249492+03:00 uzak-erisim sshd[12988]: Failed password for invalid user test from 198.18.199.67 port 47160 ssh2
+2026-12-20T05:15:08.559730+03:00 uzak-erisim sshd[4745]: Failed password for invalid user admin from 198.18.184.246 port 57812 ssh2
+2026-12-20T11:05:51.530260+03:00 uzak-erisim sshd[15199]: Failed password for root from 198.18.94.51 port 33210 ssh2
+2026-12-20T15:15:33.707545+03:00 uzak-erisim sshd[1572]: Partial password for nobetci from 198.51.100.90 port 54119 ssh2
+2026-12-20T15:15:34.285766+03:00 uzak-erisim sshd[12067]: Accepted publickey for nobetci from 198.51.100.90 port 54119 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
+2026-12-20T17:18:36.178655+03:00 uzak-erisim sshd[31539]: Failed password for invalid user test from 198.18.107.168 port 59624 ssh2
+2026-12-20T18:16:11.543088+03:00 uzak-erisim sshd[27052]: Partial password for nobetci from 198.51.100.90 port 41388 ssh2
+2026-12-20T18:16:12.865970+03:00 uzak-erisim sshd[16041]: Accepted publickey for nobetci from 198.51.100.90 port 41388 ssh2: ED25519 SHA256:aB7FywMO7Q6m92WvMus9T2sWmAMFYF1B21MEFi31dOr
