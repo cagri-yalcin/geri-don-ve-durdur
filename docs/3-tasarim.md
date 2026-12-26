@@ -48,7 +48,7 @@ flowchart LR
 **Eşiklerin dayanağı**
 
 - **45 gün:** CIS Controls v8, 5.3 numaralı önlem: 45 gün kullanılmayan hesap silinmeli ya da kapatılmalı.
-- **5 yanlış, 10 dakika:** Örnek geçmişte çalışanlar bir girişte en çok 3 kez yanılıyor. Örnek veri uydurma olduğu için bu, başlangıç değeridir; gerçek kurumda kendi loglarından yeniden ölçülmelidir.
+- **5 yanlış, 10 dakika:** Örnek verilerde bir çalışan 10 dakikada en çok 4 kez yanılıyor. Örnek veri uydurma olduğu için bu, başlangıç değeridir; gerçek kurumda kendi loglarından yeniden ölçülmelidir.
 - **/24 ağ:** Ev bağlantısında adresin son sayısı sık değişir, ağ daha seyrek değişir.
 
 ### Sözde kod
