@@ -179,7 +179,8 @@ python panel.py alarmlar.jsonl
 | [`tests/`](tests) | tests with attack and clean data, run on Linux and Windows |
 | [`kayitlar/`](kayitlar) | raw logs, pcap files, alerts, screenshots and video from the lab |
 | [`docs/1-olay-analizi.pdf`](docs/1-olay-analizi.pdf) | incident analysis with sources (Turkish) |
-| [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md) | peer evasion day, not held yet |
+| [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md) | evasion self-test; peer day not held yet |
+| [`docs/7-final-raporu.pdf`](docs/7-final-raporu.pdf), [`docs/7-sunum.pdf`](docs/7-sunum.pdf) | final report and slides (PDF) |
 
 ```
 python -m pip install -r requirements.txt   # pytest only

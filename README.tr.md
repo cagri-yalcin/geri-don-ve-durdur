@@ -24,7 +24,7 @@ Bu depo o girişi kapalı bir lab'da yeniden canlandırır ve şu soruya cevap a
 | 4. Tespit aracı ve testler | [`detector.py`](detector.py), [`tespit/`](tespit), [`tests/`](tests) |
 | Bonus: web paneli ve Sigma kuralları | [`panel.py`](panel.py), [`panel/`](panel), [`sigma/`](sigma), [ATT&CK katmanı](docs/attack-katmani.json) |
 | 5. Sonuç tablosu ve atlatma kayıtları | [`docs/5-sonuclar.md`](docs/5-sonuclar.md), [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md), [`kayitlar/`](kayitlar), [ekran kaydı](kayitlar/ekran/panel-senaryolar.mp4) |
-| 6. Final raporu ve sunum | `docs/7-final-raporu.pdf`, `docs/7-sunum.pdf` |
+| 6. Final raporu ve sunum | [`docs/7-final-raporu.pdf`](docs/7-final-raporu.pdf), [`docs/7-sunum.pdf`](docs/7-sunum.pdf) |
 
 ## Kurulum
 
