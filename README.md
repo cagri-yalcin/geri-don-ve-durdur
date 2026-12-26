@@ -207,7 +207,7 @@ python panel.py alarmlar.jsonl
 | [`tests/`](tests) | tests with attack and clean data, run on Linux and Windows |
 | [`kayitlar/`](kayitlar) | raw logs, pcap files, alerts, screenshots and video from the lab |
 | [`docs/1-olay-analizi.pdf`](docs/1-olay-analizi.pdf) | incident analysis with sources (Turkish) |
-| [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md) | evasion self-test; peer day not held yet |
+| [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md) | evasion day (self-conducted, as the instructor directed) |
 | [`docs/7-final-raporu.pdf`](docs/7-final-raporu.pdf), [`docs/7-sunum.pdf`](docs/7-sunum.pdf) | final report and slides (PDF) |
 | [`docs/9-diger-olaylar-analizi.md`](docs/9-diger-olaylar-analizi.md) | defensive analysis of the other four incidents (Turkish) |
 
