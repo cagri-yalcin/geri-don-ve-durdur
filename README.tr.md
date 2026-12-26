@@ -25,6 +25,7 @@ Bu depo o girişi kapalı bir lab'da yeniden canlandırır ve şu soruya cevap a
 | Bonus: web paneli ve Sigma kuralları | [`panel.py`](panel.py), [`panel/`](panel), [`sigma/`](sigma), [ATT&CK katmanı](docs/attack-katmani.json) |
 | 5. Sonuç tablosu ve atlatma kayıtları | [`docs/5-sonuclar.md`](docs/5-sonuclar.md), [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md), [`kayitlar/`](kayitlar), [ekran kaydı](kayitlar/ekran/panel-senaryolar.mp4) |
 | 6. Final raporu ve sunum | [`docs/7-final-raporu.pdf`](docs/7-final-raporu.pdf), [`docs/7-sunum.pdf`](docs/7-sunum.pdf) |
+| Ek: Diğer dört olayın analizi | [`docs/9-diger-olaylar-analizi.md`](docs/9-diger-olaylar-analizi.md) |
 
 ## Kurulum
 
@@ -89,6 +90,10 @@ python -m pytest
 ```
 
 `ornekler/` klasöründe lab'dan iki saldırı logu, saldırı içermeyen iki log ve dünyadan olaylara göre üretilmiş üç log (`olay_*.log`) vardır. `saldiri_*.log` dosyaları lab'daki gerçek sshd'nin yazdığı satırlardır. `gecmis.log` ve `temiz.log` [`araclar/ornek_veri.py`](araclar/ornek_veri.py) ile üretilmiş uydurma veridir; hiçbir gerçek kişiye ya da kuruma ait bilgi içermez.
+
+## Diğer dört olay (analiz)
+
+Araç, lab ve panel yalnızca Colonial için — derin iş o. Yönergedeki diğer dört olayı (Log4Shell, Equifax, Heartbleed, Mirai) ise zafiyetli ortam kurup saldırı çalıştırmadan, **savunmacının gözünden analiz** ettim: ne oldu, hangi ATT&CK tekniği, hangi iz, ne engellerdi. Hepsi: [`docs/9-diger-olaylar-analizi.md`](docs/9-diger-olaylar-analizi.md). Beş olayda da ilk soru aynı: "bizde nerede var?" — Colonial'ı uçtan uca bir araca dönüştürdüm, diğerlerini analizde bıraktım.
 
 ## Güvenlik ve etik
 

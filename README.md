@@ -114,6 +114,19 @@ Three later breaches started the same way: a password, and no second factor. The
 
 The first six rules already caught all three, and K1 fires in each. Names, addresses, times and counts are invented, and two of these breaches happened in the cloud, not over SSH: [`docs/8-dunyadan-olaylar.md`](docs/8-dunyadan-olaylar.md) (Turkish).
 
+## The assignment's other four incidents
+
+The built tool, lab and panel are all for Colonial — that is the deep work. For the four other incidents in the brief I wrote a **defensive analysis** instead: no vulnerable lab and no exploit, just what happened, the ATT&CK technique, the trace a defender would watch for, and what would have stopped it. Full write-up: [`docs/9-diger-olaylar-analizi.md`](docs/9-diger-olaylar-analizi.md) (Turkish).
+
+| Incident | ATT&CK | What would have stopped it |
+|---|---|---|
+| Heartbleed, 2014 | T1190 | Patch OpenSSL, rotate keys |
+| Mirai, 2016 | T1110 · T1078.001 | Change default passwords, disable telnet |
+| Equifax, 2017 | T1190 | Apply and verify the Struts patch |
+| Log4Shell, 2021 | T1190 | Patch Log4j, restrict app-server egress |
+
+All five share one first question — *where do we have this?* Colonial is the one I turned into a full tool.
+
 ## How it fits together
 
 ```mermaid
@@ -181,6 +194,7 @@ python panel.py alarmlar.jsonl
 | [`docs/1-olay-analizi.pdf`](docs/1-olay-analizi.pdf) | incident analysis with sources (Turkish) |
 | [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md) | evasion self-test; peer day not held yet |
 | [`docs/7-final-raporu.pdf`](docs/7-final-raporu.pdf), [`docs/7-sunum.pdf`](docs/7-sunum.pdf) | final report and slides (PDF) |
+| [`docs/9-diger-olaylar-analizi.md`](docs/9-diger-olaylar-analizi.md) | defensive analysis of the other four incidents (Turkish) |
 
 ```
 python -m pip install -r requirements.txt   # pytest only
