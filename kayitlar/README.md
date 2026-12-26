@@ -21,6 +21,8 @@ Lab'ın 26 Aralık 2026 tarihli üç çalışmasının ham kayıtları.
 
 **Yayılma.** Saldırgan doğru parolayla girer, sonra aynı adresten beş çalışan hesabını birer kez dener: `yayilma.log`, `yayilma.pcap`.
 
+**Atlatma öz testi.** `atlatma-1-yavas.log` (yavaşlatma) ve `atlatma-2-rotasyon.log` (kaynak IP değiştirme). Ayrıntı: [`docs/6-atlatma-kaydi.md`](../docs/6-atlatma-kaydi.md).
+
 **Ekran kaydı.** `ekran/panel-senaryolar.mp4`: panelde beş kayıtlı senaryonun arka arkaya oynaması, iki dakikadan biraz uzun.
 
 `ornekler/` klasöründeki `saldiri_kart.log` ve `saldiri_gercek.log` da aynı lab'da betikle üretildi; testler onları kullanır.

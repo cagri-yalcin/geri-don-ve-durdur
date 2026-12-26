@@ -18,7 +18,7 @@ from tespit.kurallar import (
     k2_yanlislardan_sonra_dogru,
     k3_uyuyan_hesap,
     k4_alisilmadik_giris,
-    k5_tek_adresten_cok_hesap,
+    k5_cok_hesaba_deneme,
     k6_supheli_adres_yayiliyor,
     k7_yontem_degisti,
 )
@@ -185,7 +185,7 @@ CALISANLAR = ("ayse", "burak", "elif", "mehmet", "zeynep")
 def sirayla_dene(bellek, hesaplar, kaynak=YABANCI, ara=timedelta(seconds=30)):
     """Her hesaba bir yanlış parola; K5'in verdiği alarmları döndürür."""
     denemeler = (yanlis(hesap, kaynak, OGLEN + sira * ara) for sira, hesap in enumerate(hesaplar))
-    return [alarm for olay in denemeler if (alarm := k5_tek_adresten_cok_hesap(olay, bellek))]
+    return [alarm for olay in denemeler if (alarm := k5_cok_hesaba_deneme(olay, bellek))]
 
 
 def test_k5_dort_farkli_hesap():
@@ -207,9 +207,11 @@ def test_k5_var_olmayan_hesaplar_gurultudur():
     assert not sirayla_dene(hafiza(ayse=1), ["admin", "ubuntu", "test", "root", "oracle"])
 
 
-def test_k5_farkli_adreslerin_denemeleri_toplanmaz():
+def test_k5_farkli_adreslerden_gelse_de_yakalar():
+    """Atlatma yaması: saldırgan her hesabı farklı adresten dense de K5 hepsini toplar."""
     bellek = hafiza(**dict.fromkeys(CALISANLAR, 1))
-    assert not [a for i, h in enumerate(CALISANLAR) for a in sirayla_dene(bellek, [h], f"198.18.0.{i + 1}")]
+    alarmlar = [a for i, h in enumerate(CALISANLAR) for a in sirayla_dene(bellek, [h], f"203.0.113.{i + 1}")]
+    assert len(alarmlar) == 1 and alarmlar[0].onem == "orta"
 
 
 # ---------------------------------------------------------------- K6: şüpheli adres yayılıyor (ilişki)

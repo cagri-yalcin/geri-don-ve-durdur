@@ -23,7 +23,7 @@ OFIS_AGI = "10.20.0.0/24"  # K1: buradan parolayla giriş serbest
 ESIK = 5  # K2: kaç yanlış parola
 PENCERE = timedelta(minutes=10)  # K2 ve K5: ne kadar süre içinde
 UYKU = timedelta(days=45)  # K3: kaç gün kullanılmayan hesap "uyuyor" sayılır
-HESAP_ESIGI = 4  # K5: tek adresten kaç farklı çalışan hesabı
+HESAP_ESIGI = 4  # K5: kaç farklı çalışan hesabı yanlış parola alırsa
 SUPHE = timedelta(hours=24)  # K6: yüksek alarm veren adres ne kadar süre şüpheli kalır
 
 
@@ -43,7 +43,7 @@ class Hafiza:
     def __init__(self) -> None:
         self.profiller: dict[str, Profil] = {}  # hesap adı -> Profil
         self.yanlislar: dict[str, list[Olay]] = defaultdict(list)  # hesap adı -> yanlış denemeler
-        self.adresler: dict[str, list[Olay]] = defaultdict(list)  # adres -> yanlış denemeler
+        self.taramalar: list[Olay] = []  # bilinen hesaplara gelen yakın yanlış denemeler (adresten bağımsız)
         self.supheliler: dict[str, Alarm] = {}  # adres -> onu şüpheli yapan yüksek alarm
         self.yayilanlar: set[str] = set()  # başka hesabı denediği bildirilmiş adresler
 
@@ -159,26 +159,27 @@ def k4_alisilmadik_giris(olay: Olay, hafiza: Hafiza) -> Alarm | None:
     )
 
 
-def k5_tek_adresten_cok_hesap(olay: Olay, hafiza: Hafiza) -> Alarm | None:
-    """K5, eşik, T1110.003. Bir adres, PENCERE içinde en az HESAP_ESIGI farklı çalışanı denemiş.
+def k5_cok_hesaba_deneme(olay: Olay, hafiza: Hafiza) -> Alarm | None:
+    """K5, eşik, T1110.003. PENCERE içinde en az HESAP_ESIGI farklı çalışan hesabı yanlış parola almış.
 
-    Her hesaba bir iki deneme düştüğü için K2 bunu göremez. Yalnızca var olan hesaplar sayılır:
+    Kaynak adrese bakmaz: saldırgan her hesabı farklı adresten dense bile hedeflediği hesaplar aynı
+    kalır. Her hesaba bir iki deneme düştüğü için K2 bunu göremez. Yalnızca var olan hesaplar sayılır:
     "admin", "ubuntu" gibi adları deneyen internet gürültüsü alarm vermez.
     """
     if olay.basarili or olay.hesap not in hafiza.profiller:
         return None
-    yakin = [y for y in hafiza.adresler[olay.kaynak] if olay.zaman - y.zaman <= PENCERE] + [olay]
-    hafiza.adresler[olay.kaynak] = yakin
+    yakin = [y for y in hafiza.taramalar if olay.zaman - y.zaman <= PENCERE] + [olay]
+    hafiza.taramalar = yakin
     hesaplar = {yanlis.hesap for yanlis in yakin}
     if len(hesaplar) < HESAP_ESIGI:
         return None
-    hafiza.adresler[olay.kaynak] = []  # aynı denemeler ikinci kez bildirilmesin
+    hafiza.taramalar = []  # aynı denemeler ikinci kez bildirilmesin
     return alarm_yaz(
         olay,
-        kural="K5 Tek adresten çok hesap",
+        kural="K5 Çok hesaba parola denemesi",
         teknik="T1110.003",
         onem="orta",
-        aciklama=f"{len(hesaplar)} farklı hesap denendi: {', '.join(sorted(hesaplar))}",
+        aciklama=f"{len(hesaplar)} farklı hesap kısa sürede denendi: {', '.join(sorted(hesaplar))}",
         kanit=[yanlis.satir for yanlis in yakin],
     )
 
@@ -231,7 +232,7 @@ KURALLAR = [
     k2_yanlislardan_sonra_dogru,
     k3_uyuyan_hesap,
     k4_alisilmadik_giris,
-    k5_tek_adresten_cok_hesap,
+    k5_cok_hesaba_deneme,
     k6_supheli_adres_yayiliyor,
     k7_yontem_degisti,
 ]
@@ -239,7 +240,7 @@ KURALLAR = [
 GECMIS_ISTEYEN = {
     k3_uyuyan_hesap,
     k4_alisilmadik_giris,
-    k5_tek_adresten_cok_hesap,
+    k5_cok_hesaba_deneme,
     k6_supheli_adres_yayiliyor,
     k7_yontem_degisti,
 }

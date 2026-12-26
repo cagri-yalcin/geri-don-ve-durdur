@@ -64,7 +64,7 @@ python detector.py --baseline ornekler/gecmis.log --input ornekler/saldiri_kart.
 | 🟡 **K2** | Did 5 or more wrong passwords come first, within 10 minutes? | threshold | T1110 | not expected, the password was already right |
 | 🔴 **K3** | Has the account been unused for 45 days or more? | behaviour | T1078 | would fire |
 | 🟡 **K4** | Is the network or the hour new for this account? | behaviour | T1078 | unknown, never published |
-| 🟡 **K5** | Has one address tried 4 or more employee accounts within 10 minutes? | threshold | T1110.003 | not expected |
+| 🟡 **K5** | Have 4 or more employee accounts been tried within 10 minutes, even from different addresses? | threshold | T1110.003 | not expected |
 | 🔴 **K6** | Is an address that raised a high alert now moving to another account? | correlation | T1078 | unknown, never published |
 | 🔴 **K7** | Did an account that always used a second step log in with a password alone? | behaviour | T1078 | not expected, the account asked for no second step |
 
@@ -191,7 +191,7 @@ python -m pytest
 - It sees only lines that reach the log server.
 - An attacker already present in the past logs counts as a habit.
 - K4 also fires for people who travel or work late, so alone it is only medium.
-- K5 and K6 follow an address. If the attacker returns from another one, they cannot link the two; the rules that follow the account still work.
+- K6 follows an address, so an attacker who returns from a new one breaks the link to earlier alerts. K5 counts per account, and the account-state rules still work (see the evasion self-test, [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md)).
 - It reads sshd logs with ISO 8601 timestamps. A real VPN needs its own reader.
 
 ---

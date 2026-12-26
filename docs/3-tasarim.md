@@ -44,7 +44,7 @@ flowchart LR
 | **K2** yanlışlardan sonra doğru | eşik | T1110 | 10 dakikada en az 5 yanlış, ardından doğru parola | Olay kartındaki iz. Parolasını karıştıran çalışan 5'e pek ulaşmaz. |
 | **K3** uyuyan hesap | davranış | T1078 | 45 gündür girilmemiş hesaba giriş **ya da deneme** | Colonial'da kullanılan hesap artık kullanımda değildi. Kimsenin dokunmaması gereken hesapta tek bir yanlış parola bile haberdir. |
 | **K4** alışılmadık giriş | davranış | T1078 | hesabın tanımadığı ağ ya da saat | Parola çalınabilir, alışkanlık çalınmaz. |
-| **K5** tek adresten çok hesap | eşik | T1110.003 | bir adres 10 dakikada en az 4 farklı çalışan hesabını yanlış parolayla denemiş | Her hesaba bir deneme düştüğü için K2 bunu göremez. |
+| **K5** çok hesaba parola denemesi | eşik | T1110.003 | 10 dakikada en az 4 farklı çalışan hesabı yanlış parola almış, kaynak adres aynı olmasa da | Her hesaba bir deneme düştüğü için K2 göremez; adrese bakmadığı için IP değiştirerek atlatılamaz. |
 | **K6** şüpheli adres yayılıyor | ilişki | T1078 | yüksek alarm vermiş adres, 24 saat içinde başka bir hesaba geçmiş | Analistin ilk sorusunu kendiliğinden cevaplar: "Aynı adres başka kimi denedi?" |
 | **K7** yöntem değişti | davranış | T1078 | hep ikinci adımla giren hesap, bu kez yalnızca parolayla girmiş | K1 ofis ağına bakmaz. Çalınmış parola ofisten ve tanıdık saatte kullanılırsa K1 ve K4 susar, bu kural görür. |
 
@@ -52,7 +52,7 @@ flowchart LR
 
 - **45 gün:** CIS Controls v8, 5.3 numaralı önlem: 45 gün kullanılmayan hesap silinmeli ya da kapatılmalı.
 - **5 yanlış, 10 dakika:** Örnek verilerde bir çalışan 10 dakikada en çok 4 kez yanılıyor. Örnek veri uydurma olduğu için bu, başlangıç değeridir; gerçek kurumda kendi loglarından yeniden ölçülmelidir.
-- **4 hesap:** Örnek verilerde tek adresten 10 dakikada bu kadar farklı çalışan hesabı hiç denenmiyor. Kalabalık bir ofis tek adresten çıkıyorsa eşik yükseltilmeli.
+- **4 hesap:** Örnek verilerde 10 dakikada bu kadar farklı çalışan hesabı hiç yanlış parola almıyor. Büyük bir ofiste eşik yükseltilmeli.
 - **24 saat:** Başlangıç değeri. Adres sonsuza kadar şüpheli kalmaz, çünkü ev bağlantılarında adres el değiştirir.
 - **/24 ağ:** Ev bağlantısında adresin son sayısı sık değişir, ağ daha seyrek değişir.
 
@@ -104,7 +104,7 @@ iki neden varsa                                   -> ALARM (yüksek)
 
 ```
 giriş başarılıysa ya da hesap hiç var olmadıysa   -> alarm yok
-yakın = bu adresin son 10 dakikadaki yanlışları + bu deneme
+yakın = son 10 dakikada bilinen hesaplara gelen bütün yanlışlar + bu deneme
 yakındaki farklı hesap sayısı 4'ten azsa          -> alarm yok
 değilse: listeyi boşalt                           -> ALARM (orta), kanıt: bütün denemeler
 ```
@@ -141,7 +141,7 @@ değilse                                           -> ALARM (yüksek)
 - Araç günlüğe yazılanı görür. Log sunucusuna ulaşmayan satırı göremez.
 - Geçmişi kirliyse, yani saldırgan geçmiş loglarda zaten varsa, onu "alışkanlık" sayar.
 - K4, seyahate çıkan ya da gece çalışan çalışanda da çalar; bu yüzden tek başına "orta" önemdedir.
-- K5 ve K6 adrese bakar. Aynı saldırgan başka adresten gelirse ikisi arasında bağ kuramaz; hesaba bakan kurallar yine çalışır.
+- K6 adrese bakar: aynı saldırgan başka adresten gelirse önceki alarmıyla bağ kuramaz. K5 ise artık adrese bakmıyor (atlatma günü yaması), hesaba bakan kurallar da çalışır.
 - Log zaman damgaları yıl ve saat dilimi içermelidir (ISO 8601). Eski `Dec 26 02:40:58` biçimi ve saat dilimi yazmayan satırlar okunmaz. Dosyada okunabilen hiç giriş yoksa araç uyarır.
 
 ## 6. Sigma karşılıkları
