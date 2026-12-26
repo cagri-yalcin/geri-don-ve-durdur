@@ -1,11 +1,12 @@
 """Web paneli: doğru dosyayı, yalnızca bu bilgisayara veriyor mu?"""
 
+import json
 import threading
 from urllib.request import urlopen
 
 import pytest
 
-from panel import sunucu
+from panel import KAYIT, sunucu
 
 
 @pytest.fixture
@@ -42,3 +43,11 @@ def test_sayfayi_verir(adres):
 
 def test_yalnizca_bu_bilgisayardan_acilir(adres):
     assert adres[2].server_address[0] == "127.0.0.1"
+
+
+def test_kayit_araci_yeniden_calistirir(adres):
+    _, kok, _ = adres
+    kayit = json.loads(oku(kok + "/kayit"))
+    alarmlar = [alarm for adim in kayit for alarm in adim["alarmlar"]]
+    kayitli = (KAYIT.parent / "elle-alarmlar.jsonl").read_text(encoding="utf-8").splitlines()
+    assert alarmlar == [json.loads(satir) for satir in kayitli], "kayıttan çıkan alarmlar canlı çıkanlarla aynı olmalı"

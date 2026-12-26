@@ -11,12 +11,17 @@
 <body>
 <header>
   <h1>Geri Dön ve Durdur</h1>
-  <p id="baglanti">Bağlanıyor</p>
+  <div id="ust">
+    <p id="baglanti">Bağlanıyor</p>
+    <button id="oynat" type="button">Kayıtlı saldırıyı oynat</button>
+  </div>
 </header>
 <main>
+  <p id="kayit-notu" hidden>Bu bir kayıt, canlı değil. 26 Aralık 2026'da elle yapılan saldırı, 8 kat hızlı oynuyor. Araç logu şimdi yeniden inceledi.</p>
   <div id="durum" role="status">
     <p id="cumle">Alarm yok</p>
     <p id="ek">Kimlik doğrulama logu izleniyor.</p>
+    <p id="yap" hidden></p>
   </div>
 
   <section aria-labelledby="hat-baslik">
@@ -24,8 +29,17 @@
     <ol id="hat"></ol>
   </section>
 
+  <section id="log-bolumu" aria-labelledby="log-baslik" hidden>
+    <h2 id="log-baslik">Giriş logu</h2>
+    <pre id="log" tabindex="0"></pre>
+  </section>
+
   <section aria-labelledby="alarm-baslik">
-    <h2 id="alarm-baslik">Alarmlar</h2>
+    <div class="baslik">
+      <h2 id="alarm-baslik">Alarmlar</h2>
+      <p id="sayilar" hidden></p>
+      <button id="indir" type="button" hidden>JSON indir</button>
+    </div>
     <p id="bos">Henüz alarm yok.</p>
     <ol id="alarmlar"></ol>
   </section>

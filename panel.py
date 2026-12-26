@@ -7,12 +7,32 @@ tarayıcıda http://localhost:8000
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-SAYFA = Path(__file__).resolve().parent / "panel"
+from detector import olaylar
+from tespit.motor import Motor
+
+KOK = Path(__file__).resolve().parent
+SAYFA = KOK / "panel"
+KAYIT = KOK / "kayitlar" / "elle-saldiri.log"
+GECMIS = (KOK / "ornekler" / "gecmis.log", KOK / "ornekler" / "temiz.log")
+
+
+def kaydi_isle() -> list[dict]:
+    """Kayıtlı saldırıyı araçtan yeniden geçirir: her giriş satırı ve o satırda çalan alarmlar."""
+    motor = Motor(olay for log in GECMIS for olay in olaylar(log))
+    return [
+        {
+            "zaman": olay.zaman.isoformat(),
+            "satir": olay.satir,
+            "alarmlar": [json.loads(alarm.json()) for alarm in motor.incele(olay)],
+        }
+        for olay in olaylar(KAYIT)
+    ]
 
 
 class Istek(SimpleHTTPRequestHandler):
@@ -21,11 +41,17 @@ class Istek(SimpleHTTPRequestHandler):
         super().__init__(*gelen, directory=str(SAYFA), **ayar)
 
     def do_GET(self) -> None:
-        if self.path != "/alarmlar":
-            return super().do_GET()
-        govde = self.alarmlar.read_bytes() if self.alarmlar.is_file() else b""
+        if self.path == "/alarmlar":
+            govde = self.alarmlar.read_bytes() if self.alarmlar.is_file() else b""
+            self.gonder(govde, "application/x-ndjson")
+        elif self.path == "/kayit":
+            self.gonder(json.dumps(kaydi_isle(), ensure_ascii=False).encode("utf-8"), "application/json")
+        else:
+            super().do_GET()
+
+    def gonder(self, govde: bytes, tur: str) -> None:
         self.send_response(200)
-        self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+        self.send_header("Content-Type", f"{tur}; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(govde)))
         self.end_headers()

@@ -22,7 +22,7 @@ a { color: inherit }
 #baglanti { color: var(--soluk) }
 #baglanti.kopuk { color: var(--yuksek); font-weight: 700 }
 
-#durum { margin: 2.5rem 0 3rem; min-height: 8.5rem }
+#durum { margin: 2.5rem 0 3rem; min-height: 11.5rem }
 #cumle { font-size: clamp(2.2rem, 5.4vw, 4.25rem); font-weight: 800; line-height: 1.04; letter-spacing: -.02em; max-width: 21ch; text-wrap: balance }
 #ek { font-size: 1.4rem; margin-top: .8rem; max-width: 60ch }
 #durum.yuksek #cumle { color: var(--yuksek) }
@@ -55,6 +55,16 @@ li.yuksek .onem { color: var(--yuksek) }
 pre { font: 400 .95rem/1.55 "Overpass Mono", monospace; background: #fff; padding: .8rem 1rem; overflow-x: auto }
 .yeni details { animation: geldi 1.6s ease-out }
 @keyframes geldi { 0%, 40% { background: #fff } }
+
+#ust { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap }
+button { font: 700 1rem/1.2 Overpass, system-ui, sans-serif; color: var(--murekkep); background: var(--levha); border: 2px solid var(--murekkep); padding: .55rem .9rem .4rem; cursor: pointer }
+button:hover { background: #fff }
+#kayit-notu { margin-top: 1.5rem; padding: .8rem 1.1rem; background: var(--murekkep); color: var(--levha); font-weight: 700 }
+#yap { font-size: 1.4rem; font-weight: 700; margin-top: .5rem }
+.baslik { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem }
+.baslik h2 { margin: 0 }
+.baslik button { margin-left: auto }
+#log { height: 12.2rem; overflow: auto }
 
 [hidden] { display: none !important }
 @media (prefers-reduced-motion: reduce) { .yeni details { animation: none } }
