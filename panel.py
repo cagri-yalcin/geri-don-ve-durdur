@@ -52,10 +52,13 @@ class Istek(SimpleHTTPRequestHandler):
     def gonder(self, govde: bytes, tur: str) -> None:
         self.send_response(200)
         self.send_header("Content-Type", f"{tur}; charset=utf-8")
-        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(govde)))
         self.end_headers()
         self.wfile.write(govde)
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store")  # tarayıcı eski sayfayı göstermesin
+        super().end_headers()
 
     def log_message(self, *_) -> None:
         pass  # sayfa saniyede bir soruyor, ekran dolmasın

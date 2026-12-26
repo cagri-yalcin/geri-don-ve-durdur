@@ -51,3 +51,9 @@ def test_kayit_araci_yeniden_calistirir(adres):
     alarmlar = [alarm for adim in kayit for alarm in adim["alarmlar"]]
     kayitli = (KAYIT.parent / "elle-alarmlar.jsonl").read_text(encoding="utf-8").splitlines()
     assert alarmlar == [json.loads(satir) for satir in kayitli], "kayıttan çıkan alarmlar canlı çıkanlarla aynı olmalı"
+
+
+@pytest.mark.parametrize("yol", ["/", "/panel.js", "/stil.css", "/alarmlar"])
+def test_tarayici_eski_sayfayi_saklamaz(adres, yol):
+    with urlopen(adres[1] + yol) as cevap:
+        assert cevap.headers.get_all("Cache-Control") == ["no-store"]
