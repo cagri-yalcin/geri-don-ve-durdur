@@ -88,7 +88,7 @@ Log `lab/loglar/auth.log`, trafik `lab/loglar/trafik.pcap` dosyasına yazılır.
 02:40:58 sshd[107]: Accepted password for eski-vpn from 203.0.113.66 port 55238 ssh2    <- adım 2
 ```
 
-Pcap'ta SSH şifreli olduğu için parola ya da komut görünmez; kimin kiminle, ne zaman, ne kadar konuştuğu görünür. Teslim edilecek kopyalar `kayitlar/` klasörüne alınır:
+Pcap'ta SSH şifreli olduğu için parola ya da komut görünmez; kimin kiminle, ne zaman, ne kadar konuştuğu görünür. Örnek bir çalışmanın kayıtları [`kayitlar/`](../kayitlar) klasöründe. Kendi denemeni saklamak için:
 
 ```powershell
 Copy-Item lab\loglar\auth.log kayitlar\saldiri-elle.log

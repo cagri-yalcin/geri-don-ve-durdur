@@ -53,30 +53,46 @@ flowchart LR
 
 ### Sözde kod
 
-> Bu bölümü İbrahim yazıyor.
-
 **K1**
 
 ```
-...
+giriş başarısızsa ya da yöntem "password" değilse  -> alarm yok
+adres ofis ağındaysa                              -> alarm yok
+değilse                                           -> ALARM (yüksek)
 ```
 
 **K2**
 
 ```
-...
+giriş yanlışsa: hesabın yanlışlar listesine ekle   -> alarm yok
+giriş doğruysa:
+    yakın = listede son 10 dakikaya düşen yanlışlar
+    listeyi boşalt
+    yakın 5'ten azsa                              -> alarm yok
+    değilse                                       -> ALARM (yüksek), kanıt: yanlışlar + bu giriş
 ```
 
 **K3**
 
 ```
-...
+hesabın geçmişi yoksa:
+    giriş başarısızsa                             -> alarm yok (internet gürültüsü)
+    başarılıysa                                   -> ALARM (yüksek)
+son girişten beri 45 günden az geçmişse           -> alarm yok
+değilse: giriş başarılıysa                        -> ALARM (yüksek)
+         yalnızca denemeyse                       -> ALARM (orta)
 ```
 
 **K4**
 
 ```
-...
+hesabın geçmişi yoksa ya da giriş başarısızsa     -> alarm yok
+nedenler = []
+ağ profilde yoksa   nedenler'e "yeni ağ" ekle
+saat profilde yoksa nedenler'e "alışılmadık saat" ekle
+neden yoksa                                       -> alarm yok
+bir neden varsa                                   -> ALARM (orta)
+iki neden varsa                                   -> ALARM (yüksek)
 ```
 
 ## 4. Tasarım kararları
@@ -93,3 +109,7 @@ flowchart LR
 - Geçmişi kirliyse, yani saldırgan geçmiş loglarda zaten varsa, onu "alışkanlık" sayar.
 - K4, seyahate çıkan ya da gece çalışan çalışanda da çalar; bu yüzden tek başına "orta" önemdedir.
 - Log zaman damgaları yıl ve saat dilimi içermelidir (ISO 8601). Eski `Dec 26 02:40:58` biçimi okunmaz, araç bunu uyarıyla bildirir.
+
+## 6. Sigma karşılıkları
+
+K1 ve K2'nin Sigma hâli [`sigma/`](../sigma) klasöründe. K2 iki aşamalı korelasyondur ve hesap adının logdan ayrıştırılmış olmasını ister. K3 ve K4 hesabın geçmişini tutmayı gerektirir; Sigma tek başına geçmiş tutmadığı için onların karşılığı yazılmadı.

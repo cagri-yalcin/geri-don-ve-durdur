@@ -1,0 +1,62 @@
+title: Yanlış SSH Parolası
+id: 1d6a2c1b-0f0f-4a3b-8a6e-5b0d4c0a7e02
+name: yanlis_parola
+status: experimental
+logsource:
+  product: linux
+  service: sshd
+detection:
+  secim:
+    message|contains: 'Failed password for'
+  condition: secim
+level: informational
+---
+title: Doğru SSH Girişi
+id: 1d6a2c1b-0f0f-4a3b-8a6e-5b0d4c0a7e03
+name: dogru_giris
+status: experimental
+logsource:
+  product: linux
+  service: sshd
+detection:
+  secim:
+    message|contains: 'Accepted '
+  condition: secim
+level: informational
+---
+title: On Dakikada Beş Yanlış Parola
+id: 1d6a2c1b-0f0f-4a3b-8a6e-5b0d4c0a7e04
+name: bes_yanlis
+status: experimental
+correlation:
+  type: event_count
+  rules:
+    - yanlis_parola
+  group-by:
+    - user
+  timespan: 10m
+  condition:
+    gte: 5
+level: medium
+---
+title: Yanlışlardan Sonra Doğru Parola
+id: 1d6a2c1b-0f0f-4a3b-8a6e-5b0d4c0a7e05
+status: experimental
+description: K2 kuralının Sigma karşılığı. Hesap adı (user) alanının logdan önceden ayrıştırılmış olması gerekir.
+references:
+  - https://attack.mitre.org/techniques/T1110
+date: 2026-12-26
+tags:
+  - attack.credential-access
+  - attack.t1110
+correlation:
+  type: temporal_ordered
+  rules:
+    - bes_yanlis
+    - dogru_giris
+  group-by:
+    - user
+  timespan: 10m
+falsepositives:
+  - Parolasını yeni değiştirmiş çalışan
+level: high

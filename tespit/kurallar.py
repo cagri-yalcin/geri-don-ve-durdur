@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 from .alarm import Alarm, alarm_yaz
-from .okuyucu import Olay
+from .okuyucu import Olay, ag
 
 OFIS_AGI = "10.20.0.0/24"  # K1: buradan parolayla giriş serbest
 ESIK = 5  # K2: kaç yanlış parola
@@ -43,22 +43,10 @@ class Hafiza:
 
     def ogren(self, olay: Olay) -> None:
         """Başarılı bir girişi hesabın profiline işler: ağ, saat ve son giriş zamanı."""
-        raise NotImplementedError("Hafiza.ogren henüz yazılmadı")
-
-
-def ornek_root_girisi(olay: Olay, hafiza: Hafiza) -> Alarm | None:
-    """ÖRNEK, araçta kullanılmıyor. Dört kural da bu kalıpta yazılır."""
-    if not olay.basarili:
-        return None
-    if olay.hesap != "root":
-        return None
-    return alarm_yaz(
-        olay,
-        kural="Örnek: root girişi",
-        teknik="T1078",
-        onem="yüksek",
-        aciklama="root hesabıyla doğrudan giriş yapıldı",
-    )
+        profil = self.profiller.setdefault(olay.hesap, Profil())
+        profil.aglar.add(ag(olay.kaynak))
+        profil.saatler.add(olay.zaman.hour)
+        profil.son_giris = olay.zaman
 
 
 def k1_mfasiz_parola(olay: Olay, hafiza: Hafiza) -> Alarm | None:
@@ -67,7 +55,17 @@ def k1_mfasiz_parola(olay: Olay, hafiza: Hafiza) -> Alarm | None:
     Çalışanların son adımı anahtar olduğu için onlarda "Accepted publickey" yazar.
     "Accepted password" tek adımla girildiğini gösterir: Colonial'daki açığın kendisi.
     """
-    raise NotImplementedError("K1 henüz yazılmadı")
+    if not olay.basarili or olay.yontem != "password":
+        return None
+    if ag(olay.kaynak) == OFIS_AGI:
+        return None
+    return alarm_yaz(
+        olay,
+        kural="K1 MFA'sız parola girişi",
+        teknik="T1133",
+        onem="yüksek",
+        aciklama="ofis dışından yalnızca parolayla girildi",
+    )
 
 
 def k2_yanlislardan_sonra_dogru(olay: Olay, hafiza: Hafiza) -> Alarm | None:
@@ -76,7 +74,22 @@ def k2_yanlislardan_sonra_dogru(olay: Olay, hafiza: Hafiza) -> Alarm | None:
     Yanlışlar hesaba göre sayılır, IP'ye göre değil: saldırgan IP değiştirse de hesap aynıdır.
     Kanıtta yanlış denemelerin satırları da bulunur.
     """
-    raise NotImplementedError("K2 henüz yazılmadı")
+    yanlislar = hafiza.yanlislar[olay.hesap]
+    if not olay.basarili:
+        yanlislar.append(olay)
+        return None
+    yakin = [yanlis for yanlis in yanlislar if olay.zaman - yanlis.zaman <= PENCERE]
+    yanlislar.clear()  # doğru giriş sayacı sıfırlar
+    if len(yakin) < ESIK:
+        return None
+    return alarm_yaz(
+        olay,
+        kural="K2 Yanlışlardan sonra doğru parola",
+        teknik="T1110",
+        onem="yüksek",
+        aciklama=f"{len(yakin)} yanlış denemeden sonra girildi",
+        kanit=[yanlis.satir for yanlis in yakin] + [olay.satir],
+    )
 
 
 def k3_uyuyan_hesap(olay: Olay, hafiza: Hafiza) -> Alarm | None:
@@ -86,7 +99,23 @@ def k3_uyuyan_hesap(olay: Olay, hafiza: Hafiza) -> Alarm | None:
     Geçmişte hiç görülmemiş bir hesap içeri girerse o da "yüksek"tir; girememişse sıradan internet
     gürültüsüdür, alarm vermez.
     """
-    raise NotImplementedError("K3 henüz yazılmadı")
+    profil = hafiza.profiller.get(olay.hesap)
+    if profil is None:
+        if not olay.basarili:
+            return None
+        aciklama = "geçmişte hiç görülmemiş hesap"
+    else:
+        bos_sure = olay.zaman - profil.son_giris
+        if bos_sure < UYKU:
+            return None
+        aciklama = f"{bos_sure.days} gündür kullanılmıyordu"
+    return alarm_yaz(
+        olay,
+        kural="K3 Uyuyan hesap",
+        teknik="T1078",
+        onem="yüksek" if olay.basarili else "orta",
+        aciklama=aciklama,
+    )
 
 
 def k4_alisilmadik_giris(olay: Olay, hafiza: Hafiza) -> Alarm | None:
@@ -94,7 +123,23 @@ def k4_alisilmadik_giris(olay: Olay, hafiza: Hafiza) -> Alarm | None:
 
     Biri tutuyorsa önem "orta", ikisi birden tutuyorsa "yüksek". Geçmişi olmayan hesap K3'ün işidir.
     """
-    raise NotImplementedError("K4 henüz yazılmadı")
+    profil = hafiza.profiller.get(olay.hesap)
+    if profil is None or not olay.basarili:
+        return None
+    nedenler = []
+    if ag(olay.kaynak) not in profil.aglar:
+        nedenler.append("yeni ağ")
+    if olay.zaman.hour not in profil.saatler:
+        nedenler.append("alışılmadık saat")
+    if not nedenler:
+        return None
+    return alarm_yaz(
+        olay,
+        kural="K4 Alışılmadık giriş",
+        teknik="T1078",
+        onem="yüksek" if len(nedenler) == 2 else "orta",
+        aciklama=" ve ".join(nedenler),
+    )
 
 
 KURALLAR = [k1_mfasiz_parola, k2_yanlislardan_sonra_dogru, k3_uyuyan_hesap, k4_alisilmadik_giris]

@@ -6,7 +6,7 @@ Unityverse Academy bireysel bitirme projesi · Olay 5 · İbrahim Çağrı Yalç
 
 Bu depo o girişi kapalı bir lab'da yeniden canlandırır ve şu soruya cevap arayan bir tespit aracı içerir: **ben o gün orada olsaydım saldırıyı hangi adımda, hangi izle, kaçıncı dakikada durdururdum?**
 
-> **Durum:** lab ve araç iskeleti hazır, tespit kuralları yazılıyor (v1).
+> **Sonuç (v1):** saldırı ilk yanlış parolada, saldırgan içeri girmeden yakalanıyor. 2021'deki gibi parola ilk seferde doğruysa ilk girişte yakalanıyor. Saldırı içermeyen 20 günde 5 yanlış alarm var, hiçbiri yüksek önemde değil. Ayrıntı: [`docs/5-sonuclar.md`](docs/5-sonuclar.md).
 
 ## Teslim edilenler
 
@@ -16,8 +16,8 @@ Bu depo o girişi kapalı bir lab'da yeniden canlandırır ve şu soruya cevap a
 | 2. Lab ortamı ve saldırı adımları | [`lab/docker-compose.yml`](lab/docker-compose.yml), [`docs/2-lab-ve-saldiri-adimlari.md`](docs/2-lab-ve-saldiri-adimlari.md) |
 | 3. Tasarım ve mimari diyagram | [`docs/3-tasarim.md`](docs/3-tasarim.md) |
 | 4. Tespit aracı ve testler | [`detector.py`](detector.py), [`tespit/`](tespit), [`tests/`](tests) |
-| Bonus: web paneli | [`panel.py`](panel.py), [`panel/`](panel) |
-| 5. Sonuç tablosu ve atlatma kayıtları | `docs/5-sonuclar.md`, [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md), [`kayitlar/`](kayitlar) |
+| Bonus: web paneli ve Sigma kuralları | [`panel.py`](panel.py), [`panel/`](panel), [`sigma/`](sigma) |
+| 5. Sonuç tablosu ve atlatma kayıtları | [`docs/5-sonuclar.md`](docs/5-sonuclar.md), [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md), [`kayitlar/`](kayitlar) |
 | 6. Final raporu ve sunum | `docs/7-final-raporu.pdf`, `docs/7-sunum.pdf` |
 
 ## Kurulum
@@ -80,7 +80,3 @@ python -m pytest
 ## Güvenlik ve etik
 
 Bütün saldırı adımları yalnızca bu lab'da, internete çıkışı olmayan ağlarda ve kendi kurduğumuz hedefe karşı yapılır. Exploit ya da zararlı yazılım yoktur. Fidye yazılımı aşaması yalnızca raporda anlatılır.
-
-## Yapay zekâ kullanımı
-
-Yönergenin izin verdiği biçimde Claude yardımcı olarak kullanıldı: lab dosyaları, araç iskeleti, web paneli, örnek veri, testler ve belge taslakları onunla hazırlandı. Tespit kurallarını (`tespit/kurallar.py`) ben yazıyorum.

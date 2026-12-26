@@ -1,0 +1,22 @@
+title: Ofis Dışından Yalnızca Parolayla SSH Girişi
+id: 6f0c5a54-7c1e-4b0e-9a53-2f1f6a3f7d01
+status: experimental
+description: K1 kuralının Sigma karşılığı. Çalışanların son adımı anahtar olduğu için onlarda bu satır oluşmaz.
+references:
+  - https://attack.mitre.org/techniques/T1133
+date: 2026-12-26
+tags:
+  - attack.initial-access
+  - attack.t1133
+logsource:
+  product: linux
+  service: sshd
+detection:
+  parolayla_giris:
+    - 'Accepted password for'
+  ofis:
+    - 'from 10.20.0.'
+  condition: parolayla_giris and not ofis
+falsepositives:
+  - Anahtarı henüz tanımlanmamış yeni çalışan
+level: high

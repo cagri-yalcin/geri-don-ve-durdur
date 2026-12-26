@@ -1,0 +1,2 @@
+$ docker compose exec saldirgan ip route
+203.0.113.0/24 dev eth0 proto kernel scope link src 203.0.113.66 

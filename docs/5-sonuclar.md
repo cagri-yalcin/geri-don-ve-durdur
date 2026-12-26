@@ -1,0 +1,30 @@
+# Tespit sonuçları (v1)
+
+Bu tablolar `python araclar/olc.py ornekler/saldiri_kart.log ornekler/saldiri_gercek.log kayitlar/lab-saldiri.log` komutunun çıktısıdır.
+
+## Saldırı kayıtları
+
+| Kayıt | Yakalandığı adım | İlk izden sonra | Saldırganın girişine göre | Çalan kurallar |
+|---|---|---|---|---|
+| saldiri_kart.log | 1. yanlış parolalar | 0 sn | 18 sn önce | K1, K2, K3, K4 |
+| saldiri_gercek.log | 2. ilk giriş | 0 sn | 0 sn sonra | K1, K3, K4 |
+| lab-saldiri.log | 1. yanlış parolalar | 0 sn | 22 sn önce | K1, K2, K3, K4 |
+
+## Saldırı olmayan günler
+
+20 gün, 281 başarılı giriş, **5 yanlış alarm** (100 girişte 1.8), bunlardan yüksek önemli olan: 0
+
+| Zaman | Hesap | Kural | Önem | Neden |
+|---|---|---|---|---|
+| 08.12 12:32 | mehmet | K4 | orta | yeni ağ |
+| 09.12 14:15 | mehmet | K4 | orta | yeni ağ |
+| 10.12 09:03 | mehmet | K4 | orta | yeni ağ |
+| 11.12 23:47 | zeynep | K4 | orta | alışılmadık saat |
+| 16.12 06:03 | fatma | K4 | orta | alışılmadık saat |
+
+## Ne anlama geliyor?
+
+- **Kaçırılan saldırı yok:** kayıttaki üç saldırının üçü de yakalandı. Üç kayıt az sayıdadır ve kuralların yazıldığı senaryolardır; bu, gerçek hayattaki kaçırma oranı değildir.
+- **Yanlış alarmların beşi de K4'ten:** otelden bağlanan bir çalışan, gece geç ve sabah erken bağlanan iki çalışan. Hepsi "orta" önemdedir.
+- **Saldırısız günler üretilmiş örnek veridir.** Gerçek kurumda oran yeniden ölçülmelidir.
+- **Saldırganın girişine göre geçen süre**, denemelerin ne hızda yapıldığına bağlıdır. Sabit kalan sonuç, ilk alarmın ilk yanlış parolada çalmasıdır.
