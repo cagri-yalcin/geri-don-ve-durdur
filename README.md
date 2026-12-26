@@ -66,7 +66,7 @@ The seconds depend on how fast someone types. What stays the same: the first ale
 ## How it fits together
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph lab["🐳 Closed lab: three internal networks, no way out"]
     A["Attacker<br/>plain SSH client"] -->|password| S["Remote access server<br/>stands in for the VPN"]
     E["Employees<br/>password + key"] --> S
@@ -92,7 +92,7 @@ flowchart LR
 
 | Idea | In a product | Here |
 |---|---|---|
-| Failures, then a success | [Elastic's SSH rule](https://www.elastic.co/guide/en/security/8.19/potential-successful-ssh-brute-force-attack.html) ties them together by source address, within 15 seconds | K2 ties them by account, within 10 minutes |
+| Failures, then a success | [Elastic's SSH rule](https://www.elastic.co/guide/en/security/8.19/potential-successful-ssh-brute-force-attack.html) ties them together by source address and user, within 15 seconds | K2 ties them by account only, within 10 minutes, so changing the address does not reset the count |
 | A login unlike the user's past ones | [Microsoft Entra ID Protection](https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks) compares each sign-in with the user's history | K4 does it with two properties: network and hour |
 | Sharing coverage | [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) layers | [`docs/attack-katmani.json`](docs/attack-katmani.json), open it with "Open Existing Layer" |
 | Portable rules | [Sigma](https://sigmahq.io/) | [`sigma/`](sigma): K1 and K2. K3 and K4 need account history, which Sigma does not keep |
