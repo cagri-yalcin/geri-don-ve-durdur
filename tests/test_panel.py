@@ -2,11 +2,12 @@
 
 import json
 import threading
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 import pytest
 
-from panel import KAYIT, sunucu
+from panel import KOK, canli_girisler, senaryo, sunucu
 
 
 @pytest.fixture
@@ -38,19 +39,44 @@ def test_alarmlari_oldugu_gibi_verir(adres):
 
 def test_sayfayi_verir(adres):
     _, kok, _ = adres
-    assert "Saldırı nereye kadar geldi?" in oku(kok + "/")
+    assert "Kayıtlı senaryolar" in oku(kok + "/")
 
 
 def test_yalnizca_bu_bilgisayardan_acilir(adres):
     assert adres[2].server_address[0] == "127.0.0.1"
 
 
-def test_kayit_araci_yeniden_calistirir(adres):
-    _, kok, _ = adres
-    kayit = json.loads(oku(kok + "/kayit"))
-    alarmlar = [alarm for adim in kayit for alarm in adim["alarmlar"]]
-    kayitli = (KAYIT.parent / "elle-alarmlar.jsonl").read_text(encoding="utf-8").splitlines()
+def test_elle_yapilan_saldiri_ayni_alarmlari_verir(adres):
+    alarmlar = [alarm for adim in json.loads(oku(adres[1] + "/senaryo/elle")) for alarm in adim["alarmlar"]]
+    kayitli = (KOK / "kayitlar/elle-alarmlar.jsonl").read_text(encoding="utf-8").splitlines()
     assert alarmlar == [json.loads(satir) for satir in kayitli], "kayıttan çıkan alarmlar canlı çıkanlarla aynı olmalı"
+
+
+@pytest.mark.parametrize(
+    ("ad", "kurallar"),
+    [
+        ("siradan-gun", {"K4"}),
+        ("olay-karti", {"K1", "K2", "K3", "K4"}),
+        ("colonial-2021", {"K1", "K3", "K4"}),
+    ],
+)
+def test_senaryolarda_calan_kurallar(ad, kurallar):
+    assert {alarm["kural"][:2] for adim in senaryo(ad) for alarm in adim["alarmlar"]} == kurallar
+
+
+def test_bilinmeyen_senaryo_dosya_okutmaz(adres):
+    with pytest.raises(HTTPError) as hata:
+        oku(adres[1] + "/senaryo/../../README.md")
+    assert hata.value.code == 404
+
+
+def test_canli_girisler_yarim_satiri_bekler(tmp_path):
+    log = tmp_path / "auth.log"
+    assert canli_girisler(log) == []
+    tam = (KOK / "kayitlar/elle-saldiri.log").read_text(encoding="utf-8")
+    log.write_text(tam + "2026-12-26T15:31:00+03:00 uzak-erisim sshd[1]: Failed password for ay", encoding="utf-8")
+    girisler = canli_girisler(log)
+    assert len(girisler) == 14 and girisler[-1]["hesap"] == "eski-vpn"
 
 
 @pytest.mark.parametrize("yol", ["/", "/panel.js", "/stil.css", "/alarmlar"])

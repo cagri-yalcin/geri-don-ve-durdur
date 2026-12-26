@@ -1,5 +1,5 @@
-// Alarm dosyasını saniyede bir okur, yeni alarmları ekler.
-// Kanıt satırlarında hesap adı geçer ve onu saldırgan yazar: sayfaya her şey metin olarak konur, HTML olarak değil.
+// Girişleri ve alarmları saniyede bir okur; kayıtlı senaryoları da aynı ekranda oynatır.
+// Hesap adını saldırgan yazar: sayfaya her şey metin olarak konur, HTML olarak değil.
 
 const ADIMLAR = [
   { ad: "Parola denemesi", gecmis: "2021 kaynaklarında geçmiyor" },
@@ -16,12 +16,24 @@ const YAPILACAK = {
   K3: "Hesap hâlâ gerekli mi, sahibine sor. Gerekmiyorsa hemen kapat.",
   K4: "Hesabın sahibine sor: seyahatte mi, geç mi çalışıyor? Değilse oturumu kes.",
 };
-const HIZ = 8; // kayıt kaç kat hızlı oynar
+
+const SENARYOLAR = [
+  { ad: "siradan-gun", baslik: "Sıradan bir gün", ne: "Saldırı yok. Bir çalışan otelden bağlanıyor, araç yanlış alarm veriyor.", tur: "Üretilmiş örnek veri.", sure: 24 },
+  { ad: "olay-karti", baslik: "Önce yanlış parolalar", ne: "Olay kartındaki hâli: saldırgan parolaları deniyor, sonra doğrusunu buluyor.", tur: "Lab kaydı, betikle.", sure: 18 },
+  { ad: "colonial-2021", baslik: "Colonial, 2021", ne: "Parola ilk seferde doğru. Yanlış deneme arayan bir araç bunu kaçırırdı.", tur: "Lab kaydı, betikle.", sure: 8 },
+  { ad: "elle", baslik: "Elle yapılan saldırı", ne: "Parolalar klavyeden girildi, 26 Aralık 2026.", tur: "Lab kaydı.", sure: 31 },
+];
+const YENI = 10 * 60 * 1000; // bundan eski alarm, sayfa açıldığında geçmiş olay sayılır
+const PENCERE = 10 * 60 * 1000; // canlı akışta görünen süre
 
 const bul = (id) => document.getElementById(id);
-const saat = (alarm) => alarm.zaman.slice(11, 19);
+const an = (kayit) => new Date(kayit.zaman).getTime();
+const saatYaz = (ms) => new Date(ms).toLocaleTimeString("tr-TR", { timeZone: "Europe/Istanbul" });
+const saat = (kayit) => saatYaz(an(kayit));
 const girildi = (alarm) => /: Accepted /.test(alarm.kanit.at(-1));
 const yuksek = (alarm) => alarm.onem === "yüksek";
+const kuralNo = (alarm) => alarm.kural.slice(0, 2);
+const bekle = (ms) => new Promise((bitti) => setTimeout(bitti, ms));
 
 function yap(etiket, sinif, metin) {
   const oge = document.createElement(etiket);
@@ -54,19 +66,16 @@ function hattiCiz(alarmlar) {
   }));
 }
 
-const kuralNo = (alarm) => alarm.kural.slice(0, 2);
-
-function durumuYaz(alarmlar) {
+function durumuYaz(alarmlar, bos) {
   const ilk = alarmlar[0];
   const giris = alarmlar.find((alarm) => girildi(alarm) && yuksek(alarm));
   bul("durum").className = giris ? "yuksek" : "";
   bul("yap").hidden = !ilk;
   if (!ilk) {
     bul("cumle").textContent = "Alarm yok";
-    bul("ek").textContent = "Kimlik doğrulama logu izleniyor.";
+    bul("ek").textContent = bos;
   } else if (giris) {
-    const onceki = alarmlar.find((alarm) => alarm.hesap === giris.hesap);
-    const fark = (new Date(giris.zaman) - new Date(onceki.zaman)) / 1000;
+    const fark = (an(giris) - an(alarmlar.find((alarm) => alarm.hesap === giris.hesap))) / 1000;
     bul("cumle").textContent = `${giris.hesap} hesabına girildi`;
     bul("ek").textContent = fark > 0
       ? `İlk alarm, saldırgan içeri girmeden ${sure(fark)} önce çaldı.`
@@ -81,7 +90,7 @@ function durumuYaz(alarmlar) {
     bul("ek").textContent = "Henüz içeri giremedi.";
     bul("yap").textContent = "Şimdi yap: hesap kullanılmıyorsa hemen kapat.";
   }
-  document.title = alarmlar.length ? `(${alarmlar.length}) Geri Dön ve Durdur` : "Geri Dön ve Durdur";
+  document.title = ilk ? `(${alarmlar.length}) Geri Dön ve Durdur` : "Geri Dön ve Durdur";
 }
 
 function satir(alarm) {
@@ -108,105 +117,190 @@ function satir(alarm) {
   return li;
 }
 
-let gosterilen = 0;
-let ekrandaki = [];
-let kayitta = false;
+// ---------------------------------------------------------------- ekran
 
-function goster(alarmlar) {
-  if (alarmlar.length < gosterilen) { // araç yeniden başlatılmış ya da kayda geçilmiş
+let ekrandaki = []; // listede duran alarmlar
+let cizilen = "";
+
+function alarmlariGoster(alarmlar, bos) {
+  const imza = `${bos}|${alarmlar.length}|${alarmlar[0]?.zaman}`;
+  if (imza === cizilen) return;
+  cizilen = imza;
+  if (alarmlar.length < ekrandaki.length || alarmlar[0]?.zaman !== ekrandaki[0]?.zaman) {
     bul("alarmlar").replaceChildren();
-    gosterilen = 0;
+    ekrandaki = [];
   }
-  if (alarmlar.length === gosterilen && bul("hat").children.length && alarmlar.length) return;
-  for (const alarm of alarmlar.slice(gosterilen)) bul("alarmlar").prepend(satir(alarm));
-  gosterilen = alarmlar.length;
+  for (const alarm of alarmlar.slice(ekrandaki.length)) bul("alarmlar").prepend(satir(alarm));
   ekrandaki = [...alarmlar];
-  bul("bos").hidden = gosterilen > 0;
-  bul("sayilar").hidden = bul("indir").hidden = !gosterilen;
-  bul("sayilar").textContent = `${gosterilen} alarm, ${alarmlar.filter(yuksek).length} yüksek, `
+  bul("alarm-bolumu").hidden = !alarmlar.length;
+  bul("sayilar").textContent = `${alarmlar.length} alarm, ${alarmlar.filter(yuksek).length} yüksek, `
     + `${new Set(alarmlar.map(kuralNo)).size} kural çaldı`;
   hattiCiz(alarmlar);
-  durumuYaz(alarmlar);
+  durumuYaz(alarmlar, bos);
 }
 
-async function bak() {
-  try {
-    const cevap = await fetch("/alarmlar", { cache: "no-store" });
-    const metin = await cevap.text();
-    if (kayitta) return;
-    // Son satır yarım yazılmış olabilir; satır sonu gelene kadar beklenir
-    goster(metin.slice(0, metin.lastIndexOf("\n") + 1).split("\n").filter(Boolean).map(JSON.parse));
-    bul("baglanti").className = "";
-    bul("baglanti").textContent = `İzleniyor, son bakış ${new Date().toLocaleTimeString("tr-TR")}`;
-  } catch {
-    if (kayitta) return;
-    bul("baglanti").className = "kopuk";
-    bul("baglanti").textContent = "Panel sunucusuna ulaşılamıyor";
-  } finally {
-    if (!kayitta) setTimeout(bak, 1000);
+let girisImzasi = "";
+
+function girisleriGoster(girisler, alarmlar, bas, son) {
+  // Bir giriş bir çizgi: uzun gri girdi, kısa gri yanlış parola, renkli alarm
+  const onem = new Map();
+  for (const alarm of alarmlar) if (yuksek(alarm) || !onem.has(alarm.zaman)) onem.set(alarm.zaman, yuksek(alarm) ? "yuksek" : "orta");
+  const sinif = (giris) => `${giris.basarili ? "girdi" : "yanlis"} ${onem.get(giris.zaman) ?? ""}`;
+  bul("akis").replaceChildren(...girisler.filter((giris) => an(giris) >= bas && an(giris) <= son).map((giris) => {
+    const cizgi = yap("i", sinif(giris));
+    cizgi.style.left = `${((an(giris) - bas) / (son - bas || 1)) * 100}%`;
+    return cizgi;
+  }));
+  bul("eksen-bas").textContent = saatYaz(bas);
+  bul("eksen-son").textContent = saatYaz(son);
+  const imza = `${girisler.length}|${girisler.at(-1)?.zaman}|${alarmlar.length}`;
+  if (imza === girisImzasi) return;
+  girisImzasi = imza;
+  const yanlis = girisler.filter((giris) => !giris.basarili).length;
+  bul("giris-sayilari").textContent = girisler.length ? `${girisler.length - yanlis} başarılı, ${yanlis} yanlış parola` : "";
+  bul("giris-bos").hidden = girisler.length > 0;
+  bul("girisler").hidden = !girisler.length;
+  bul("girisler").replaceChildren(...girisler.slice(-6).reverse().map((giris) => {
+    const li = yap("li", sinif(giris));
+    li.append(
+      yap("span", "saat", saat(giris)), yap("span", "sonuc", giris.basarili ? "girdi" : "yanlış parola"),
+      yap("span", "kim", `${giris.hesap} ← ${giris.kaynak}`),
+    );
+    return li;
+  }));
+}
+
+function sayacYaz(ad, saniye) {
+  bul("sayac").hidden = !ad;
+  bul("sayac-ad").textContent = ad ?? "";
+  bul("sayac-sn").textContent = ad ? `${Math.max(1, Math.ceil(saniye))}` : "";
+}
+
+// ---------------------------------------------------------------- canlı izleme
+
+let tur = 0; // her görünüm değişiminde artar; eski döngü kendini durdurur
+const acilis = Date.now();
+
+async function canli() {
+  const benim = ++tur;
+  bul("kayit-notu").hidden = bul("don").hidden = true;
+  bul("senaryolar").hidden = false;
+  sayacYaz(null);
+  while (benim === tur) {
+    try {
+      const [metin, girisler] = await Promise.all([
+        fetch("/alarmlar").then((cevap) => cevap.text()),
+        fetch("/girisler").then((cevap) => cevap.json()),
+      ]);
+      if (benim !== tur) return;
+      // Son satır yarım yazılmış olabilir; satır sonu gelene kadar beklenir
+      const hepsi = metin.slice(0, metin.lastIndexOf("\n") + 1).split("\n").filter(Boolean).map(JSON.parse);
+      const yeni = hepsi.filter((alarm) => an(alarm) > acilis - YENI);
+      const eski = hepsi.findLast((alarm) => yuksek(alarm)) ?? hepsi.at(-1);
+      const bos = eski
+        ? `Girişler izleniyor. Son olay ${new Date(eski.zaman).toLocaleDateString("tr-TR", { day: "numeric", month: "long" })}, ${saat(eski).slice(0, 5)}: ${eski.hesap}.`
+        : "Girişler izleniyor.";
+      alarmlariGoster(yeni, bos);
+      bul("hat-bolumu").hidden = !yeni.length;
+      girisleriGoster(girisler, hepsi, Date.now() - PENCERE, Date.now());
+      bul("baglanti").className = "";
+      bul("baglanti").textContent = `Canlı, saat ${saatYaz(Date.now())}`;
+    } catch {
+      if (benim !== tur) return;
+      bul("baglanti").className = "kopuk";
+      bul("baglanti").textContent = "Panel sunucusuna ulaşılamıyor";
+    }
+    await bekle(1000);
   }
 }
 
-const bekle = (ms) => new Promise((bitti) => setTimeout(bitti, ms));
+// ---------------------------------------------------------------- kayıtlı senaryolar
 
-function kayitGorunumu(acik) {
-  kayitta = acik;
-  bul("kayit-notu").hidden = bul("log-bolumu").hidden = !acik;
-  bul("oynat").textContent = acik ? "Canlı izlemeye dön" : "Kayıtlı saldırıyı oynat";
-  bul("log").textContent = "";
-  goster([]);
+function hizYaz(hiz) {
+  if (hiz >= 1.5) return `${Math.round(hiz)} kat hızlı oynuyor`;
+  return hiz < 0.7 ? "yavaş çekim oynuyor" : "gerçek hızında oynuyor";
 }
 
-let tur = 0; // eski oynatma, yenisi başlayınca ya da canlıya dönünce durur
+async function oynat(secilen, benim, sira) {
+  const kayit = await (await fetch(`/senaryo/${secilen.ad}`)).json();
+  if (benim !== tur) return;
+  const ilk = an(kayit[0]);
+  const son = Math.max(an(kayit.at(-1)), ilk + 1);
+  const hiz = (son - ilk) / 1000 / secilen.sure; // kayıttaki saniye / ekrandaki saniye
+  const alarmlar = [];
+  bul("kayit-notu").textContent = `${sira}Kayıt, canlı değil. ${secilen.baslik}: ${secilen.tur} ${hizYaz(hiz)[0].toUpperCase()}${hizYaz(hiz).slice(1)}.`;
+  alarmlariGoster([], secilen.ne);
+  girisleriGoster([], [], ilk, son);
+  bul("giris-bos").hidden = true;
 
-async function kaydiOynat() {
+  for (let kalan = 3; kalan > 0; kalan -= 1) {
+    bul("baglanti").textContent = `Kayıt, saat ${saatYaz(ilk)}`;
+    sayacYaz("Başlıyor", kalan);
+    await bekle(1000);
+    if (benim !== tur) return;
+  }
+  const basladi = performance.now();
+  const simdi = () => ilk + (performance.now() - basladi) * hiz;
+  for (const [no, giris] of kayit.entries()) {
+    while (simdi() < an(giris)) {
+      const kalan = (an(giris) - simdi()) / hiz; // ekran süresi, ms
+      bul("baglanti").textContent = `Kayıt, saat ${saatYaz(simdi())}`;
+      if (kalan > 700) sayacYaz("Sıradaki giriş", kalan / 1000);
+      await bekle(Math.min(100, kalan));
+      if (benim !== tur) return;
+    }
+    alarmlar.push(...giris.alarmlar);
+    girisleriGoster(kayit.slice(0, no + 1), alarmlar, ilk, son);
+    alarmlariGoster(alarmlar, secilen.ne);
+  }
+  sayacYaz(null);
+  bul("baglanti").textContent = "Kayıt bitti";
+}
+
+async function oynatListe(liste) {
   const benim = ++tur;
-  kayitGorunumu(true);
+  bul("kayit-notu").hidden = bul("don").hidden = bul("hat-bolumu").hidden = false;
+  bul("senaryolar").hidden = true;
   bul("baglanti").className = "";
-  bul("baglanti").textContent = "Kayıt yükleniyor";
+  scrollTo({ top: 0 });
   try {
-    const kayit = await (await fetch("/kayit", { cache: "no-store" })).json();
-    const alarmlar = [];
-    const ilkAn = new Date(kayit[0].zaman).getTime();
-    const basladi = performance.now();
-    const kayitSaati = () => ilkAn + (performance.now() - basladi) * HIZ;
-    for (const adim of kayit) {
-      // Satır sırası gelene kadar saat akar; kayıttaki bir saniye ekranda 1/8 saniye sürer
-      while (kayitSaati() < new Date(adim.zaman).getTime()) {
-        bul("baglanti").textContent = `Kayıt, saat ${new Date(kayitSaati()).toLocaleTimeString("tr-TR", { timeZone: "Europe/Istanbul" })}`;
-        await bekle(Math.min(1000 / HIZ, (new Date(adim.zaman).getTime() - kayitSaati()) / HIZ));
+    for (const [no, secilen] of liste.entries()) {
+      await oynat(secilen, benim, liste.length > 1 ? `${no + 1}/${liste.length}. ` : "");
+      if (benim !== tur) return;
+      for (let kalan = 6; no < liste.length - 1 && kalan > 0; kalan -= 1) {
+        sayacYaz(`Sıradaki: ${liste[no + 1].baslik}`, kalan);
+        await bekle(1000);
         if (benim !== tur) return;
       }
-      const log = bul("log");
-      log.textContent += `${adim.satir}\n`;
-      log.scrollTop = log.scrollHeight;
-      bul("baglanti").textContent = `Kayıt, saat ${saat(adim)}`;
-      if (adim.alarmlar.length) {
-        alarmlar.push(...adim.alarmlar);
-        goster(alarmlar);
-      }
     }
-    bul("baglanti").textContent = "Kayıt bitti";
+    bul("senaryolar").hidden = false; // bitince yenisi seçilebilir
   } catch {
     if (benim !== tur) return;
+    sayacYaz(null);
     bul("baglanti").className = "kopuk";
     bul("baglanti").textContent = "Kayıt açılamadı";
   }
 }
 
-bul("oynat").addEventListener("click", () => {
-  if (!kayitta) return kaydiOynat();
-  tur += 1;
-  kayitGorunumu(false);
-  bak();
-});
+// ---------------------------------------------------------------- düğmeler
 
+bul("senaryo-listesi").append(...SENARYOLAR.map((secilen) => {
+  const li = yap("li");
+  const dugme = yap("button");
+  dugme.type = "button";
+  dugme.append(yap("strong", "", secilen.baslik), yap("span", "", secilen.ne), yap("small", "", `${secilen.tur} ${secilen.sure} saniye.`));
+  dugme.addEventListener("click", () => oynatListe([secilen]));
+  li.append(dugme);
+  return li;
+}));
+bul("hepsi").addEventListener("click", () => oynatListe(SENARYOLAR));
+bul("don").addEventListener("click", canli);
 bul("indir").addEventListener("click", () => {
   const bag = yap("a");
   bag.href = URL.createObjectURL(new Blob([JSON.stringify(ekrandaki, null, 2)], { type: "application/json" }));
-  bag.download = kayitta ? "alarmlar-kayit.json" : "alarmlar.json";
+  bag.download = bul("don").hidden ? "alarmlar.json" : "alarmlar-kayit.json";
   bag.click();
   URL.revokeObjectURL(bag.href);
 });
 
-bak();
+canli();

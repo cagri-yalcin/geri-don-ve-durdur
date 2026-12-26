@@ -22,7 +22,7 @@ a { color: inherit }
 #baglanti { color: var(--soluk); font-variant-numeric: tabular-nums }
 #baglanti.kopuk { color: var(--yuksek); font-weight: 700 }
 
-#durum { margin: 2.5rem 0 3rem; min-height: 11.5rem }
+#durum { margin: 2.5rem 0 2rem; min-height: 11.5rem }
 #cumle { font-size: clamp(2.2rem, 5.4vw, 4.25rem); font-weight: 800; line-height: 1.04; letter-spacing: -.02em; max-width: 21ch; text-wrap: balance }
 #ek { font-size: 1.4rem; margin-top: .8rem; max-width: 60ch }
 #durum.yuksek #cumle { color: var(--yuksek) }
@@ -64,7 +64,31 @@ button:hover { background: #fff }
 .baslik { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem }
 .baslik h2 { margin: 0 }
 .baslik button { margin-left: auto }
-#log { height: 12.2rem; overflow: auto }
+
+#durum { display: flex; justify-content: space-between; gap: 2rem }
+#sayac { text-align: right; min-width: 13rem; font-weight: 700; line-height: 1.2 }
+#sayac-ad { display: block; margin-top: .6rem }
+#sayac-sn { font-size: 4.25rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums }
+
+/* Giriş akışı: bir giriş bir çizgi */
+#akis { position: relative; height: 4.5rem; background: var(--levha); border-bottom: .5rem solid var(--boru); overflow: hidden }
+#akis i { position: absolute; bottom: 0; width: 5px; margin-left: -2px; height: 70%; background: var(--boru) }
+#akis i.yanlis { height: 30% }
+#akis i.orta { background: var(--orta); height: 100% }
+#akis i.yuksek { background: var(--yuksek); height: 100% }
+#eksen { display: flex; justify-content: space-between; color: var(--soluk); font: 400 .95rem/1.8 "Overpass Mono", monospace }
+#girisler { list-style: none; padding: 0; margin-top: .4rem; min-height: 11.4rem }
+#girisler li { display: grid; grid-template-columns: 6.5rem 9.5rem 1fr; gap: 1rem; padding: .2rem 0 .1rem .8rem; border-left: .4rem solid transparent }
+#girisler li.orta { border-color: var(--orta); font-weight: 700 }
+#girisler li.yuksek { border-color: var(--yuksek); font-weight: 700 }
+#giris-bos { color: var(--soluk); margin-top: .4rem }
+.kim { overflow-wrap: anywhere }
+
+#senaryo-listesi { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .75rem }
+#senaryo-listesi button { width: 100%; height: 100%; text-align: left; display: flex; flex-direction: column; gap: .4rem; font-weight: 400; line-height: 1.4; border-width: 0 0 0 .5rem; border-color: var(--boru); padding: 1rem 1.1rem }
+#senaryo-listesi button:hover { border-color: var(--murekkep) }
+#senaryo-listesi strong { font-size: 1.3rem; line-height: 1.2 }
+#senaryo-listesi small { font-size: .95rem; color: var(--soluk); margin-top: auto }
 
 [hidden] { display: none !important }
 @media (prefers-reduced-motion: reduce) { .yeni details { animation: none } }
@@ -79,4 +103,7 @@ button:hover { background: #fff }
   .ad { margin-top: 0 }
   summary { grid-template-columns: auto auto 1fr }
   .kural, .kim { grid-column: 1 / -1 }
+  #durum { flex-direction: column; gap: 0 }
+  #sayac { text-align: left }
+  #girisler li { grid-template-columns: auto 1fr }
 }

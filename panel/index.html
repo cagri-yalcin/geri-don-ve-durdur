@@ -6,44 +6,62 @@
 <title>Geri Dön ve Durdur</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3l14 10V3L1 13z' fill='%2318242b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="stil.css?3">
+<link rel="stylesheet" href="stil.css?4">
 </head>
 <body>
 <header>
   <h1>Geri Dön ve Durdur</h1>
   <div id="ust">
     <p id="baglanti">Bağlanıyor</p>
-    <button id="oynat" type="button">Kayıtlı saldırıyı oynat</button>
+    <button id="don" type="button" hidden>Canlı izlemeye dön</button>
   </div>
 </header>
 <main>
-  <p id="kayit-notu" hidden>Bu bir kayıt, canlı değil. 26 Aralık 2026'da elle yapılan saldırı, 8 kat hızlı oynuyor. Araç logu şimdi yeniden inceledi.</p>
-  <div id="durum" role="status">
-    <p id="cumle">Alarm yok</p>
-    <p id="ek">Kimlik doğrulama logu izleniyor.</p>
-    <p id="yap" hidden></p>
+  <p id="kayit-notu" hidden></p>
+
+  <div id="durum">
+    <div role="status">
+      <p id="cumle">Alarm yok</p>
+      <p id="ek">Kimlik doğrulama logu izleniyor.</p>
+      <p id="yap" hidden></p>
+    </div>
+    <p id="sayac" hidden><span id="sayac-ad"></span> <strong id="sayac-sn"></strong></p>
   </div>
 
-  <section aria-labelledby="hat-baslik">
+  <section aria-labelledby="akis-baslik">
+    <div class="baslik">
+      <h2 id="akis-baslik">Girişler</h2>
+      <p id="giris-sayilari"></p>
+    </div>
+    <div id="akis" aria-hidden="true"></div>
+    <div id="eksen"><span id="eksen-bas"></span><span id="eksen-son"></span></div>
+    <ol id="girisler" tabindex="0" aria-label="Son girişler"></ol>
+    <p id="giris-bos">Lab açılınca girişler burada akacak.</p>
+  </section>
+
+  <section id="senaryolar" aria-labelledby="senaryo-baslik">
+    <div class="baslik">
+      <h2 id="senaryo-baslik">Kayıtlı senaryolar</h2>
+      <p>Lab kapalıyken de çalışır. Araç, logu o anda yeniden inceler.</p>
+      <button id="hepsi" type="button">Hepsini sırayla oynat</button>
+    </div>
+    <ul id="senaryo-listesi"></ul>
+  </section>
+
+  <section id="hat-bolumu" aria-labelledby="hat-baslik">
     <h2 id="hat-baslik">Saldırı nereye kadar geldi?</h2>
     <ol id="hat"></ol>
   </section>
 
-  <section id="log-bolumu" aria-labelledby="log-baslik" hidden>
-    <h2 id="log-baslik">Giriş logu</h2>
-    <pre id="log" tabindex="0"></pre>
-  </section>
-
-  <section aria-labelledby="alarm-baslik">
+  <section id="alarm-bolumu" aria-labelledby="alarm-baslik">
     <div class="baslik">
       <h2 id="alarm-baslik">Alarmlar</h2>
-      <p id="sayilar" hidden></p>
-      <button id="indir" type="button" hidden>JSON indir</button>
+      <p id="sayilar"></p>
+      <button id="indir" type="button">JSON indir</button>
     </div>
-    <p id="bos">Henüz alarm yok.</p>
     <ol id="alarmlar"></ol>
   </section>
 </main>
-<script type="module" src="panel.js?3"></script>
+<script type="module" src="panel.js?4"></script>
 </body>
 </html>

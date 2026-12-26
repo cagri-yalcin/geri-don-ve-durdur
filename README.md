@@ -58,7 +58,7 @@ python panel.py alarmlar.jsonl
 
 Sonra tarayıcıda <http://localhost:8000>. Her alarmda ne yapılacağı da yazar, alarmlar JSON olarak indirilebilir.
 
-**Lab olmadan denemek için** yalnızca paneli aç ve "Kayıtlı saldırıyı oynat" düğmesine bas. Elle yapılan saldırının logu araçtan yeniden geçer ve 8 kat hızlı oynar. Ekranda kayıt olduğu yazar.
+**Lab olmadan denemek için** yalnızca paneli aç ve "Kayıtlı senaryolar"dan birini seç: sıradan bir gün, olay kartındaki hâli, 2021'deki hâli ve elle yapılan saldırı. Log araçtan yeniden geçer, sıradaki girişe geri sayılır. Ekranda kayıt olduğu yazar.
 
 Panel yalnızca aynı bilgisayardan açılır. Hesap adını saldırgan seçtiği için ekrana her şey düz metin olarak basılır; ada yazılan kod çalışmaz.
 
