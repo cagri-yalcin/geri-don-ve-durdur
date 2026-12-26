@@ -29,7 +29,7 @@ This project rebuilds that login in a closed lab and answers one question: **if 
 
 **Neler var?** Komut satırı aracı (`detector.py`), kapalı lab (Docker, internete çıkışsız), iki işletim sisteminde otomatik testler, 8 senaryolu canlı web paneli, Sigma kuralları ve ATT&CK Navigator katmanı.
 
-**Atlatma öz testi.** Aracı kendim izin verilen tekniklerle denedim: yavaşlatma K2'yi atlattı ama K3 tuttu; kaynak IP değiştirme K5 ve K6'yı atlattı, bunun üzerine K5'i adresten bağımsız yaptım. Ayrıntı: [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md).
+**Atlatma günü.** Eğitmen bireysel yapmamı istedi; aracı kendim izin verilen tekniklerle denedim: yavaşlatma K2'yi atlattı ama K3 tuttu; kaynak IP değiştirme K5 ve K6'yı atlattı, bunun üzerine K5'i adresten bağımsız yaptım. Ayrıntı: [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md).
 
 **Diğer dört olay.** Log4Shell, Equifax, Heartbleed ve Mirai için — zafiyetli ortam kurup saldırı çalıştırmadan — savunmacı analiz: [`docs/9-diger-olaylar-analizi.md`](docs/9-diger-olaylar-analizi.md).
 
