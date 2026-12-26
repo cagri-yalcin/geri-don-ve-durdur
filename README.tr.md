@@ -43,7 +43,7 @@ python detector.py --baseline ornekler/gecmis.log --input ornekler/saldiri_kart.
 | Seçenek | Ne yapar |
 |---|---|
 | `--input LOG` | incelenecek sshd logu |
-| `--baseline LOG ...` | geçmiş loglar, eskiden yeniye; hesapların alışkanlıkları buradan öğrenilir. Verilmezse K3 ve K4 çalışmaz |
+| `--baseline LOG ...` | geçmiş loglar, eskiden yeniye; hesapların alışkanlıkları buradan öğrenilir. Verilmezse yalnızca K1 ve K2 çalışır |
 | `--follow` | dosyanın sonunda durmaz, yeni satırları bekler (canlı izleme) |
 | `--output DOSYA` | JSON alarmları dosyaya yazar, ekranda kısa özet gösterir |
 
@@ -64,7 +64,7 @@ python panel.py alarmlar.jsonl
 
 Sonra tarayıcıda <http://localhost:8000>. Her alarmda ne yapılacağı da yazar, alarmlar JSON olarak indirilebilir.
 
-**Lab olmadan denemek için** yalnızca paneli aç ve "Kayıtlı senaryolar"dan birini seç: sıradan bir gün, olay kartındaki hâli, 2021'deki hâli ve elle yapılan saldırı. Log araçtan yeniden geçer, sıradaki girişe geri sayılır. Ekranda kayıt olduğu yazar.
+**Lab olmadan denemek için** yalnızca paneli aç ve "Kayıtlı senaryolar"dan birini seç: sıradan bir gün, olay kartındaki hâli, 2021'deki hâli, yayılan saldırgan ve elle yapılan saldırı. Log araçtan yeniden geçer, sıradaki girişe geri sayılır. Ekranda kayıt olduğu yazar.
 
 Panel yalnızca aynı bilgisayardan açılır. Hesap adını saldırgan seçtiği için ekrana her şey düz metin olarak basılır; ada yazılan kod çalışmaz.
 
@@ -76,6 +76,8 @@ Panel yalnızca aynı bilgisayardan açılır. Hesap adını saldırgan seçtiğ
 | **K2** yanlışlardan sonra doğru | eşik | T1110 | 10 dakikada en az 5 yanlış paroladan sonra doğru parola gelirse |
 | **K3** uyuyan hesap | davranış | T1078 | 45 gündür kullanılmayan hesaba girilir ya da girilmeye çalışılırsa |
 | **K4** alışılmadık giriş | davranış | T1078 | hesap tanımadığı bir ağdan ya da saatte girerse |
+| **K5** tek adresten çok hesap | eşik | T1110.003 | bir adres 10 dakikada en az 4 farklı çalışan hesabını denerse |
+| **K6** şüpheli adres yayılıyor | ilişki | T1078 | yüksek alarm vermiş adres 24 saat içinde başka hesaba geçerse |
 
 Gerekçeler, eşiklerin dayanağı ve bilinen sınırlar: [`docs/3-tasarim.md`](docs/3-tasarim.md).
 

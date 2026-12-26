@@ -24,6 +24,8 @@ class Motor:
 
     def incele(self, olay: Olay) -> list[Alarm]:
         alarmlar = [alarm for kural in self.kurallar if (alarm := kural(olay, self.hafiza))]
+        for alarm in alarmlar:
+            self.hafiza.isaretle(alarm)
         if olay.basarili and not alarmlar:
             # Alarm veren girişten öğrenilmez; yoksa saldırgan ikinci girişinde "tanıdık" olur.
             self.hafiza.ogren(olay)

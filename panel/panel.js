@@ -15,12 +15,15 @@ const YAPILACAK = {
   K2: "Oturumu kes, parolayı değiştir. Aynı adresten başka hesap denenmiş mi bak.",
   K3: "Hesap hâlâ gerekli mi, sahibine sor. Gerekmiyorsa hemen kapat.",
   K4: "Hesabın sahibine sor: seyahatte mi, geç mi çalışıyor? Değilse oturumu kes.",
+  K5: "Adresi güvenlik duvarında engelle. Denenen hesapların parolalarını kontrol et.",
+  K6: "Adresi hemen engelle. Bu adresten açılmış bütün oturumları kes, dokunduğu hesapları incele.",
 };
 
 const SENARYOLAR = [
   { ad: "siradan-gun", baslik: "Sıradan bir gün", ne: "Saldırı yok. Bir çalışan otelden bağlanıyor, araç yanlış alarm veriyor.", tur: "Üretilmiş örnek veri.", sure: 24 },
   { ad: "olay-karti", baslik: "Önce yanlış parolalar", ne: "Olay kartındaki hâli: saldırgan parolaları deniyor, sonra doğrusunu buluyor.", tur: "Lab kaydı, betikle.", sure: 18 },
   { ad: "colonial-2021", baslik: "Colonial, 2021", ne: "Parola ilk seferde doğru. Yanlış deneme arayan bir araç bunu kaçırırdı.", tur: "Lab kaydı, betikle.", sure: 8 },
+  { ad: "yayilma", baslik: "Saldırgan yayılıyor", ne: "İçeri girdikten sonra aynı adresten çalışan hesaplarını deniyor.", tur: "Lab kaydı, betikle.", sure: 15 },
   { ad: "elle", baslik: "Elle yapılan saldırı", ne: "Parolalar klavyeden girildi, 26 Aralık 2026.", tur: "Lab kaydı.", sure: 31 },
 ];
 const YENI = 10 * 60 * 1000; // bundan eski alarm, sayfa açıldığında geçmiş olay sayılır
@@ -49,10 +52,11 @@ function sure(saniye) {
 }
 
 function hattiCiz(alarmlar) {
-  const deneme = alarmlar.find((alarm) => !girildi(alarm));
   const giris = alarmlar.find((alarm) => girildi(alarm) && yuksek(alarm)) ?? alarmlar.find(girildi);
+  const deneme = alarmlar.find((alarm) => !girildi(alarm) && (!giris || an(alarm) < an(giris)));
+  const yayilma = alarmlar.find((alarm) => kuralNo(alarm) === "K6");
   bul("hat").replaceChildren(...ADIMLAR.map((adim, sira) => {
-    const alarm = [deneme, giris][sira];
+    const alarm = [deneme, giris, yayilma][sira];
     const li = yap("li", alarm ? (yuksek(alarm) ? "yuksek" : "orta") : "");
     const boru = yap("div", "boru");
     boru.innerHTML = '<svg viewBox="0 0 66 45" aria-hidden="true"><path d="M3 5 63 40V5L3 40z"/></svg>';
@@ -81,10 +85,18 @@ function durumuYaz(alarmlar, bos) {
       ? `İlk alarm, saldırgan içeri girmeden ${sure(fark)} önce çaldı.`
       : "Alarm, ilk giriş satırıyla aynı anda çaldı.";
     bul("yap").textContent = "Şimdi yap: hesabın sahibini ara, oturumu kes, hesabı kapat.";
+    if (alarmlar.some((alarm) => kuralNo(alarm) === "K6")) {
+      bul("ek").textContent += " Saldırgan şimdi başka hesaplara geçiyor.";
+      bul("yap").textContent = "Şimdi yap: adresi engelle, oturumları kes, dokunduğu hesapları incele.";
+    }
   } else if (girildi(ilk)) {
     bul("cumle").textContent = `${ilk.hesap} alışılmadık bir giriş yaptı`;
     bul("ek").textContent = "Orta önemde. Henüz doğrulanmadı.";
     bul("yap").textContent = "Şimdi yap: hesabın sahibine sor, bağlanan o mu?";
+  } else if (kuralNo(ilk) === "K5") {
+    bul("cumle").textContent = "Biri çalışan hesaplarını tek tek deniyor";
+    bul("ek").textContent = "Henüz içeri giremedi.";
+    bul("yap").textContent = "Şimdi yap: adresi güvenlik duvarında engelle.";
   } else {
     bul("cumle").textContent = `Biri ${ilk.hesap} hesabını deniyor`;
     bul("ek").textContent = "Henüz içeri giremedi.";

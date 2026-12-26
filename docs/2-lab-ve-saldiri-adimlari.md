@@ -77,7 +77,10 @@ Betikle tekrar oynatmak için:
 ```powershell
 docker compose exec saldirgan bash /istemci/saldiri.sh kart
 docker compose exec saldirgan bash /istemci/saldiri.sh gercek
+docker compose exec saldirgan bash /istemci/saldiri.sh yayilma
 ```
+
+`yayilma`, içeri girdikten sonra aynı adresten beş çalışan hesabına birer yanlış parola dener (T1110.003 Password Spraying). Olay kartında yoktur; K5 ve K6'yı lab'da görmek için eklendi. Hesapların hiçbirine girilemez, çünkü ikinci adım olarak anahtar gerekir.
 
 ## Kayıtlar
 

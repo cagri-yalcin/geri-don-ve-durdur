@@ -1,0 +1,38 @@
+title: Yanlış SSH Parolası, Çalışan Hesabı
+id: 7b0a4a3e-6a6d-4b1e-9c1f-3f6b8d5c2e10
+name: yanlis_calisan_parolasi
+status: experimental
+logsource:
+  product: linux
+  service: sshd
+detection:
+  secim:
+    message|contains: 'Failed password for'
+  olmayan_hesap:
+    message|contains: 'invalid user'
+  condition: secim and not olmayan_hesap
+level: informational
+---
+title: Tek Adresten Çok Hesap Denemesi
+id: 7b0a4a3e-6a6d-4b1e-9c1f-3f6b8d5c2e11
+status: experimental
+description: K5 kuralının Sigma karşılığı. Adres ve hesap (src_ip, user) alanlarının logdan ayrıştırılmış olması gerekir.
+references:
+  - https://attack.mitre.org/techniques/T1110/003/
+date: 2026-12-26
+tags:
+  - attack.credential-access
+  - attack.t1110.003
+correlation:
+  type: value_count
+  rules:
+    - yanlis_calisan_parolasi
+  group-by:
+    - src_ip
+  timespan: 10m
+  condition:
+    field: user
+    gte: 4
+falsepositives:
+  - Aynı adresin arkasından bağlanan kalabalık ekip
+level: medium

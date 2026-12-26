@@ -8,17 +8,33 @@
   <img src="https://img.shields.io/badge/lab-no%20internet%20access-f3b70c" alt="The lab has no internet access">
 </p>
 
-<p align="center"><b><a href="#quick-start">Quick start</a> · <a href="#the-four-rules">Rules</a> · <a href="#results">Results</a> · <a href="#the-lab">Lab</a> · <a href="README.tr.md">Türkçe README</a></b></p>
+<p align="center"><b><a href="#quick-start">Quick start</a> · <a href="#the-six-rules">Rules</a> · <a href="#results">Results</a> · <a href="#the-lab">Lab</a> · <a href="README.tr.md">Türkçe README</a></b></p>
 
 On 29 April 2021 someone logged in to Colonial Pipeline's network with a VPN account that was no longer in use. The password was correct. Nobody asked for a second factor, and nobody noticed. Eight days later there was a ransom note on a screen, and a pipeline carrying almost half of the US East Coast's fuel was shut down.
 
 This project rebuilds that login in a closed lab and answers one question: **if I had been there that day, which trace would have told me, and how early?**
 
 <p align="center"><img src="gorseller/demo.gif" alt="The panel during a recorded attack: the first alert arrives on the first wrong password, then the panel turns red when the attacker gets in" width="820"></p>
-<p align="center"><sub>A recorded lab attack, played 1.5× faster. The panel says so on screen. <a href="kayitlar/ekran/panel-senaryolar.mp4">Full video, all four scenarios</a></sub></p>
+<p align="center"><sub>A recorded lab attack, played 1.5× faster. The panel says so on screen. <a href="kayitlar/ekran/panel-senaryolar.mp4">Full video, all five scenarios</a></sub></p>
 
 > ### 🇹🇷 Türkçe özet
 > 2021'deki Colonial Pipeline saldırısının ilk adımını kapalı bir lab'da yeniden canlandıran ve yakalayan bir araç. Saldırganın parolası doğruydu; araç bu yüzden parolaya değil, hesabın davranışına bakıyor: Tek adımla mı girildi? Öncesinde yanlış denemeler var mı? Hesap aylardır boş muydu? Yer ve saat tanıdık mı? Unityverse Academy bireysel bitirme projesi. Ayrıntılı Türkçe anlatım: [README.tr.md](README.tr.md).
+
+## Demo
+
+<table>
+<tr>
+<td width="50%"><img src="gorseller/yayilma.gif" alt="The attacker gets in, then tries employee accounts from the same address; rules K6 and K5 fire"><br><b>The attacker spreads.</b> K6 fires on the first new account, K5 on the fourth.</td>
+<td width="50%"><img src="gorseller/sakin-gun.gif" alt="An ordinary day: many logins, one medium alert when an employee connects from a hotel"><br><b>An ordinary day.</b> No attack, one false alert: an employee at a hotel.</td>
+</tr>
+</table>
+
+<details>
+<summary><b>The whole screen after an attack</b></summary>
+<p align="center"><img src="gorseller/panel-saldiri.png" alt="Full panel after the hand-typed attack, with the pipeline, the login log and all alerts"></p>
+</details>
+
+▶️ **[Watch the full recording](kayitlar/ekran/panel-senaryolar.mp4)**: five scenarios, a little over two minutes.
 
 ## Quick start
 
@@ -28,7 +44,7 @@ No Docker needed. Python 3.10 or newer is enough:
 python panel.py alarmlar.jsonl
 ```
 
-Open <http://localhost:8000> and press **Hepsini sırayla oynat** (play all). Four recorded scenarios run through the real detector, with a countdown to every next login.
+Open <http://localhost:8000> and press **Hepsini sırayla oynat** (play all). Five recorded scenarios run through the real detector, with a countdown to every next login.
 
 Prefer the terminal?
 
@@ -36,9 +52,9 @@ Prefer the terminal?
 python detector.py --baseline ornekler/gecmis.log --input ornekler/saldiri_kart.log
 ```
 
-<p align="center"><img src="gorseller/panel-ana-sayfa.png" alt="The panel's calm start page with the live login strip and four recorded scenarios" width="820"></p>
+<p align="center"><img src="gorseller/panel-ana-sayfa.png" alt="The panel's calm start page with the live login strip and five recorded scenarios" width="820"></p>
 
-## The four rules
+## The six rules
 
 | | Question it asks | Type | ATT&CK | Colonial, 2021 |
 |---|---|---|---|---|
@@ -46,8 +62,10 @@ python detector.py --baseline ornekler/gecmis.log --input ornekler/saldiri_kart.
 | 🟡 **K2** | Did 5 or more wrong passwords come first, within 10 minutes? | threshold | T1110 | not expected, the password was already right |
 | 🔴 **K3** | Has the account been unused for 45 days or more? | behaviour | T1078 | would fire |
 | 🟡 **K4** | Is the network or the hour new for this account? | behaviour | T1078 | unknown, never published |
+| 🟡 **K5** | Has one address tried 4 or more employee accounts within 10 minutes? | threshold | T1110.003 | not expected |
+| 🔴 **K6** | Is an address that raised a high alert now moving to another account? | correlation | T1078 | unknown, never published |
 
-K2 alone, the rule most people write first, could have missed the real breach. That is why the detector also looks at the state of the account.
+K2 alone, the rule most people write first, could have missed the real breach. That is why the detector also looks at the state of the account. K5 sees what K2 cannot, one guess on each of many accounts, and K6 answers the analyst's first question after an alert: *what else did this address touch?*
 
 Every alert is one line of JSON with time, source, rule, ATT&CK ID, severity and the log lines that prove it. Reasons behind each threshold, pseudocode and known limits: [`docs/3-tasarim.md`](docs/3-tasarim.md) (Turkish).
 
@@ -59,9 +77,10 @@ Every alert is one line of JSON with time, source, rule, ATT&CK ID, severity and
 | Colonial, 2021: right password at once | first login | same second | K1 K3 K4 |
 | Lab, scripted, watched live | first wrong password | 22 s before | K1 K2 K3 K4 |
 | Lab, typed by hand, watched live | first wrong password | 119 s before | K1 K2 K3 K4 |
+| Lab, scripted: the attacker spreads after getting in | first login | same second | K1 K3 K4, then K6 and K5 |
 | 20 days without an attack | | 5 false alerts in 281 logins, none high | K4 |
 
-The seconds depend on how fast someone types. What stays the same: the first alert comes with the first wrong password. Four recordings are few, and the rules were written for these scenarios, so this is not a real-world detection rate. The 20 quiet days are generated sample data. Full tables: [`docs/5-sonuclar.md`](docs/5-sonuclar.md).
+The seconds depend on how fast someone types. What stays the same: the first alert comes with the first wrong password. Adding K5 and K6 did not add a single false alert. Five recordings are few, and the rules were written for these scenarios, so this is not a real-world detection rate. The 20 quiet days are generated sample data. Full tables: [`docs/5-sonuclar.md`](docs/5-sonuclar.md).
 
 ## How it fits together
 
@@ -74,7 +93,7 @@ flowchart TB
     S -.-> P["pcap"]
   end
   H["Past logs<br/>six months of habits"] --> D
-  L --> D["Detector<br/>four rules"]
+  L --> D["Detector<br/>six rules"]
   D -->|JSON| W["Web panel"]
   classDef red fill:#a80f22,stroke:#18242b,color:#fff
   classDef yellow fill:#f3b70c,stroke:#18242b,color:#18242b
@@ -95,7 +114,7 @@ flowchart TB
 | Failures, then a success | [Elastic's SSH rule](https://www.elastic.co/guide/en/security/8.19/potential-successful-ssh-brute-force-attack.html) ties them together by source address and user, within 15 seconds | K2 ties them by account only, within 10 minutes, so changing the address does not reset the count |
 | A login unlike the user's past ones | [Microsoft Entra ID Protection](https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks) compares each sign-in with the user's history | K4 does it with two properties: network and hour |
 | Sharing coverage | [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) layers | [`docs/attack-katmani.json`](docs/attack-katmani.json), open it with "Open Existing Layer" |
-| Portable rules | [Sigma](https://sigmahq.io/) | [`sigma/`](sigma): K1 and K2. K3 and K4 need account history, which Sigma does not keep |
+| Portable rules | [Sigma](https://sigmahq.io/) | [`sigma/`](sigma): K1, K2 and K5. The others need account history or earlier alerts, which Sigma does not keep |
 
 Those products cover far more than this one. The comparison is about the idea, not the size.
 
@@ -140,6 +159,7 @@ python -m pytest
 - It sees only lines that reach the log server.
 - An attacker already present in the past logs counts as a habit.
 - K4 also fires for people who travel or work late, so alone it is only medium.
+- K5 and K6 follow an address. If the attacker returns from another one, they cannot link the two; K1 to K4 still work.
 - It reads sshd logs with ISO 8601 timestamps. A real VPN needs its own reader.
 
 ---

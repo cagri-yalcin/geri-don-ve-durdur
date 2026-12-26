@@ -5,8 +5,9 @@
   "description": "Red: the detector raises an alert on this technique. Yellow: only in the lab, not reported for Colonial. Grey: part of the incident, outside the detector's scope.",
   "techniques": [
     { "techniqueID": "T1133", "tactic": "initial-access", "color": "#d6455a", "comment": "K1: password-only login from outside the office" },
-    { "techniqueID": "T1078", "tactic": "initial-access", "color": "#d6455a", "comment": "K3: dormant account. K4: unfamiliar network or hour" },
+    { "techniqueID": "T1078", "tactic": "initial-access", "color": "#d6455a", "comment": "K3: dormant account. K4: unfamiliar network or hour. K6: a flagged address moves to another account" },
     { "techniqueID": "T1110", "tactic": "credential-access", "color": "#f3b70c", "comment": "K2: correct password after 5 wrong ones. Lab only; public sources mention no guessing" },
+    { "techniqueID": "T1110.003", "tactic": "credential-access", "color": "#f3b70c", "comment": "K5: one address tries 4 or more employee accounts. Lab only" },
     { "techniqueID": "T1090.003", "tactic": "command-and-control", "color": "#b9c2c6", "comment": "DarkSide's general method (CISA AA21-131A), not confirmed for this incident" },
     { "techniqueID": "T1486", "tactic": "impact", "color": "#b9c2c6", "comment": "IT systems encrypted" },
     { "techniqueID": "T1657", "tactic": "impact", "color": "#b9c2c6", "comment": "Ransom of about 75 bitcoin" }

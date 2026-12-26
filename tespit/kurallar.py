@@ -21,8 +21,10 @@ from .okuyucu import Olay, ag
 
 OFIS_AGI = "10.20.0.0/24"  # K1: buradan parolayla giriş serbest
 ESIK = 5  # K2: kaç yanlış parola
-PENCERE = timedelta(minutes=10)  # K2: ne kadar süre içinde
+PENCERE = timedelta(minutes=10)  # K2 ve K5: ne kadar süre içinde
 UYKU = timedelta(days=45)  # K3: kaç gün kullanılmayan hesap "uyuyor" sayılır
+HESAP_ESIGI = 4  # K5: tek adresten kaç farklı çalışan hesabı
+SUPHE = timedelta(hours=24)  # K6: yüksek alarm veren adres ne kadar süre şüpheli kalır
 
 
 @dataclass
@@ -40,6 +42,9 @@ class Hafiza:
     def __init__(self) -> None:
         self.profiller: dict[str, Profil] = {}  # hesap adı -> Profil
         self.yanlislar: dict[str, list[Olay]] = defaultdict(list)  # hesap adı -> yanlış denemeler
+        self.adresler: dict[str, list[Olay]] = defaultdict(list)  # adres -> yanlış denemeler
+        self.supheliler: dict[str, Alarm] = {}  # adres -> verdiği son yüksek alarm
+        self.yayilanlar: set[str] = set()  # başka hesabı denediği bildirilmiş adresler
 
     def ogren(self, olay: Olay) -> None:
         """Başarılı bir girişi hesabın profiline işler: ağ, saat ve son giriş zamanı."""
@@ -47,6 +52,11 @@ class Hafiza:
         profil.aglar.add(ag(olay.kaynak))
         profil.saatler.add(olay.zaman.hour)
         profil.son_giris = olay.zaman
+
+    def isaretle(self, alarm: Alarm) -> None:
+        """Yüksek alarm veren adresi şüpheli yazar; K6 bundan sonra o adresi izler."""
+        if alarm.onem == "yüksek" and alarm.kaynak not in self.supheliler:
+            self.supheliler[alarm.kaynak] = alarm
 
 
 def k1_mfasiz_parola(olay: Olay, hafiza: Hafiza) -> Alarm | None:
@@ -142,5 +152,60 @@ def k4_alisilmadik_giris(olay: Olay, hafiza: Hafiza) -> Alarm | None:
     )
 
 
-KURALLAR = [k1_mfasiz_parola, k2_yanlislardan_sonra_dogru, k3_uyuyan_hesap, k4_alisilmadik_giris]
-GECMIS_ISTEYEN = {k3_uyuyan_hesap, k4_alisilmadik_giris}  # --baseline verilmezse çalışmazlar
+def k5_tek_adresten_cok_hesap(olay: Olay, hafiza: Hafiza) -> Alarm | None:
+    """K5, eşik, T1110.003. Bir adres, PENCERE içinde en az HESAP_ESIGI farklı çalışanı denemiş.
+
+    Her hesaba bir iki deneme düştüğü için K2 bunu göremez. Yalnızca var olan hesaplar sayılır:
+    "admin", "ubuntu" gibi adları deneyen internet gürültüsü alarm vermez.
+    """
+    if olay.basarili or olay.hesap not in hafiza.profiller:
+        return None
+    yakin = [y for y in hafiza.adresler[olay.kaynak] if olay.zaman - y.zaman <= PENCERE] + [olay]
+    hafiza.adresler[olay.kaynak] = yakin
+    hesaplar = {yanlis.hesap for yanlis in yakin}
+    if len(hesaplar) < HESAP_ESIGI:
+        return None
+    hafiza.adresler[olay.kaynak] = []  # aynı denemeler ikinci kez bildirilmesin
+    return alarm_yaz(
+        olay,
+        kural="K5 Tek adresten çok hesap",
+        teknik="T1110.003",
+        onem="orta",
+        aciklama=f"{len(hesaplar)} farklı hesap denendi: {', '.join(sorted(hesaplar))}",
+        kanit=[yanlis.satir for yanlis in yakin],
+    )
+
+
+def k6_supheli_adres_yayiliyor(olay: Olay, hafiza: Hafiza) -> Alarm | None:
+    """K6, ilişki, T1078. Yüksek alarm vermiş bir adres, SUPHE içinde başka bir hesaba geçmiş.
+
+    Denemeyse "orta" ve adres başına bir kez, içeri girmişse "yüksek". Analistin alarmdan sonraki
+    ilk sorusunu kendiliğinden cevaplar: aynı adres başka kimi denedi?
+    """
+    ilk = hafiza.supheliler.get(olay.kaynak)
+    if ilk is None or olay.hesap == ilk.hesap or olay.hesap not in hafiza.profiller:
+        return None
+    if olay.zaman - ilk.zaman > SUPHE or (not olay.basarili and olay.kaynak in hafiza.yayilanlar):
+        return None
+    hafiza.yayilanlar.add(olay.kaynak)
+    ne_oldu = "hesabına girdi" if olay.basarili else "hesabını deniyor"
+    return alarm_yaz(
+        olay,
+        kural="K6 Şüpheli adres yayılıyor",
+        teknik="T1078",
+        onem="yüksek" if olay.basarili else "orta",
+        aciklama=f"{ilk.hesap} hesabında alarm veren adres, {olay.hesap} {ne_oldu}",
+        kanit=[ilk.kanit[-1], olay.satir],
+    )
+
+
+KURALLAR = [
+    k1_mfasiz_parola,
+    k2_yanlislardan_sonra_dogru,
+    k3_uyuyan_hesap,
+    k4_alisilmadik_giris,
+    k5_tek_adresten_cok_hesap,
+    k6_supheli_adres_yayiliyor,
+]
+# --baseline verilmezse çalışmazlar
+GECMIS_ISTEYEN = {k3_uyuyan_hesap, k4_alisilmadik_giris, k5_tek_adresten_cok_hesap, k6_supheli_adres_yayiliyor}

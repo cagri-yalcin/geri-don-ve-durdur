@@ -1,4 +1,4 @@
-"""Dört kuralın ne yapması gerektiği. Tek tek çalıştırmak için:
+"""Altı kuralın ne yapması gerektiği. Tek tek çalıştırmak için:
 
 python -m pytest -k ogren
 python -m pytest -k k1
@@ -10,12 +10,16 @@ from yardimci import EV, OFIS, OGLEN, YABANCI, giris, hafiza, yanlis
 
 from tespit.kurallar import (
     ESIK,
+    HESAP_ESIGI,
+    SUPHE,
     UYKU,
     Hafiza,
     k1_mfasiz_parola,
     k2_yanlislardan_sonra_dogru,
     k3_uyuyan_hesap,
     k4_alisilmadik_giris,
+    k5_tek_adresten_cok_hesap,
+    k6_supheli_adres_yayiliyor,
 )
 
 DAKIKA, GUN = timedelta(minutes=1), timedelta(days=1)
@@ -170,3 +174,72 @@ def test_k4_ikisi_birden():
 def test_k4_yanlis_parolaya_ve_gecmissiz_hesaba_calmaz():
     assert k4_alisilmadik_giris(yanlis(kaynak=YABANCI), hafiza(ayse=1)) is None
     assert k4_alisilmadik_giris(giris("yepyeni", YABANCI), hafiza(ayse=1)) is None
+
+
+# ---------------------------------------------------------------- K5: tek adresten çok hesap (eşik)
+
+CALISANLAR = ("ayse", "burak", "elif", "mehmet", "zeynep")
+
+
+def sirayla_dene(bellek, hesaplar, kaynak=YABANCI, ara=timedelta(seconds=30)):
+    """Her hesaba bir yanlış parola; K5'in verdiği alarmları döndürür."""
+    denemeler = (yanlis(hesap, kaynak, OGLEN + sira * ara) for sira, hesap in enumerate(hesaplar))
+    return [alarm for olay in denemeler if (alarm := k5_tek_adresten_cok_hesap(olay, bellek))]
+
+
+def test_k5_dort_farkli_hesap():
+    alarmlar = sirayla_dene(hafiza(**dict.fromkeys(CALISANLAR, 1)), CALISANLAR[:HESAP_ESIGI])
+    assert len(alarmlar) == 1 and alarmlar[0].teknik == "T1110.003" and alarmlar[0].onem == "orta"
+    assert len(alarmlar[0].kanit) == HESAP_ESIGI
+
+
+def test_k5_esigin_altinda_ve_ayni_hesapta_calmaz():
+    assert not sirayla_dene(hafiza(**dict.fromkeys(CALISANLAR, 1)), CALISANLAR[: HESAP_ESIGI - 1])
+    assert not sirayla_dene(hafiza(ayse=1), ["ayse"] * 10)
+
+
+def test_k5_yavas_denemede_pencere_disi_sayilmaz():
+    assert not sirayla_dene(hafiza(**dict.fromkeys(CALISANLAR, 1)), CALISANLAR, ara=timedelta(minutes=6))
+
+
+def test_k5_var_olmayan_hesaplar_gurultudur():
+    assert not sirayla_dene(hafiza(ayse=1), ["admin", "ubuntu", "test", "root", "oracle"])
+
+
+def test_k5_farkli_adreslerin_denemeleri_toplanmaz():
+    bellek = hafiza(**dict.fromkeys(CALISANLAR, 1))
+    assert not [a for i, h in enumerate(CALISANLAR) for a in sirayla_dene(bellek, [h], f"198.18.0.{i + 1}")]
+
+
+# ---------------------------------------------------------------- K6: şüpheli adres yayılıyor (ilişki)
+
+
+def supheli_bellek():
+    bellek = hafiza(ayse=1, burak=1)
+    bellek.isaretle(k1_mfasiz_parola(giris("eski-vpn", YABANCI, yontem="password"), bellek))
+    return bellek
+
+
+def test_k6_deneme_orta_giris_yuksek():
+    bellek = supheli_bellek()
+    assert k6_supheli_adres_yayiliyor(yanlis("ayse", YABANCI, OGLEN + DAKIKA), bellek).onem == "orta"
+    assert k6_supheli_adres_yayiliyor(giris("burak", YABANCI, OGLEN + 2 * DAKIKA), bellek).onem == "yüksek"
+
+
+def test_k6_denemeyi_adres_basina_bir_kez_bildirir():
+    bellek = supheli_bellek()
+    assert k6_supheli_adres_yayiliyor(yanlis("ayse", YABANCI, OGLEN + DAKIKA), bellek)
+    assert k6_supheli_adres_yayiliyor(yanlis("burak", YABANCI, OGLEN + 2 * DAKIKA), bellek) is None
+
+
+def test_k6_ayni_hesaba_baska_adrese_ve_suresi_gecene_calmaz():
+    bellek = supheli_bellek()
+    assert k6_supheli_adres_yayiliyor(giris("eski-vpn", YABANCI, OGLEN + DAKIKA), bellek) is None
+    assert k6_supheli_adres_yayiliyor(giris("ayse", EV, OGLEN + DAKIKA), bellek) is None
+    assert k6_supheli_adres_yayiliyor(giris("ayse", YABANCI, OGLEN + SUPHE + DAKIKA), bellek) is None
+
+
+def test_k6_orta_alarm_adresi_supheli_yapmaz():
+    bellek = hafiza(ayse=1, burak=1)
+    bellek.isaretle(k4_alisilmadik_giris(giris("ayse", YABANCI), bellek))
+    assert k6_supheli_adres_yayiliyor(giris("burak", YABANCI, OGLEN + DAKIKA), bellek) is None

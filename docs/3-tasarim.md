@@ -13,16 +13,16 @@
 ```mermaid
 flowchart LR
     A["auth.log<br/>(dosya ya da canlı akış)"] --> B["okuyucu.py<br/>satır → olay"]
-    G["gecmis.log<br/>(6 aylık geçmiş)"] --> H[("Hafıza<br/>ağlar, saatler, son giriş,<br/>yanlış denemeler")]
+    G["gecmis.log<br/>(6 aylık geçmiş)"] --> H[("Hafıza<br/>ağlar, saatler, son giriş,<br/>yanlış denemeler,<br/>şüpheli adresler")]
     B --> M["motor.py"]
     H <--> M
-    M --> K["kurallar.py<br/>K1 · K2 · K3 · K4"]
+    M --> K["kurallar.py<br/>K1 · K2 · K3<br/>K4 · K5 · K6"]
     K --> J["alarm.py<br/>JSON alarm"]
 ```
 
 **Girdi.** `okuyucu.py` yalnızca biten girişleri okur: `Accepted` ve `Failed`. İki adımlı girişin ilk yarısı olan `Partial` satırı atlanır.
 
-**İşleme.** `motor.py` her olayı dört kuraldan geçirir.
+**İşleme.** `motor.py` her olayı altı kuraldan geçirir.
 
 **Çıktı.** Her alarm tek satır JSON'dur:
 
@@ -44,11 +44,15 @@ flowchart LR
 | **K2** yanlışlardan sonra doğru | eşik | T1110 | 10 dakikada en az 5 yanlış, ardından doğru parola | Olay kartındaki iz. Parolasını karıştıran çalışan 5'e pek ulaşmaz. |
 | **K3** uyuyan hesap | davranış | T1078 | 45 gündür girilmemiş hesaba giriş **ya da deneme** | Colonial'da kullanılan hesap artık kullanımda değildi. Kimsenin dokunmaması gereken hesapta tek bir yanlış parola bile haberdir. |
 | **K4** alışılmadık giriş | davranış | T1078 | hesabın tanımadığı ağ ya da saat | Parola çalınabilir, alışkanlık çalınmaz. |
+| **K5** tek adresten çok hesap | eşik | T1110.003 | bir adres 10 dakikada en az 4 farklı çalışan hesabını yanlış parolayla denemiş | Her hesaba bir deneme düştüğü için K2 bunu göremez. |
+| **K6** şüpheli adres yayılıyor | ilişki | T1078 | yüksek alarm vermiş adres, 24 saat içinde başka bir hesaba geçmiş | Analistin ilk sorusunu kendiliğinden cevaplar: "Aynı adres başka kimi denedi?" |
 
 **Eşiklerin dayanağı**
 
 - **45 gün:** CIS Controls v8, 5.3 numaralı önlem: 45 gün kullanılmayan hesap silinmeli ya da kapatılmalı.
 - **5 yanlış, 10 dakika:** Örnek verilerde bir çalışan 10 dakikada en çok 4 kez yanılıyor. Örnek veri uydurma olduğu için bu, başlangıç değeridir; gerçek kurumda kendi loglarından yeniden ölçülmelidir.
+- **4 hesap:** Örnek verilerde tek adresten 10 dakikada bu kadar farklı çalışan hesabı hiç denenmiyor. Kalabalık bir ofis tek adresten çıkıyorsa eşik yükseltilmeli.
+- **24 saat:** Başlangıç değeri. Adres sonsuza kadar şüpheli kalmaz, çünkü ev bağlantılarında adres el değiştirir.
 - **/24 ağ:** Ev bağlantısında adresin son sayısı sık değişir, ağ daha seyrek değişir.
 
 ### Sözde kod
@@ -95,6 +99,24 @@ bir neden varsa                                   -> ALARM (orta)
 iki neden varsa                                   -> ALARM (yüksek)
 ```
 
+**K5**
+
+```
+giriş başarılıysa ya da hesap hiç var olmadıysa   -> alarm yok
+yakın = bu adresin son 10 dakikadaki yanlışları + bu deneme
+yakındaki farklı hesap sayısı 4'ten azsa          -> alarm yok
+değilse: listeyi boşalt                           -> ALARM (orta), kanıt: bütün denemeler
+```
+
+**K6**
+
+```
+adres daha önce yüksek alarm vermediyse           -> alarm yok
+aynı hesapsa ya da üstünden 24 saat geçtiyse      -> alarm yok
+başka bir hesaba girdiyse                         -> ALARM (yüksek)
+yalnızca denediyse                                -> ALARM (orta), adres başına bir kez
+```
+
 ## 4. Tasarım kararları
 
 1. **Yanlış denemeler hesaba göre sayılır, IP'ye göre değil.** Saldırgan IP'sini değiştirebilir, hedeflediği hesap aynı kalır.
@@ -108,8 +130,9 @@ iki neden varsa                                   -> ALARM (yüksek)
 - Araç günlüğe yazılanı görür. Log sunucusuna ulaşmayan satırı göremez.
 - Geçmişi kirliyse, yani saldırgan geçmiş loglarda zaten varsa, onu "alışkanlık" sayar.
 - K4, seyahate çıkan ya da gece çalışan çalışanda da çalar; bu yüzden tek başına "orta" önemdedir.
+- K5 ve K6 adrese bakar. Aynı saldırgan başka adresten gelirse ikisi arasında bağ kuramaz; K1-K4 yine çalışır.
 - Log zaman damgaları yıl ve saat dilimi içermelidir (ISO 8601). Eski `Dec 26 02:40:58` biçimi okunmaz, araç bunu uyarıyla bildirir.
 
 ## 6. Sigma karşılıkları
 
-K1 ve K2'nin Sigma hâli [`sigma/`](../sigma) klasöründe. K2 iki aşamalı korelasyondur ve hesap adının logdan ayrıştırılmış olmasını ister. K3 ve K4 hesabın geçmişini tutmayı gerektirir; Sigma tek başına geçmiş tutmadığı için onların karşılığı yazılmadı.
+K1, K2 ve K5'in Sigma hâli [`sigma/`](../sigma) klasöründe. K2 iki aşamalı korelasyondur ve hesap adının logdan ayrıştırılmış olmasını ister. K3 ve K4 hesabın geçmişini, K6 önceki alarmları tutmayı gerektirir; Sigma bunları tek başına tutmadığı için karşılıkları yazılmadı.

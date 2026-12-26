@@ -29,6 +29,7 @@ SENARYOLAR = {
     "siradan-gun": (KOK / "ornekler" / "temiz.log", date(2026, 12, 8)),
     "olay-karti": (KOK / "ornekler" / "saldiri_kart.log", None),
     "colonial-2021": (KOK / "ornekler" / "saldiri_gercek.log", None),
+    "yayilma": (KOK / "kayitlar" / "yayilma.log", None),
     "elle": (KOK / "kayitlar" / "elle-saldiri.log", None),
 }
 

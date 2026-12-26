@@ -1,6 +1,6 @@
 # Kayıtlar
 
-Lab'ın 26 Aralık 2026 tarihli iki çalışmasının ham kayıtları.
+Lab'ın 26 Aralık 2026 tarihli üç çalışmasının ham kayıtları.
 
 **Elle yapılan saldırı.** Önce sıradan trafik, sonra klavyeden girilen beş yanlış parola ve doğru parola. Araç Windows'ta canlı izledi.
 
@@ -19,6 +19,8 @@ Lab'ın 26 Aralık 2026 tarihli iki çalışmasının ham kayıtları.
 | `ag-kapali.txt` | saldırgan makinesinin yönlendirme tablosu: `default` satırı yok |
 | `ekran/` 1-3 | bu çalışma sırasında panelin görüntüleri |
 
-**Ekran kaydı.** `ekran/panel-senaryolar.mp4`: panelde dört kayıtlı senaryonun arka arkaya oynaması, yaklaşık 2 dakika.
+**Yayılma.** Saldırgan doğru parolayla girer, sonra aynı adresten beş çalışan hesabını birer kez dener: `yayilma.log`, `yayilma.pcap`.
+
+**Ekran kaydı.** `ekran/panel-senaryolar.mp4`: panelde beş kayıtlı senaryonun arka arkaya oynaması, iki dakikadan biraz uzun.
 
 `ornekler/` klasöründeki `saldiri_kart.log` ve `saldiri_gercek.log` da aynı lab'da betikle üretildi; testler onları kullanır.
