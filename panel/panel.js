@@ -167,11 +167,16 @@ async function kaydiOynat() {
   try {
     const kayit = await (await fetch("/kayit", { cache: "no-store" })).json();
     const alarmlar = [];
-    let onceki = kayit[0].zaman;
+    const ilkAn = new Date(kayit[0].zaman).getTime();
+    const basladi = performance.now();
+    const kayitSaati = () => ilkAn + (performance.now() - basladi) * HIZ;
     for (const adim of kayit) {
-      await bekle((new Date(adim.zaman) - new Date(onceki)) / HIZ);
-      if (benim !== tur) return;
-      onceki = adim.zaman;
+      // Satır sırası gelene kadar saat akar; kayıttaki bir saniye ekranda 1/8 saniye sürer
+      while (kayitSaati() < new Date(adim.zaman).getTime()) {
+        bul("baglanti").textContent = `Kayıt, saat ${new Date(kayitSaati()).toLocaleTimeString("tr-TR", { timeZone: "Europe/Istanbul" })}`;
+        await bekle(Math.min(1000 / HIZ, (new Date(adim.zaman).getTime() - kayitSaati()) / HIZ));
+        if (benim !== tur) return;
+      }
       const log = bul("log");
       log.textContent += `${adim.satir}\n`;
       log.scrollTop = log.scrollHeight;

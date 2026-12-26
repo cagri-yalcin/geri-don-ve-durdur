@@ -19,7 +19,7 @@ h1 { font-size: 1.125rem; font-weight: 700 }
 h2 { font-size: 1.125rem; font-weight: 700; margin-bottom: 1rem }
 a { color: inherit }
 :focus-visible { outline: 3px solid var(--murekkep); outline-offset: 3px }
-#baglanti { color: var(--soluk) }
+#baglanti { color: var(--soluk); font-variant-numeric: tabular-nums }
 #baglanti.kopuk { color: var(--yuksek); font-weight: 700 }
 
 #durum { margin: 2.5rem 0 3rem; min-height: 11.5rem }
