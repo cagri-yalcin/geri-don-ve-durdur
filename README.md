@@ -1,86 +1,147 @@
-# Geri Dön ve Durdur: Colonial Pipeline, 2021
+<p align="center"><img src="gorseller/banner.png" alt="Geri Dön ve Durdur: go back to 2021 and stop the Colonial Pipeline breach" width="100%"></p>
 
-Unityverse Academy bireysel bitirme projesi · Olay 5 · İbrahim Çağrı Yalçın
+<p align="center">
+  <a href="https://github.com/cagri-yalcin/geri-don-ve-durdur/actions/workflows/kontrol.yml"><img src="https://github.com/cagri-yalcin/geri-don-ve-durdur/actions/workflows/kontrol.yml/badge.svg" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-18242b" alt="Python 3.10 or newer">
+  <img src="https://img.shields.io/badge/dependencies-none-87939a" alt="No dependencies">
+  <img src="https://img.shields.io/badge/ATT%26CK-T1078%20%C2%B7%20T1110%20%C2%B7%20T1133-a80f22" alt="MITRE ATT&CK T1078, T1110, T1133">
+  <img src="https://img.shields.io/badge/lab-no%20internet%20access-f3b70c" alt="The lab has no internet access">
+</p>
 
-29 Nisan 2021'de biri, Colonial Pipeline'ın ağına artık kullanılmayan bir VPN hesabıyla girdi. Parola doğruydu, ikinci bir doğrulama sorulmadı, kimse fark etmedi. Sekiz gün sonra ekranda fidye notu vardı ve ABD'nin doğu kıyısındaki yakıtın neredeyse yarısını taşıyan boru hattı durdu.
+<p align="center"><b><a href="#quick-start">Quick start</a> · <a href="#the-four-rules">Rules</a> · <a href="#results">Results</a> · <a href="#the-lab">Lab</a> · <a href="README.tr.md">Türkçe README</a></b></p>
 
-Bu depo o girişi kapalı bir lab'da yeniden canlandırır ve şu soruya cevap arayan bir tespit aracı içerir: **ben o gün orada olsaydım saldırıyı hangi adımda, hangi izle, kaçıncı dakikada durdururdum?**
+On 29 April 2021 someone logged in to Colonial Pipeline's network with a VPN account that was no longer in use. The password was correct. Nobody asked for a second factor, and nobody noticed. Eight days later there was a ransom note on a screen, and a pipeline carrying almost half of the US East Coast's fuel was shut down.
 
-> **Sonuç (v1):** saldırı ilk yanlış parolada, saldırgan içeri girmeden yakalanıyor. 2021'deki gibi parola ilk seferde doğruysa ilk girişte yakalanıyor. Saldırı içermeyen 20 günde 5 yanlış alarm var, hiçbiri yüksek önemde değil. Ayrıntı: [`docs/5-sonuclar.md`](docs/5-sonuclar.md).
+This project rebuilds that login in a closed lab and answers one question: **if I had been there that day, which trace would have told me, and how early?**
 
-## Teslim edilenler
+<p align="center"><img src="gorseller/demo.gif" alt="The panel during a recorded attack: the first alert arrives on the first wrong password, then the panel turns red when the attacker gets in" width="820"></p>
+<p align="center"><sub>A recorded lab attack, played 1.5× faster. The panel says so on screen. <a href="kayitlar/ekran/panel-senaryolar.mp4">Full video, all four scenarios</a></sub></p>
 
-| Yönerge | Dosya |
-|---|---|
-| 1. Olay analizi ve ATT&CK haritası (Ek A) | [`docs/1-olay-analizi.pdf`](docs/1-olay-analizi.pdf) |
-| 2. Lab ortamı ve saldırı adımları | [`lab/docker-compose.yml`](lab/docker-compose.yml), [`docs/2-lab-ve-saldiri-adimlari.md`](docs/2-lab-ve-saldiri-adimlari.md) |
-| 3. Tasarım ve mimari diyagram | [`docs/3-tasarim.md`](docs/3-tasarim.md) |
-| 4. Tespit aracı ve testler | [`detector.py`](detector.py), [`tespit/`](tespit), [`tests/`](tests) |
-| Bonus: web paneli ve Sigma kuralları | [`panel.py`](panel.py), [`panel/`](panel), [`sigma/`](sigma) |
-| 5. Sonuç tablosu ve atlatma kayıtları | [`docs/5-sonuclar.md`](docs/5-sonuclar.md), [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md), [`kayitlar/`](kayitlar) |
-| 6. Final raporu ve sunum | `docs/7-final-raporu.pdf`, `docs/7-sunum.pdf` |
+> ### 🇹🇷 Türkçe özet
+> 2021'deki Colonial Pipeline saldırısının ilk adımını kapalı bir lab'da yeniden canlandıran ve yakalayan bir araç. Saldırganın parolası doğruydu; araç bu yüzden parolaya değil, hesabın davranışına bakıyor: Tek adımla mı girildi? Öncesinde yanlış denemeler var mı? Hesap aylardır boş muydu? Yer ve saat tanıdık mı? Unityverse Academy bireysel bitirme projesi. Ayrıntılı Türkçe anlatım: [README.tr.md](README.tr.md).
 
-## Kurulum
+## Quick start
 
-Python 3.10 ya da üstü yeterli, aracın ek kütüphanesi yok. Testler için pytest:
+No Docker needed. Python 3.10 or newer is enough:
 
 ```
-python -m pip install -r requirements.txt
+python panel.py alarmlar.jsonl
 ```
 
-## Kullanım
+Open <http://localhost:8000> and press **Hepsini sırayla oynat** (play all). Four recorded scenarios run through the real detector, with a countdown to every next login.
+
+Prefer the terminal?
 
 ```
 python detector.py --baseline ornekler/gecmis.log --input ornekler/saldiri_kart.log
 ```
 
-| Seçenek | Ne yapar |
-|---|---|
-| `--input LOG` | incelenecek sshd logu |
-| `--baseline LOG ...` | geçmiş loglar, eskiden yeniye; hesapların alışkanlıkları buradan öğrenilir. Verilmezse K3 ve K4 çalışmaz |
-| `--follow` | dosyanın sonunda durmaz, yeni satırları bekler (canlı izleme) |
-| `--output DOSYA` | JSON alarmları dosyaya yazar, ekranda kısa özet gösterir |
+<p align="center"><img src="gorseller/panel-ana-sayfa.png" alt="The panel's calm start page with the live login strip and four recorded scenarios" width="820"></p>
 
-Canlı izleme, lab açıkken. Geçmiş, 20 Aralık'a kadar uzansın diye iki log birden verilir:
+## The four rules
+
+| | Question it asks | Type | ATT&CK | Colonial, 2021 |
+|---|---|---|---|---|
+| 🔴 **K1** | Was a password alone enough, from outside the office? | signature | T1133 | would fire |
+| 🟡 **K2** | Did 5 or more wrong passwords come first, within 10 minutes? | threshold | T1110 | not expected, the password was already right |
+| 🔴 **K3** | Has the account been unused for 45 days or more? | behaviour | T1078 | would fire |
+| 🟡 **K4** | Is the network or the hour new for this account? | behaviour | T1078 | unknown, never published |
+
+K2 alone, the rule most people write first, could have missed the real breach. That is why the detector also looks at the state of the account.
+
+Every alert is one line of JSON with time, source, rule, ATT&CK ID, severity and the log lines that prove it. Reasons behind each threshold, pseudocode and known limits: [`docs/3-tasarim.md`](docs/3-tasarim.md) (Turkish).
+
+## Results
+
+| Recording | Caught at | First alert | Rules |
+|---|---|---|---|
+| Wrong passwords first | first wrong password | 18 s **before** the attacker got in | K1 K2 K3 K4 |
+| Colonial, 2021: right password at once | first login | same second | K1 K3 K4 |
+| Lab, scripted, watched live | first wrong password | 22 s before | K1 K2 K3 K4 |
+| Lab, typed by hand, watched live | first wrong password | 119 s before | K1 K2 K3 K4 |
+| 20 days without an attack | | 5 false alerts in 281 logins, none high | K4 |
+
+The seconds depend on how fast someone types. What stays the same: the first alert comes with the first wrong password. Four recordings are few, and the rules were written for these scenarios, so this is not a real-world detection rate. The 20 quiet days are generated sample data. Full tables: [`docs/5-sonuclar.md`](docs/5-sonuclar.md).
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  subgraph lab["🐳 Closed lab: three internal networks, no way out"]
+    A["Attacker<br/>plain SSH client"] -->|password| S["Remote access server<br/>stands in for the VPN"]
+    E["Employees<br/>password + key"] --> S
+    S -->|syslog| L["Log server"]
+    S -.-> P["pcap"]
+  end
+  H["Past logs<br/>six months of habits"] --> D
+  L --> D["Detector<br/>four rules"]
+  D -->|JSON| W["Web panel"]
+  classDef red fill:#a80f22,stroke:#18242b,color:#fff
+  classDef yellow fill:#f3b70c,stroke:#18242b,color:#18242b
+  classDef grey fill:#e3e7e7,stroke:#87939a,color:#18242b
+  class A red
+  class D,W yellow
+  class E,S,L,P,H grey
+```
+
+- An account that raised an alert teaches the detector nothing. Otherwise an attacker would look familiar on the second login.
+- Wrong passwords are counted per account, not per address, because the attacker picks the address.
+- Account names are written by the attacker, so the panel prints them as plain text and never as HTML.
+
+## How the big products do it
+
+| Idea | In a product | Here |
+|---|---|---|
+| Failures, then a success | [Elastic's SSH rule](https://www.elastic.co/guide/en/security/8.19/potential-successful-ssh-brute-force-attack.html) ties them together by source address, within 15 seconds | K2 ties them by account, within 10 minutes |
+| A login unlike the user's past ones | [Microsoft Entra ID Protection](https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks) compares each sign-in with the user's history | K4 does it with two properties: network and hour |
+| Sharing coverage | [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) layers | [`docs/attack-katmani.json`](docs/attack-katmani.json), open it with "Open Existing Layer" |
+| Portable rules | [Sigma](https://sigmahq.io/) | [`sigma/`](sigma): K1 and K2. K3 and K4 need account history, which Sigma does not keep |
+
+Those products cover far more than this one. The comparison is about the idea, not the size.
+
+## The lab
+
+Docker is needed only here.
 
 ```
-python detector.py --baseline ornekler/gecmis.log ornekler/temiz.log --input lab/loglar/auth.log --follow --output alarmlar.jsonl
+cd lab
+docker compose up -d --build
+docker compose exec calisan bash /istemci/calisanlar.sh     # ordinary logins, no alert expected
+docker compose exec saldirgan bash                          # you are the attacker now
 ```
 
-## Canlı panel (bonus)
+Five machines on three `internal` networks. None of them has a default route, and CI checks that on every push. There is no exploit and no malware: the attack is a correct password on a forgotten account. Steps: [`docs/2-lab-ve-saldiri-adimlari.md`](docs/2-lab-ve-saldiri-adimlari.md) (Turkish).
 
-Alarmları tarayıcıda, olayın hangi adımında çaldıklarıyla birlikte gösterir. Lab açıkken iki pencerede:
+Watch it live from the project folder, in two terminals:
 
 ```
 python detector.py --baseline ornekler/gecmis.log ornekler/temiz.log --input lab/loglar/auth.log --follow --output alarmlar.jsonl
 python panel.py alarmlar.jsonl
 ```
 
-Sonra tarayıcıda <http://localhost:8000>. Her alarmda ne yapılacağı da yazar, alarmlar JSON olarak indirilebilir.
+## What is where
 
-**Lab olmadan denemek için** yalnızca paneli aç ve "Kayıtlı senaryolar"dan birini seç: sıradan bir gün, olay kartındaki hâli, 2021'deki hâli ve elle yapılan saldırı. Log araçtan yeniden geçer, sıradaki girişe geri sayılır. Ekranda kayıt olduğu yazar.
-
-Panel yalnızca aynı bilgisayardan açılır. Hesap adını saldırgan seçtiği için ekrana her şey düz metin olarak basılır; ada yazılan kod çalışmaz.
-
-## Kurallar
-
-| | Tür | ATT&CK | Ne zaman alarm verir |
-|---|---|---|---|
-| **K1** MFA'sız parola | imza | T1133 | ofis dışından yalnızca parolayla girilirse |
-| **K2** yanlışlardan sonra doğru | eşik | T1110 | 10 dakikada en az 5 yanlış paroladan sonra doğru parola gelirse |
-| **K3** uyuyan hesap | davranış | T1078 | 45 gündür kullanılmayan hesaba girilir ya da girilmeye çalışılırsa |
-| **K4** alışılmadık giriş | davranış | T1078 | hesap tanımadığı bir ağdan ya da saatte girerse |
-
-Gerekçeler, eşiklerin dayanağı ve bilinen sınırlar: [`docs/3-tasarim.md`](docs/3-tasarim.md).
-
-## Testler
+| Path | What it holds |
+|---|---|
+| [`detector.py`](detector.py), [`tespit/`](tespit) | command line, log reader, rules, engine |
+| [`panel.py`](panel.py), [`panel/`](panel) | web panel |
+| [`tests/`](tests) | tests with attack and clean data, run on Linux and Windows |
+| [`kayitlar/`](kayitlar) | raw logs, pcap files, alerts, screenshots and video from the lab |
+| [`docs/1-olay-analizi.pdf`](docs/1-olay-analizi.pdf) | incident analysis with sources (Turkish) |
+| [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md) | peer evasion day, not held yet |
 
 ```
+python -m pip install -r requirements.txt   # pytest only
 python -m pytest
 ```
 
-`ornekler/` klasöründe saldırı içeren iki, içermeyen iki log vardır. `saldiri_*.log` dosyaları lab'daki gerçek sshd'nin yazdığı satırlardır. `gecmis.log` ve `temiz.log` [`araclar/ornek_veri.py`](araclar/ornek_veri.py) ile üretilmiş uydurma veridir; hiçbir gerçek kişiye ya da kuruma ait bilgi içermez.
+## Limits
 
-## Güvenlik ve etik
+- It sees only lines that reach the log server.
+- An attacker already present in the past logs counts as a habit.
+- K4 also fires for people who travel or work late, so alone it is only medium.
+- It reads sshd logs with ISO 8601 timestamps. A real VPN needs its own reader.
 
-Bütün saldırı adımları yalnızca bu lab'da, internete çıkışı olmayan ağlarda ve kendi kurduğumuz hedefe karşı yapılır. Exploit ya da zararlı yazılım yoktur. Fidye yazılımı aşaması yalnızca raporda anlatılır.
+---
+
+Individual graduation project at Unityverse Academy, by **İbrahim Çağrı Yalçın**. All attack steps were run only inside this lab, against a target built for it.

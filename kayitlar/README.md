@@ -19,4 +19,6 @@ Lab'ın 26 Aralık 2026 tarihli iki çalışmasının ham kayıtları.
 | `ag-kapali.txt` | saldırgan makinesinin yönlendirme tablosu: `default` satırı yok |
 | `ekran/` 1-3 | bu çalışma sırasında panelin görüntüleri |
 
+**Ekran kaydı.** `ekran/panel-senaryolar.mp4`: panelde dört kayıtlı senaryonun arka arkaya oynaması, yaklaşık 2 dakika.
+
 `ornekler/` klasöründeki `saldiri_kart.log` ve `saldiri_gercek.log` da aynı lab'da betikle üretildi; testler onları kullanır.
