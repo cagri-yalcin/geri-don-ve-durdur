@@ -1,6 +1,6 @@
 # Tespit sonuçları (v1)
 
-Bu tablolar `python araclar/olc.py ornekler/saldiri_kart.log ornekler/saldiri_gercek.log kayitlar/lab-saldiri.log` komutunun çıktısıdır.
+Bu tablolar `python araclar/olc.py ornekler/saldiri_kart.log ornekler/saldiri_gercek.log kayitlar/lab-saldiri.log kayitlar/elle-saldiri.log` komutunun çıktısıdır.
 
 ## Saldırı kayıtları
 
@@ -9,6 +9,7 @@ Bu tablolar `python araclar/olc.py ornekler/saldiri_kart.log ornekler/saldiri_ge
 | saldiri_kart.log | 1. yanlış parolalar | 0 sn | 18 sn önce | K1, K2, K3, K4 |
 | saldiri_gercek.log | 2. ilk giriş | 0 sn | 0 sn sonra | K1, K3, K4 |
 | lab-saldiri.log | 1. yanlış parolalar | 0 sn | 22 sn önce | K1, K2, K3, K4 |
+| elle-saldiri.log | 1. yanlış parolalar | 0 sn | 119 sn önce | K1, K2, K3, K4 |
 
 ## Saldırı olmayan günler
 
@@ -24,7 +25,8 @@ Bu tablolar `python araclar/olc.py ornekler/saldiri_kart.log ornekler/saldiri_ge
 
 ## Ne anlama geliyor?
 
-- **Kaçırılan saldırı yok:** kayıttaki üç saldırının üçü de yakalandı. Üç kayıt az sayıdadır ve kuralların yazıldığı senaryolardır; bu, gerçek hayattaki kaçırma oranı değildir.
+- **Kaçırılan saldırı yok:** kayıttaki dört saldırının dördü de yakalandı. Dört kayıt az sayıdadır ve kuralların yazıldığı senaryolardır; bu, gerçek hayattaki kaçırma oranı değildir.
+- **`elle-saldiri.log`** saldırının 26 Aralık 2026'da klavyeden, elle yapılan tekrarıdır. Beş yanlış parola iki dakikada denendi; ilk alarm, girişten 119 saniye önce çaldı.
 - **Yanlış alarmların beşi de K4'ten:** otelden bağlanan bir çalışan, gece geç ve sabah erken bağlanan iki çalışan. Hepsi "orta" önemdedir.
 - **Saldırısız günler üretilmiş örnek veridir.** Gerçek kurumda oran yeniden ölçülmelidir.
 - **Saldırganın girişine göre geçen süre**, denemelerin ne hızda yapıldığına bağlıdır. Sabit kalan sonuç, ilk alarmın ilk yanlış parolada çalmasıdır.

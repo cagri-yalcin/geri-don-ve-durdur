@@ -1,13 +1,21 @@
 # Kayıtlar
 
-Lab'ın 26 Aralık 2026 tarihli bir çalışmasının ham kayıtları. Adımlar betikle oynatıldı: önce sıradan trafik, sonra altı yanlış parola, sonra doğru parola.
+Lab'ın 26 Aralık 2026 tarihli iki çalışmasının ham kayıtları.
+
+**Elle yapılan saldırı.** Önce sıradan trafik, sonra klavyeden girilen beş yanlış parola ve doğru parola. Araç Windows'ta canlı izledi.
 
 | Dosya | İçerik |
 |---|---|
-| `lab-saldiri.log` | log sunucusunun topladığı kimlik doğrulama logu |
-| `lab-saldiri.pcap` | sunucunun gördüğü SSH trafiği |
-| `lab-alarmlar.jsonl` | aracın bu çalışmada canlı ürettiği alarmlar |
+| `elle-saldiri.log` | log sunucusunun topladığı kimlik doğrulama logu |
+| `elle-saldiri.pcap` | sunucunun gördüğü SSH trafiği |
+| `elle-alarmlar.jsonl` | aracın bu çalışmada canlı ürettiği alarmlar |
+
+**Betikle oynatılan saldırı.** Aynı adımlar, altı yanlış parolayla.
+
+| Dosya | İçerik |
+|---|---|
+| `lab-saldiri.log`, `lab-saldiri.pcap`, `lab-alarmlar.jsonl` | yukarıdaki üç kaydın betikli hâli |
 | `ag-kapali.txt` | saldırgan makinesinin yönlendirme tablosu: `default` satırı yok |
-| `ekran/` | aynı çalışma sırasında panelin görüntüleri |
+| `ekran/` | bu çalışma sırasında panelin görüntüleri |
 
 `ornekler/` klasöründeki `saldiri_kart.log` ve `saldiri_gercek.log` da aynı lab'da betikle üretildi; testler onları kullanır.
