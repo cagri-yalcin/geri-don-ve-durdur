@@ -13,16 +13,16 @@
 ```mermaid
 flowchart LR
     A["auth.log<br/>(dosya ya da canlı akış)"] --> B["okuyucu.py<br/>satır → olay"]
-    G["gecmis.log<br/>(6 aylık geçmiş)"] --> H[("Hafıza<br/>ağlar, saatler, son giriş,<br/>yanlış denemeler,<br/>şüpheli adresler")]
+    G["gecmis.log<br/>(6 aylık geçmiş)"] --> H[("Hafıza<br/>ağlar, saatler, yöntem, son giriş,<br/>yanlış denemeler,<br/>şüpheli adresler")]
     B --> M["motor.py"]
     H <--> M
-    M --> K["kurallar.py<br/>K1 · K2 · K3<br/>K4 · K5 · K6"]
+    M --> K["kurallar.py<br/>K1 · K2 · K3<br/>K4 · K5 · K6 · K7"]
     K --> J["alarm.py<br/>JSON alarm"]
 ```
 
 **Girdi.** `okuyucu.py` yalnızca biten girişleri okur: `Accepted` ve `Failed`. İki adımlı girişin ilk yarısı olan `Partial` satırı atlanır.
 
-**İşleme.** `motor.py` her olayı altı kuraldan geçirir.
+**İşleme.** `motor.py` her olayı yedi kuraldan geçirir.
 
 **Çıktı.** Her alarm tek satır JSON'dur:
 
@@ -46,6 +46,7 @@ flowchart LR
 | **K4** alışılmadık giriş | davranış | T1078 | hesabın tanımadığı ağ ya da saat | Parola çalınabilir, alışkanlık çalınmaz. |
 | **K5** tek adresten çok hesap | eşik | T1110.003 | bir adres 10 dakikada en az 4 farklı çalışan hesabını yanlış parolayla denemiş | Her hesaba bir deneme düştüğü için K2 bunu göremez. |
 | **K6** şüpheli adres yayılıyor | ilişki | T1078 | yüksek alarm vermiş adres, 24 saat içinde başka bir hesaba geçmiş | Analistin ilk sorusunu kendiliğinden cevaplar: "Aynı adres başka kimi denedi?" |
+| **K7** yöntem değişti | davranış | T1078 | hep ikinci adımla giren hesap, bu kez yalnızca parolayla girmiş | K1 ofis ağına bakmaz. Çalınmış parola ofisten ve tanıdık saatte kullanılırsa K1 ve K4 susar, bu kural görür. |
 
 **Eşiklerin dayanağı**
 
@@ -117,6 +118,15 @@ başka bir hesaba girdiyse                         -> ALARM (yüksek)
 yalnızca denediyse                                -> ALARM (orta), adres başına bir kez
 ```
 
+**K7**
+
+```
+hesabın geçmişi yoksa ya da giriş başarısızsa     -> alarm yok
+yöntem "password" değilse                         -> alarm yok
+hesap eskiden de yalnızca parolayla girdiyse      -> alarm yok (eski-vpn böyle, onu K1 ve K3 görür)
+değilse                                           -> ALARM (yüksek)
+```
+
 ## 4. Tasarım kararları
 
 1. **Yanlış denemeler hesaba göre sayılır, IP'ye göre değil.** Saldırgan IP'sini değiştirebilir, hedeflediği hesap aynı kalır.
@@ -127,12 +137,13 @@ yalnızca denediyse                                -> ALARM (orta), adres başı
 
 ## 5. Bilinen sınırlar
 
+- K7 lab'da oynatılamaz: sunucu, çalışandan her zaman anahtar ister. Birim testlerinde ve örnek veride denendi.
 - Araç günlüğe yazılanı görür. Log sunucusuna ulaşmayan satırı göremez.
 - Geçmişi kirliyse, yani saldırgan geçmiş loglarda zaten varsa, onu "alışkanlık" sayar.
 - K4, seyahate çıkan ya da gece çalışan çalışanda da çalar; bu yüzden tek başına "orta" önemdedir.
-- K5 ve K6 adrese bakar. Aynı saldırgan başka adresten gelirse ikisi arasında bağ kuramaz; K1-K4 yine çalışır.
-- Log zaman damgaları yıl ve saat dilimi içermelidir (ISO 8601). Eski `Dec 26 02:40:58` biçimi okunmaz, araç bunu uyarıyla bildirir.
+- K5 ve K6 adrese bakar. Aynı saldırgan başka adresten gelirse ikisi arasında bağ kuramaz; hesaba bakan kurallar yine çalışır.
+- Log zaman damgaları yıl ve saat dilimi içermelidir (ISO 8601). Eski `Dec 26 02:40:58` biçimi ve saat dilimi yazmayan satırlar okunmaz. Dosyada okunabilen hiç giriş yoksa araç uyarır.
 
 ## 6. Sigma karşılıkları
 
-K1, K2 ve K5'in Sigma hâli [`sigma/`](../sigma) klasöründe. K2 iki aşamalı korelasyondur ve hesap adının logdan ayrıştırılmış olmasını ister. K3 ve K4 hesabın geçmişini, K6 önceki alarmları tutmayı gerektirir; Sigma bunları tek başına tutmadığı için karşılıkları yazılmadı.
+K1, K2 ve K5'in Sigma hâli [`sigma/`](../sigma) klasöründe. K2 iki aşamalı korelasyondur ve hesap adının logdan ayrıştırılmış olmasını ister. K3, K4 ve K7 hesabın geçmişini, K6 önceki alarmları tutmayı gerektirir; Sigma bunları tek başına tutmadığı için karşılıkları yazılmadı.

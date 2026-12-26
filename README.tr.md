@@ -78,6 +78,7 @@ Panel yalnızca aynı bilgisayardan açılır. Hesap adını saldırgan seçtiğ
 | **K4** alışılmadık giriş | davranış | T1078 | hesap tanımadığı bir ağdan ya da saatte girerse |
 | **K5** tek adresten çok hesap | eşik | T1110.003 | bir adres 10 dakikada en az 4 farklı çalışan hesabını denerse |
 | **K6** şüpheli adres yayılıyor | ilişki | T1078 | yüksek alarm vermiş adres 24 saat içinde başka hesaba geçerse |
+| **K7** yöntem değişti | davranış | T1078 | hep ikinci adımla giren hesap, bu kez yalnızca parolayla girerse |
 
 Gerekçeler, eşiklerin dayanağı ve bilinen sınırlar: [`docs/3-tasarim.md`](docs/3-tasarim.md).
 
@@ -87,7 +88,7 @@ Gerekçeler, eşiklerin dayanağı ve bilinen sınırlar: [`docs/3-tasarim.md`](
 python -m pytest
 ```
 
-`ornekler/` klasöründe saldırı içeren iki, içermeyen iki log vardır. `saldiri_*.log` dosyaları lab'daki gerçek sshd'nin yazdığı satırlardır. `gecmis.log` ve `temiz.log` [`araclar/ornek_veri.py`](araclar/ornek_veri.py) ile üretilmiş uydurma veridir; hiçbir gerçek kişiye ya da kuruma ait bilgi içermez.
+`ornekler/` klasöründe lab'dan iki saldırı logu, saldırı içermeyen iki log ve dünyadan olaylara göre üretilmiş üç log (`olay_*.log`) vardır. `saldiri_*.log` dosyaları lab'daki gerçek sshd'nin yazdığı satırlardır. `gecmis.log` ve `temiz.log` [`araclar/ornek_veri.py`](araclar/ornek_veri.py) ile üretilmiş uydurma veridir; hiçbir gerçek kişiye ya da kuruma ait bilgi içermez.
 
 ## Güvenlik ve etik
 

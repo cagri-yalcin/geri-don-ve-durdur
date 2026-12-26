@@ -46,3 +46,14 @@ def test_ag():
     assert ag("198.51.100.24") == ag("198.51.100.200") == "198.51.100.0/24"
     assert ag("2001:db8::1") == "2001:db8::/64"
     assert ag("UNKNOWN") == "UNKNOWN"
+
+
+def test_saat_dilimi_olmayan_satir_okunmaz():
+    """Okunsaydı saat dilimli geçmişle karşılaştırılırken araç çökerdi."""
+    satir = "2026-12-26T02:40:58 uzak-erisim sshd[1]: Accepted password for ayse from 203.0.113.66 port 1 ssh2"
+    assert oku(satir) is None
+
+
+def test_utc_yazan_satir_okunur():
+    satir = "2026-12-26T02:40:58Z uzak-erisim sshd[1]: Accepted password for ayse from 203.0.113.66 port 1 ssh2"
+    assert oku(satir).zaman.utcoffset().total_seconds() == 0

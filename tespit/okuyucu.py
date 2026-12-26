@@ -37,9 +37,11 @@ def oku(satir: str) -> Olay | None:
     if not bulunan:
         return None
     try:
-        zaman = datetime.fromisoformat(bulunan["zaman"])
+        zaman = datetime.fromisoformat(bulunan["zaman"].replace("Z", "+00:00"))  # Python 3.10 "Z"yi tanımaz
     except ValueError:
         return None
+    if zaman.tzinfo is None:
+        return None  # saat dilimi bilinmeyen zaman, geçmişle karşılaştırılamaz
     return Olay(
         zaman=zaman,
         hesap=bulunan["hesap"],

@@ -17,6 +17,7 @@ const YAPILACAK = {
   K4: "Hesabın sahibine sor: seyahatte mi, geç mi çalışıyor? Değilse oturumu kes.",
   K5: "Adresi güvenlik duvarında engelle. Denenen hesapların parolalarını kontrol et.",
   K6: "Adresi hemen engelle. Bu adresten açılmış bütün oturumları kes, dokunduğu hesapları incele.",
+  K7: "Oturumu kes, parolayı değiştir. İkinci adımın neden atlanabildiğini bul ve kapat.",
 };
 
 const SENARYOLAR = [

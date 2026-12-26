@@ -33,6 +33,7 @@ class Profil:
 
     aglar: set[str] = field(default_factory=set)  # {"198.51.100.0/24", ...}
     saatler: set[int] = field(default_factory=set)  # {8, 9, 10, ...}
+    yontemler: set[str] = field(default_factory=set)  # {"publickey"}
     son_giris: datetime | None = None
 
 
@@ -43,20 +44,25 @@ class Hafiza:
         self.profiller: dict[str, Profil] = {}  # hesap adı -> Profil
         self.yanlislar: dict[str, list[Olay]] = defaultdict(list)  # hesap adı -> yanlış denemeler
         self.adresler: dict[str, list[Olay]] = defaultdict(list)  # adres -> yanlış denemeler
-        self.supheliler: dict[str, Alarm] = {}  # adres -> verdiği son yüksek alarm
+        self.supheliler: dict[str, Alarm] = {}  # adres -> onu şüpheli yapan yüksek alarm
         self.yayilanlar: set[str] = set()  # başka hesabı denediği bildirilmiş adresler
 
     def ogren(self, olay: Olay) -> None:
-        """Başarılı bir girişi hesabın profiline işler: ağ, saat ve son giriş zamanı."""
+        """Başarılı bir girişi hesabın profiline işler: ağ, saat, yöntem ve son giriş zamanı."""
         profil = self.profiller.setdefault(olay.hesap, Profil())
         profil.aglar.add(ag(olay.kaynak))
         profil.saatler.add(olay.zaman.hour)
+        profil.yontemler.add(olay.yontem)
         profil.son_giris = olay.zaman
 
     def isaretle(self, alarm: Alarm) -> None:
-        """Yüksek alarm veren adresi şüpheli yazar; K6 bundan sonra o adresi izler."""
-        if alarm.onem == "yüksek" and alarm.kaynak not in self.supheliler:
+        """Yüksek alarm veren adresi şüpheli yazar; K6 onu SUPHE boyunca izler. Süresi dolmuşsa yeniden başlatır."""
+        if alarm.onem != "yüksek":
+            return
+        ilk = self.supheliler.get(alarm.kaynak)
+        if ilk is None or alarm.zaman - ilk.zaman > SUPHE:
             self.supheliler[alarm.kaynak] = alarm
+            self.yayilanlar.discard(alarm.kaynak)
 
 
 def k1_mfasiz_parola(olay: Olay, hafiza: Hafiza) -> Alarm | None:
@@ -86,7 +92,8 @@ def k2_yanlislardan_sonra_dogru(olay: Olay, hafiza: Hafiza) -> Alarm | None:
     """
     yanlislar = hafiza.yanlislar[olay.hesap]
     if not olay.basarili:
-        yanlislar.append(olay)
+        # Süresi geçenler atılır; yoksa hafıza internet gürültüsüyle dolar
+        hafiza.yanlislar[olay.hesap] = [y for y in yanlislar if olay.zaman - y.zaman <= PENCERE] + [olay]
         return None
     yakin = [yanlis for yanlis in yanlislar if olay.zaman - yanlis.zaman <= PENCERE]
     yanlislar.clear()  # doğru giriş sayacı sıfırlar
@@ -199,6 +206,26 @@ def k6_supheli_adres_yayiliyor(olay: Olay, hafiza: Hafiza) -> Alarm | None:
     )
 
 
+def k7_yontem_degisti(olay: Olay, hafiza: Hafiza) -> Alarm | None:
+    """K7, davranış, T1078. Hep ikinci adımla giren hesap, bu kez yalnızca parolayla girmiş.
+
+    K1 ofis ağına bakmaz. Saldırgan çalınmış parolayı ofisten kullanırsa K1 susar, saat de tanıdıksa
+    K4 susar. Bu kural adrese değil, hesabın giriş yöntemine baktığı için onu da görür.
+    """
+    profil = hafiza.profiller.get(olay.hesap)
+    if profil is None or not olay.basarili:
+        return None
+    if olay.yontem != "password" or "password" in profil.yontemler:
+        return None
+    return alarm_yaz(
+        olay,
+        kural="K7 Yöntem değişti",
+        teknik="T1078",
+        onem="yüksek",
+        aciklama="hep ikinci adımla giriyordu, bu kez yalnızca parolayla girdi",
+    )
+
+
 KURALLAR = [
     k1_mfasiz_parola,
     k2_yanlislardan_sonra_dogru,
@@ -206,6 +233,13 @@ KURALLAR = [
     k4_alisilmadik_giris,
     k5_tek_adresten_cok_hesap,
     k6_supheli_adres_yayiliyor,
+    k7_yontem_degisti,
 ]
 # --baseline verilmezse çalışmazlar
-GECMIS_ISTEYEN = {k3_uyuyan_hesap, k4_alisilmadik_giris, k5_tek_adresten_cok_hesap, k6_supheli_adres_yayiliyor}
+GECMIS_ISTEYEN = {
+    k3_uyuyan_hesap,
+    k4_alisilmadik_giris,
+    k5_tek_adresten_cok_hesap,
+    k6_supheli_adres_yayiliyor,
+    k7_yontem_degisti,
+}

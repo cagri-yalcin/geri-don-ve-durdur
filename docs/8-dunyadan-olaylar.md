@@ -5,8 +5,8 @@ Colonial tek örnek değil. Aşağıdaki üç olayda da saldırgan bir açığı
 | Olay | Kaynakta yazan | Örnek veride çalan kurallar | Ne gösteriyor? |
 |---|---|---|---|
 | Microsoft, 2023 | Az sayıda hesapta, az sayıda parola denemesi. Sonra MFA'sız eski bir test hesabına giriş [1] | K3 ilk denemede, girişte K1, K3, K4 | Sayan kurallar (K2, K5) burada susuyor. Uyuyan hesaba bakan K3 yetişiyor |
-| Change Healthcare, 2024 | Çalınmış parolayla, MFA'sız uzaktan erişim portalına giriş [2] | K1, K4 | Hesap kullanımda sayılırsa K3 susuyor. Yüksek alarmı yalnızca K1 veriyor |
-| Snowflake müşterileri, 2024 | MFA'sız hesaplara çalınmış parolalarla giriş. Yaklaşık 165 kuruma haber verildi [3] | K1, K4, K6 | Hiç yanlış parola yok. K6 aynı adresin ikinci hesabını bağlıyor |
+| Change Healthcare, 2024 | Çalınmış parolayla, MFA'sız uzaktan erişim portalına giriş [2] | K1, K4, K7 | Hesap kullanımda sayılırsa K3 susuyor. K7, hesabın ikinci adımı hep kullandığını hatırlıyor |
+| Snowflake müşterileri, 2024 | MFA'sız hesaplara çalınmış parolalarla giriş. Yaklaşık 165 kuruma haber verildi [3] | K1, K4, K6, K7 | Hiç yanlış parola yok. K6 aynı adresin ikinci hesabını bağlıyor |
 
 **Üçünde de K1 çalıyor.** Ortak ders de bu: MFA'sız uzaktan giriş tek başına alarm sebebi olmalı, daha iyisi hiç mümkün olmamalı.
 
@@ -16,7 +16,7 @@ Colonial tek örnek değil. Aşağıdaki üç olayda da saldırgan bir açığı
 - Microsoft ve Snowflake olayları bulutta geçti, SSH'de değil. Aracın o kurumlarda çalışması için okuyucunun oradaki giriş kayıtlarına uyarlanması gerekirdi.
 - Change Healthcare'de hesabın kullanımda olup olmadığı kaynaklarda yazmıyor. Örnekte kullanımda sayıldı, çünkü araç için zor olan bu.
 - Snowflake saldırganı kurumlara ayrı ayrı girdi. Örnekte tek kurumun üç hesabı var.
-- Kurallar bu olaylar için değiştirilmedi. Yine de üç örnek, bir yakalama oranı vermez.
+- Üç olay da ilk altı kuralla yakalandı. Change Healthcare örneği yüksek alarmın yalnızca K1'e kaldığını gösterince K7 eklendi. Bu yüzden bu tablo bağımsız bir sınama değildir, yakalama oranı vermez.
 
 Yeniden üretmek için: `python araclar/gercek_olaylar.py`. Panelde "Dünyadan benzer olaylar" başlığının altında oynuyorlar.
 

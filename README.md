@@ -8,9 +8,11 @@
   <img src="https://img.shields.io/badge/lab-no%20internet%20access-f3b70c" alt="The lab has no internet access">
 </p>
 
-<p align="center"><b><a href="#quick-start">Quick start</a> · <a href="#the-six-rules">Rules</a> · <a href="#results">Results</a> · <a href="#the-lab">Lab</a> · <a href="README.tr.md">Türkçe README</a></b></p>
+<p align="center"><b><a href="#quick-start">Quick start</a> · <a href="#the-seven-rules">Rules</a> · <a href="#results">Results</a> · <a href="#the-lab">Lab</a> · <a href="README.tr.md">Türkçe README</a></b></p>
 
 On 29 April 2021 someone logged in to Colonial Pipeline's network with a VPN account that was no longer in use. The password was correct. Nobody asked for a second factor, and nobody noticed. Eight days later there was a ransom note on a screen, and a pipeline carrying almost half of the US East Coast's fuel was shut down.
+
+<p align="center"><img src="gorseller/sekiz-gun.png" alt="Timeline from 29 April to 7 May 2021: login, data theft and ransom note. Colonial noticed on day eight; two rules match the first login" width="100%"></p>
 
 This project rebuilds that login in a closed lab and answers one question: **if I had been there that day, which trace would have told me, and how early?**
 
@@ -54,7 +56,7 @@ python detector.py --baseline ornekler/gecmis.log --input ornekler/saldiri_kart.
 
 <p align="center"><img src="gorseller/panel-ana-sayfa.png" alt="The panel's calm start page with the live login strip and the scenario cards" width="820"></p>
 
-## The six rules
+## The seven rules
 
 | | Question it asks | Type | ATT&CK | Colonial, 2021 |
 |---|---|---|---|---|
@@ -64,12 +66,30 @@ python detector.py --baseline ornekler/gecmis.log --input ornekler/saldiri_kart.
 | 🟡 **K4** | Is the network or the hour new for this account? | behaviour | T1078 | unknown, never published |
 | 🟡 **K5** | Has one address tried 4 or more employee accounts within 10 minutes? | threshold | T1110.003 | not expected |
 | 🔴 **K6** | Is an address that raised a high alert now moving to another account? | correlation | T1078 | unknown, never published |
+| 🔴 **K7** | Did an account that always used a second step log in with a password alone? | behaviour | T1078 | not expected, the account asked for no second step |
 
-K2 alone, the rule most people write first, could have missed the real breach. That is why the detector also looks at the state of the account. K5 sees what K2 cannot, one guess on each of many accounts, and K6 answers the analyst's first question after an alert: *what else did this address touch?*
+K2 alone, the rule most people write first, could have missed the real breach. That is why the detector also looks at the state of the account. K5 sees what K2 cannot, one guess on each of many accounts, and K6 answers the analyst's first question after an alert: *what else did this address touch?* K7 covers a gap found while reviewing K1: a stolen password used from inside the office.
 
 Every alert is one line of JSON with time, source, rule, ATT&CK ID, severity and the log lines that prove it. Reasons behind each threshold, pseudocode and known limits: [`docs/3-tasarim.md`](docs/3-tasarim.md) (Turkish).
 
 ## Results
+
+**Which rule sees what?** Eight scenarios, all in the panel. Tests check every row.
+
+| Scenario | K1 | K2 | K3 | K4 | K5 | K6 | K7 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Colonial, 2021 | 🔴 | | 🔴 | 🟡 | | | |
+| Wrong passwords first | 🔴 | 🔴 | 🔴 | 🟡 | | | |
+| Typed by hand | 🔴 | 🔴 | 🔴 | 🟡 | | | |
+| Attacker spreads | 🔴 | | 🔴 | 🟡 | 🟡 | 🟡 | |
+| Microsoft, 2023 (sample data) | 🔴 | | 🔴 | 🟡 | | | |
+| Change Healthcare, 2024 (sample data) | 🔴 | | | 🟡 | | | 🔴 |
+| Snowflake customers, 2024 (sample data) | 🔴 | | | 🟡 | | 🔴 | 🔴 |
+| An ordinary day, no attack | | | | 🟡 | | | |
+
+🔴 high, 🟡 medium. The last row is a false alert, and it stays medium.
+
+**How early?**
 
 | Recording | Caught at | First alert | Rules |
 |---|---|---|---|
@@ -80,19 +100,19 @@ Every alert is one line of JSON with time, source, rule, ATT&CK ID, severity and
 | Lab, scripted: the attacker spreads after getting in | first login | same second | K1 K3 K4, then K6 and K5 |
 | 20 days without an attack | | 5 false alerts in 281 logins, none high | K4 |
 
-The seconds depend on how fast someone types. What stays the same: the first alert comes with the first wrong password. Adding K5 and K6 did not add a single false alert. Five recordings are few, and the rules were written for these scenarios, so this is not a real-world detection rate. The 20 quiet days are generated sample data. Full tables: [`docs/5-sonuclar.md`](docs/5-sonuclar.md).
+The seconds depend on how fast someone types. What stays the same: the first alert comes with the first wrong password. Adding K5, K6 and K7 did not add a single false alert. Five recordings are few, and the rules were written for these scenarios, so this is not a real-world detection rate. The 20 quiet days are generated sample data. Full tables: [`docs/5-sonuclar.md`](docs/5-sonuclar.md).
 
 ## Colonial was not the only one
 
-Three later breaches started the same way: a password, and no second factor. Their login patterns are replayed as sample data, with **no change to the rules**.
+Three later breaches started the same way: a password, and no second factor. Their login patterns are replayed as sample data, not real logs.
 
 | Breach | What the sources describe | What fires | What it shows |
 |---|---|---|---|
 | **Microsoft, 2023** | A few guesses on a few accounts, then a legacy test account without MFA ([Microsoft](https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/)) | K3, then K1 K3 K4 | The counting rules stay silent. The dormant account gives it away |
-| **Change Healthcare, 2024** | Stolen credentials on a remote access portal without MFA ([testimony](https://docs.house.gov/meetings/IF/IF02/20240501/117242/HHRG-118-IF02-Wstate-WittyS-20240501-U5.pdf)) | K1 K4 | With an account in daily use, K1 is the only high alert |
-| **Snowflake customers, 2024** | Stolen credentials on accounts without MFA, about 165 organisations notified ([Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion)) | K1 K4 K6 | Not one wrong password. K6 links the accounts |
+| **Change Healthcare, 2024** | Stolen credentials on a remote access portal without MFA ([testimony](https://docs.house.gov/meetings/IF/IF02/20240501/117242/HHRG-118-IF02-Wstate-WittyS-20240501-U5.pdf)) | K1 K4 K7 | With an account in daily use K3 stays silent. This one led to K7 |
+| **Snowflake customers, 2024** | Stolen credentials on accounts without MFA, about 165 organisations notified ([Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion)) | K1 K4 K6 K7 | Not one wrong password. K6 links the accounts |
 
-K1 fires in all three. Names, addresses, times and counts are invented, and two of these breaches happened in the cloud, not over SSH: [`docs/8-dunyadan-olaylar.md`](docs/8-dunyadan-olaylar.md) (Turkish).
+The first six rules already caught all three, and K1 fires in each. Names, addresses, times and counts are invented, and two of these breaches happened in the cloud, not over SSH: [`docs/8-dunyadan-olaylar.md`](docs/8-dunyadan-olaylar.md) (Turkish).
 
 ## How it fits together
 
@@ -105,7 +125,7 @@ flowchart TB
     S -.-> P["pcap"]
   end
   H["Past logs<br/>six months of habits"] --> D
-  L --> D["Detector<br/>six rules"]
+  L --> D["Detector<br/>seven rules"]
   D -->|JSON| W["Web panel"]
   classDef red fill:#a80f22,stroke:#18242b,color:#fff
   classDef yellow fill:#f3b70c,stroke:#18242b,color:#18242b
@@ -171,7 +191,7 @@ python -m pytest
 - It sees only lines that reach the log server.
 - An attacker already present in the past logs counts as a habit.
 - K4 also fires for people who travel or work late, so alone it is only medium.
-- K5 and K6 follow an address. If the attacker returns from another one, they cannot link the two; K1 to K4 still work.
+- K5 and K6 follow an address. If the attacker returns from another one, they cannot link the two; the rules that follow the account still work.
 - It reads sshd logs with ISO 8601 timestamps. A real VPN needs its own reader.
 
 ---

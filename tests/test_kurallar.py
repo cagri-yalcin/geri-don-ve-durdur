@@ -1,4 +1,4 @@
-"""Altı kuralın ne yapması gerektiği. Tek tek çalıştırmak için:
+"""Yedi kuralın ne yapması gerektiği. Tek tek çalıştırmak için:
 
 python -m pytest -k ogren
 python -m pytest -k k1
@@ -20,6 +20,7 @@ from tespit.kurallar import (
     k4_alisilmadik_giris,
     k5_tek_adresten_cok_hesap,
     k6_supheli_adres_yayiliyor,
+    k7_yontem_degisti,
 )
 
 DAKIKA, GUN = timedelta(minutes=1), timedelta(days=1)
@@ -239,7 +240,35 @@ def test_k6_ayni_hesaba_baska_adrese_ve_suresi_gecene_calmaz():
     assert k6_supheli_adres_yayiliyor(giris("ayse", YABANCI, OGLEN + SUPHE + DAKIKA), bellek) is None
 
 
+def test_k6_suresi_dolan_adres_yeni_yuksek_alarmla_yeniden_izlenir():
+    bellek = supheli_bellek()
+    assert k6_supheli_adres_yayiliyor(yanlis("ayse", YABANCI, OGLEN + DAKIKA), bellek)
+    ertesi = OGLEN + SUPHE + DAKIKA
+    bellek.isaretle(k1_mfasiz_parola(giris("eski-vpn", YABANCI, ertesi, yontem="password"), bellek))
+    assert k6_supheli_adres_yayiliyor(yanlis("ayse", YABANCI, ertesi + DAKIKA), bellek)
+
+
 def test_k6_orta_alarm_adresi_supheli_yapmaz():
     bellek = hafiza(ayse=1, burak=1)
     bellek.isaretle(k4_alisilmadik_giris(giris("ayse", YABANCI), bellek))
     assert k6_supheli_adres_yayiliyor(giris("burak", YABANCI, OGLEN + DAKIKA), bellek) is None
+
+
+# ---------------------------------------------------------------- K7: yöntem değişti (davranış)
+
+
+def test_k7_hep_anahtarla_giren_hesap_yalniz_parolayla():
+    alarm = k7_yontem_degisti(giris("ayse", OFIS, yontem="password"), hafiza(ayse=1))
+    assert alarm.teknik == "T1078" and alarm.onem == "yüksek"
+
+
+def test_k7_eskiden_de_parolayla_giren_hesaba_calmaz():
+    bellek = Hafiza()
+    bellek.ogren(giris("eski-vpn", EV, OGLEN - GUN, yontem="password"))
+    assert k7_yontem_degisti(giris("eski-vpn", EV, yontem="password"), bellek) is None
+
+
+def test_k7_anahtarla_girise_yanlisa_ve_gecmissiz_hesaba_calmaz():
+    assert k7_yontem_degisti(giris("ayse"), hafiza(ayse=1)) is None
+    assert k7_yontem_degisti(yanlis("ayse"), hafiza(ayse=1)) is None
+    assert k7_yontem_degisti(giris("yepyeni", yontem="password"), hafiza(ayse=1)) is None

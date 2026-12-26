@@ -68,7 +68,7 @@ def main(argumanlar: list[str] | None = None) -> int:
             ayristirici.error(f"dosya bulunamadı: {dosya}")
 
     if not secenek.baseline:
-        print("uyarı: --baseline yok, K3, K4, K5 ve K6 kuralları kapalı", file=sys.stderr)
+        print("uyarı: --baseline yok, yalnızca K1 ve K2 çalışıyor", file=sys.stderr)
     motor = Motor(olay for log in secenek.baseline for olay in olaylar(log))
 
     okunan = 0

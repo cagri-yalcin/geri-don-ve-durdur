@@ -29,7 +29,8 @@ Bu tablolar `python araclar/olc.py ornekler/saldiri_kart.log ornekler/saldiri_ge
 - **Kaçırılan saldırı yok:** kayıttaki beş saldırının beşi de yakalandı. Beş kayıt az sayıdadır ve kuralların yazıldığı senaryolardır; bu, gerçek hayattaki kaçırma oranı değildir.
 - **`elle-saldiri.log`** saldırının 26 Aralık 2026'da klavyeden, elle yapılan tekrarıdır. Beş yanlış parola iki dakikada denendi; ilk alarm, girişten 119 saniye önce çaldı.
 - **`yayilma.log`** K5 ve K6'nın kaydıdır: saldırgan girdikten 2 saniye sonra başka hesaba geçince K6, dördüncü hesapta K5 çalıyor.
-- **K5 ve K6 eklenince yanlış alarm artmadı:** saldırısız 20 günde sayı yine 5.
+- **K5, K6 ve K7 eklenince yanlış alarm artmadı:** saldırısız 20 günde sayı yine 5.
+- **K7 bu beş kayıtta susuyor**, çünkü `eski-vpn` hep yalnızca parolayla girerdi. Ofisten çalınmış parolayla giriş testinde ise çalan tek kural o.
 - **Yanlış alarmların beşi de K4'ten:** otelden bağlanan bir çalışan, gece geç ve sabah erken bağlanan iki çalışan. Hepsi "orta" önemdedir.
 - **Saldırısız günler üretilmiş örnek veridir.** Gerçek kurumda oran yeniden ölçülmelidir.
 - **Saldırganın girişine göre geçen süre**, denemelerin ne hızda yapıldığına bağlıdır. Sabit kalan sonuç, ilk alarmın ilk yanlış parolada çalmasıdır.

@@ -6,7 +6,7 @@ import sys
 from datetime import timedelta
 from pathlib import Path
 
-from yardimci import EV, OGLEN, YABANCI, giris
+from yardimci import EV, OFIS, OGLEN, YABANCI, giris, yanlis
 
 from tespit.motor import Motor
 
@@ -96,3 +96,17 @@ def test_alarm_veren_giris_profili_degistirmez():
     assert "203.0.113.0/24" not in motor.hafiza.profiller["ayse"].aglar
     motor.incele(giris(kaynak=EV))
     assert motor.hafiza.profiller["ayse"].son_giris == OGLEN
+
+
+def test_ofisten_calinmis_parolayla_giris():
+    """Ağ ve saat tanıdık, K1 ofise bakmıyor: bu girişi yalnızca K7 görür."""
+    motor = Motor([giris(kaynak=OFIS, zaman=OGLEN - timedelta(days=1))])
+    alarmlar = motor.incele(giris(kaynak=OFIS, yontem="password"))
+    assert [alarm.kural.split()[0] for alarm in alarmlar] == ["K7"]
+
+
+def test_hafiza_yanlis_denemelerle_sismez():
+    motor = Motor([giris(zaman=OGLEN - timedelta(days=1))])
+    for saat in range(200):
+        motor.incele(yanlis("root", YABANCI, OGLEN + timedelta(hours=saat)))
+    assert len(motor.hafiza.yanlislar["root"]) == 1
