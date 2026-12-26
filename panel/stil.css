@@ -1,0 +1,72 @@
+@font-face { font-family: Overpass; src: url(overpass.woff2) format("woff2"); font-weight: 100 900 }
+@font-face { font-family: "Overpass Mono"; src: url(overpass-mono.woff2) format("woff2"); font-weight: 300 700 }
+
+/* Kontrol odası ekranı: sıradan her şey gri, renk yalnızca alarmda. */
+:root {
+  --zemin: #cbd1d3;
+  --levha: #e3e7e7;
+  --boru: #87939a;
+  --murekkep: #18242b;
+  --soluk: #424f56;
+  --orta: #f3b70c;
+  --yuksek: #a80f22;
+}
+* { box-sizing: border-box; margin: 0 }
+body { background: var(--zemin); color: var(--murekkep); font: 400 1.125rem/1.5 Overpass, system-ui, sans-serif }
+header, main { max-width: 82rem; margin: 0 auto; padding: 0 2rem }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding-top: 1.25rem }
+h1 { font-size: 1.125rem; font-weight: 700 }
+h2 { font-size: 1.125rem; font-weight: 700; margin-bottom: 1rem }
+a { color: inherit }
+:focus-visible { outline: 3px solid var(--murekkep); outline-offset: 3px }
+#baglanti { color: var(--soluk) }
+#baglanti.kopuk { color: var(--yuksek); font-weight: 700 }
+
+#durum { margin: 2.5rem 0 3rem; min-height: 8.5rem }
+#cumle { font-size: clamp(2.2rem, 5.4vw, 4.25rem); font-weight: 800; line-height: 1.04; letter-spacing: -.02em; max-width: 21ch; text-wrap: balance }
+#ek { font-size: 1.4rem; margin-top: .8rem; max-width: 60ch }
+#durum.yuksek #cumle { color: var(--yuksek) }
+
+#hat { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr) }
+#hat li { display: grid; grid-template-rows: 3.4rem 3rem auto auto; align-content: start; position: relative }
+.canli { align-self: end; padding: 0 1rem .55rem 0; font-weight: 700; line-height: 1.25 }
+.boru { position: relative; height: 3rem }
+.boru::before { content: ""; position: absolute; inset: .85rem 0; background: var(--boru) }
+.boru svg { position: relative; display: block; width: 4.4rem; height: 3rem; fill: var(--levha); stroke: var(--murekkep); stroke-width: 3; stroke-linejoin: round }
+.ad { font-weight: 700; margin-top: .6rem; padding-right: 1rem; line-height: 1.25 }
+.gecmis { color: var(--soluk); padding-right: 1rem; line-height: 1.35; margin-top: .2rem }
+.fark { color: var(--murekkep); font-weight: 700 }
+li.orta .boru::before { background: var(--orta) }
+li.orta .boru svg { fill: var(--orta) }
+li.yuksek .boru::before { background: var(--yuksek) }
+li.yuksek .boru svg { fill: var(--yuksek) }
+
+section { margin-bottom: 3.25rem }
+#alarmlar { list-style: none; padding: 0; display: grid; gap: .5rem }
+#alarmlar details { background: var(--levha); border-left: .9rem solid var(--orta) }
+#alarmlar li.yuksek details { border-color: var(--yuksek) }
+summary { display: grid; grid-template-columns: 6.5rem 6rem minmax(12rem, 1.1fr) minmax(16rem, 1.4fr); gap: 1rem; padding: .8rem 1.1rem; cursor: pointer; align-items: baseline }
+summary::-webkit-details-marker { display: none }
+.saat, .kim { font-family: "Overpass Mono", monospace }
+.onem { font-weight: 700 }
+li.yuksek .onem { color: var(--yuksek) }
+.kural { font-weight: 700 }
+.ic { padding: 0 1.1rem 1.1rem; display: grid; gap: .7rem }
+pre { font: 400 .95rem/1.55 "Overpass Mono", monospace; background: #fff; padding: .8rem 1rem; overflow-x: auto }
+.yeni details { animation: geldi 1.6s ease-out }
+@keyframes geldi { 0%, 40% { background: #fff } }
+
+[hidden] { display: none !important }
+@media (prefers-reduced-motion: reduce) { .yeni details { animation: none } }
+@media (max-width: 56rem) {
+  header, main { padding-left: 1rem; padding-right: 1rem }
+  #hat { grid-template-columns: 1fr }
+  #hat li { grid-template-columns: 4.4rem 1fr; grid-template-rows: auto auto auto auto; column-gap: 1rem; padding-bottom: 1.4rem }
+  .boru { grid-row: 1 / 5; height: 100% }
+  .boru::before { inset: 0 1.35rem -1.4rem }
+  #hat li:last-child .boru::before { bottom: 0 }
+  .canli { padding: 0; align-self: start }
+  .ad { margin-top: 0 }
+  summary { grid-template-columns: auto auto 1fr }
+  .kural, .kim { grid-column: 1 / -1 }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geri Dön ve Durdur</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3l14 10V3L1 13z' fill='%2318242b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <h1>Geri Dön ve Durdur</h1>
+  <p id="baglanti">Bağlanıyor</p>
+</header>
+<main>
+  <div id="durum" role="status">
+    <p id="cumle">Alarm yok</p>
+    <p id="ek">Kimlik doğrulama logu izleniyor.</p>
+  </div>
+
+  <section aria-labelledby="hat-baslik">
+    <h2 id="hat-baslik">Saldırı nereye kadar geldi?</h2>
+    <ol id="hat"></ol>
+  </section>
+
+  <section aria-labelledby="alarm-baslik">
+    <h2 id="alarm-baslik">Alarmlar</h2>
+    <p id="bos">Henüz alarm yok.</p>
+    <ol id="alarmlar"></ol>
+  </section>
+</main>
+<script type="module" src="panel.js"></script>
+</body>
+</html>

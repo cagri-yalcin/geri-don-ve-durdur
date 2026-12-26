@@ -16,6 +16,7 @@ Bu depo o girişi kapalı bir lab'da yeniden canlandırır ve şu soruya cevap a
 | 2. Lab ortamı ve saldırı adımları | [`lab/docker-compose.yml`](lab/docker-compose.yml), [`docs/2-lab-ve-saldiri-adimlari.md`](docs/2-lab-ve-saldiri-adimlari.md) |
 | 3. Tasarım ve mimari diyagram | [`docs/3-tasarim.md`](docs/3-tasarim.md) |
 | 4. Tespit aracı ve testler | [`detector.py`](detector.py), [`tespit/`](tespit), [`tests/`](tests) |
+| Bonus: web paneli | [`panel.py`](panel.py), [`panel/`](panel) |
 | 5. Sonuç tablosu ve atlatma kayıtları | `docs/5-sonuclar.md`, [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md), [`kayitlar/`](kayitlar) |
 | 6. Final raporu ve sunum | `docs/7-final-raporu.pdf`, `docs/7-sunum.pdf` |
 
@@ -46,6 +47,17 @@ Canlı izleme, lab açıkken:
 python detector.py --baseline ornekler/gecmis.log --input lab/loglar/auth.log --follow --output alarmlar.jsonl
 ```
 
+## Canlı panel (bonus)
+
+Alarmları tarayıcıda, olayın hangi adımında çaldıklarıyla birlikte gösterir. Lab açıkken iki pencerede:
+
+```
+python detector.py --baseline ornekler/gecmis.log --input lab/loglar/auth.log --follow --output alarmlar.jsonl
+python panel.py alarmlar.jsonl
+```
+
+Sonra tarayıcıda <http://localhost:8000>. Panel yalnızca aynı bilgisayardan açılır. Hesap adını saldırgan seçtiği için ekrana her şey düz metin olarak basılır; ada yazılan kod çalışmaz.
+
 ## Kurallar
 
 | | Tür | ATT&CK | Ne zaman alarm verir |
@@ -71,4 +83,4 @@ Bütün saldırı adımları yalnızca bu lab'da, internete çıkışı olmayan 
 
 ## Yapay zekâ kullanımı
 
-Yönergenin izin verdiği biçimde Claude yardımcı olarak kullanıldı: lab dosyaları, araç iskeleti, örnek veri, testler ve belge taslakları onunla hazırlandı. Tespit kurallarını (`tespit/kurallar.py`) ben yazıyorum.
+Yönergenin izin verdiği biçimde Claude yardımcı olarak kullanıldı: lab dosyaları, araç iskeleti, web paneli, örnek veri, testler ve belge taslakları onunla hazırlandı. Tespit kurallarını (`tespit/kurallar.py`) ben yazıyorum.
