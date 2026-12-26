@@ -177,7 +177,7 @@ def test_k4_yanlis_parolaya_ve_gecmissiz_hesaba_calmaz():
     assert k4_alisilmadik_giris(giris("yepyeni", YABANCI), hafiza(ayse=1)) is None
 
 
-# ---------------------------------------------------------------- K5: tek adresten çok hesap (eşik)
+# ---------------------------------------------------------------- K5: çok hesaba parola denemesi (eşik)
 
 CALISANLAR = ("ayse", "burak", "elif", "mehmet", "zeynep")
 
