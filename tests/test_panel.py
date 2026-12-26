@@ -87,3 +87,27 @@ def test_canli_girisler_yarim_satiri_bekler(tmp_path):
 def test_tarayici_eski_sayfayi_saklamaz(adres, yol):
     with urlopen(adres[1] + yol) as cevap:
         assert cevap.headers.get_all("Cache-Control") == ["no-store"]
+
+
+README_SATIRLARI = {
+    "Colonial, 2021": "colonial-2021",
+    "Wrong passwords first": "olay-karti",
+    "Typed by hand": "elle",
+    "Attacker spreads": "yayilma",
+    "Microsoft, 2023 (sample data)": "microsoft-2023",
+    "Change Healthcare, 2024 (sample data)": "change-2024",
+    "Snowflake customers, 2024 (sample data)": "snowflake-2024",
+    "An ordinary day, no attack": "siradan-gun",
+}
+
+
+@pytest.mark.parametrize(("baslik", "ad"), README_SATIRLARI.items())
+def test_readme_tablosu_gercek_sonucu_yazar(baslik, ad):
+    satirlar = (KOK / "README.md").read_text(encoding="utf-8").splitlines()
+    satir = next(s for s in satirlar if s.startswith(f"| {baslik} |") and s.count("|") == 9)
+    yazan = {f"K{no}": renk.strip() for no, renk in enumerate(satir.split("|")[2:9], 1) if renk.strip()}
+    calan = {}
+    for alarm in (alarm for adim in senaryo(ad) for alarm in adim["alarmlar"]):
+        kural = alarm["kural"][:2]
+        calan[kural] = "🔴" if alarm["onem"] == "yüksek" or calan.get(kural) == "🔴" else "🟡"
+    assert yazan == calan

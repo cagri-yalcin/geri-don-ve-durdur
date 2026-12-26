@@ -78,16 +78,16 @@ Every alert is one line of JSON with time, source, rule, ATT&CK ID, severity and
 
 | Scenario | K1 | K2 | K3 | K4 | K5 | K6 | K7 |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Colonial, 2021 | 🔴 | | 🔴 | 🟡 | | | |
-| Wrong passwords first | 🔴 | 🔴 | 🔴 | 🟡 | | | |
+| Colonial, 2021 | 🔴 | | 🔴 | 🔴 | | | |
+| Wrong passwords first | 🔴 | 🔴 | 🔴 | 🔴 | | | |
 | Typed by hand | 🔴 | 🔴 | 🔴 | 🟡 | | | |
-| Attacker spreads | 🔴 | | 🔴 | 🟡 | 🟡 | 🟡 | |
+| Attacker spreads | 🔴 | | 🔴 | 🔴 | 🟡 | 🟡 | |
 | Microsoft, 2023 (sample data) | 🔴 | | 🔴 | 🟡 | | | |
 | Change Healthcare, 2024 (sample data) | 🔴 | | | 🟡 | | | 🔴 |
 | Snowflake customers, 2024 (sample data) | 🔴 | | | 🟡 | | 🔴 | 🔴 |
 | An ordinary day, no attack | | | | 🟡 | | | |
 
-🔴 high, 🟡 medium. The last row is a false alert, and it stays medium.
+🔴 high, 🟡 medium. K4 turns high when both the network and the hour are new; the scripted attacks ran at night. The last row is a false alert, and it stays medium.
 
 **How early?**
 
