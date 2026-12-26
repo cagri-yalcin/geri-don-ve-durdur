@@ -9,6 +9,7 @@ Lab'ın 26 Aralık 2026 tarihli iki çalışmasının ham kayıtları.
 | `elle-saldiri.log` | log sunucusunun topladığı kimlik doğrulama logu |
 | `elle-saldiri.pcap` | sunucunun gördüğü SSH trafiği |
 | `elle-alarmlar.jsonl` | aracın bu çalışmada canlı ürettiği alarmlar |
+| `ekran/4-elle-saldirgan-girdi.png` | panelin o andaki görüntüsü, üst şeridi kırpıldı |
 
 **Betikle oynatılan saldırı.** Aynı adımlar, altı yanlış parolayla.
 
@@ -16,6 +17,6 @@ Lab'ın 26 Aralık 2026 tarihli iki çalışmasının ham kayıtları.
 |---|---|
 | `lab-saldiri.log`, `lab-saldiri.pcap`, `lab-alarmlar.jsonl` | yukarıdaki üç kaydın betikli hâli |
 | `ag-kapali.txt` | saldırgan makinesinin yönlendirme tablosu: `default` satırı yok |
-| `ekran/` | bu çalışma sırasında panelin görüntüleri |
+| `ekran/` 1-3 | bu çalışma sırasında panelin görüntüleri |
 
 `ornekler/` klasöründeki `saldiri_kart.log` ve `saldiri_gercek.log` da aynı lab'da betikle üretildi; testler onları kullanır.
