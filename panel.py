@@ -31,6 +31,9 @@ SENARYOLAR = {
     "colonial-2021": (KOK / "ornekler" / "saldiri_gercek.log", None),
     "yayilma": (KOK / "kayitlar" / "yayilma.log", None),
     "elle": (KOK / "kayitlar" / "elle-saldiri.log", None),
+    "change-2024": (KOK / "ornekler" / "olay_change_2024.log", None),
+    "microsoft-2023": (KOK / "ornekler" / "olay_microsoft_2023.log", None),
+    "snowflake-2024": (KOK / "ornekler" / "olay_snowflake_2024.log", None),
 }
 
 

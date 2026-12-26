@@ -59,6 +59,9 @@ def test_elle_yapilan_saldiri_ayni_alarmlari_verir(adres):
         ("olay-karti", {"K1", "K2", "K3", "K4"}),
         ("colonial-2021", {"K1", "K3", "K4"}),
         ("yayilma", {"K1", "K3", "K4", "K5", "K6"}),
+        ("microsoft-2023", {"K1", "K3", "K4"}),
+        ("change-2024", {"K1", "K4"}),
+        ("snowflake-2024", {"K1", "K4", "K6"}),
     ],
 )
 def test_senaryolarda_calan_kurallar(ad, kurallar):

@@ -64,7 +64,7 @@ python panel.py alarmlar.jsonl
 
 Sonra tarayıcıda <http://localhost:8000>. Her alarmda ne yapılacağı da yazar, alarmlar JSON olarak indirilebilir.
 
-**Lab olmadan denemek için** yalnızca paneli aç ve "Kayıtlı senaryolar"dan birini seç: sıradan bir gün, olay kartındaki hâli, 2021'deki hâli, yayılan saldırgan ve elle yapılan saldırı. Log araçtan yeniden geçer, sıradaki girişe geri sayılır. Ekranda kayıt olduğu yazar.
+**Lab olmadan denemek için** yalnızca paneli aç ve "Kayıtlı senaryolar"dan birini seç: sıradan bir gün, olay kartındaki hâli, 2021'deki hâli, yayılan saldırgan ve elle yapılan saldırı. Altında Colonial'a benzeyen üç gerçek olay da var: Microsoft 2023, Change Healthcare 2024 ve Snowflake müşterileri 2024 ([`docs/8-dunyadan-olaylar.md`](docs/8-dunyadan-olaylar.md)). Onlar olaya göre üretilmiş örnek veridir. Log araçtan yeniden geçer, sıradaki girişe geri sayılır. Ekranda kayıt olduğu yazar.
 
 Panel yalnızca aynı bilgisayardan açılır. Hesap adını saldırgan seçtiği için ekrana her şey düz metin olarak basılır; ada yazılan kod çalışmaz.
 

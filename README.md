@@ -15,7 +15,7 @@ On 29 April 2021 someone logged in to Colonial Pipeline's network with a VPN acc
 This project rebuilds that login in a closed lab and answers one question: **if I had been there that day, which trace would have told me, and how early?**
 
 <p align="center"><img src="gorseller/demo.gif" alt="The panel during a recorded attack: the first alert arrives on the first wrong password, then the panel turns red when the attacker gets in" width="820"></p>
-<p align="center"><sub>A recorded lab attack, played 1.5× faster. The panel says so on screen. <a href="kayitlar/ekran/panel-senaryolar.mp4">Full video, all five scenarios</a></sub></p>
+<p align="center"><sub>A recorded lab attack, played 1.5× faster. The panel says so on screen. <a href="kayitlar/ekran/panel-senaryolar.mp4">Full video, five recorded scenarios</a></sub></p>
 
 > ### 🇹🇷 Türkçe özet
 > 2021'deki Colonial Pipeline saldırısının ilk adımını kapalı bir lab'da yeniden canlandıran ve yakalayan bir araç. Saldırganın parolası doğruydu; araç bu yüzden parolaya değil, hesabın davranışına bakıyor: Tek adımla mı girildi? Öncesinde yanlış denemeler var mı? Hesap aylardır boş muydu? Yer ve saat tanıdık mı? Unityverse Academy bireysel bitirme projesi. Ayrıntılı Türkçe anlatım: [README.tr.md](README.tr.md).
@@ -44,7 +44,7 @@ No Docker needed. Python 3.10 or newer is enough:
 python panel.py alarmlar.jsonl
 ```
 
-Open <http://localhost:8000> and press **Hepsini sırayla oynat** (play all). Five recorded scenarios run through the real detector, with a countdown to every next login.
+Open <http://localhost:8000> and press **Hepsini sırayla oynat** (play all). Eight scenarios run through the real detector: five recordings and three modelled on real breaches, with a countdown to every next login.
 
 Prefer the terminal?
 
@@ -52,7 +52,7 @@ Prefer the terminal?
 python detector.py --baseline ornekler/gecmis.log --input ornekler/saldiri_kart.log
 ```
 
-<p align="center"><img src="gorseller/panel-ana-sayfa.png" alt="The panel's calm start page with the live login strip and five recorded scenarios" width="820"></p>
+<p align="center"><img src="gorseller/panel-ana-sayfa.png" alt="The panel's calm start page with the live login strip and the scenario cards" width="820"></p>
 
 ## The six rules
 
@@ -81,6 +81,18 @@ Every alert is one line of JSON with time, source, rule, ATT&CK ID, severity and
 | 20 days without an attack | | 5 false alerts in 281 logins, none high | K4 |
 
 The seconds depend on how fast someone types. What stays the same: the first alert comes with the first wrong password. Adding K5 and K6 did not add a single false alert. Five recordings are few, and the rules were written for these scenarios, so this is not a real-world detection rate. The 20 quiet days are generated sample data. Full tables: [`docs/5-sonuclar.md`](docs/5-sonuclar.md).
+
+## Colonial was not the only one
+
+Three later breaches started the same way: a password, and no second factor. Their login patterns are replayed as sample data, with **no change to the rules**.
+
+| Breach | What the sources describe | What fires | What it shows |
+|---|---|---|---|
+| **Microsoft, 2023** | A few guesses on a few accounts, then a legacy test account without MFA ([Microsoft](https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/)) | K3, then K1 K3 K4 | The counting rules stay silent. The dormant account gives it away |
+| **Change Healthcare, 2024** | Stolen credentials on a remote access portal without MFA ([testimony](https://docs.house.gov/meetings/IF/IF02/20240501/117242/HHRG-118-IF02-Wstate-WittyS-20240501-U5.pdf)) | K1 K4 | With an account in daily use, K1 is the only high alert |
+| **Snowflake customers, 2024** | Stolen credentials on accounts without MFA, about 165 organisations notified ([Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion)) | K1 K4 K6 | Not one wrong password. K6 links the accounts |
+
+K1 fires in all three. Names, addresses, times and counts are invented, and two of these breaches happened in the cloud, not over SSH: [`docs/8-dunyadan-olaylar.md`](docs/8-dunyadan-olaylar.md) (Turkish).
 
 ## How it fits together
 

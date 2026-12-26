@@ -84,11 +84,12 @@ button:hover { background: #fff }
 #giris-bos { color: var(--soluk); margin-top: .4rem }
 .kim { overflow-wrap: anywhere }
 
-#senaryo-listesi { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem }
-#senaryo-listesi button { width: 100%; height: 100%; text-align: left; display: flex; flex-direction: column; gap: .4rem; font-weight: 400; line-height: 1.4; border-width: 0 0 0 .5rem; border-color: var(--boru); padding: 1rem 1.1rem }
-#senaryo-listesi button:hover { border-color: var(--murekkep) }
-#senaryo-listesi strong { font-size: 1.3rem; line-height: 1.2 }
-#senaryo-listesi small { font-size: .95rem; color: var(--soluk); margin-top: auto }
+#dunya-baslik { margin: 1.6rem 0 .75rem; font-size: 1.15rem }
+.senaryolar { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem }
+.senaryolar button { width: 100%; height: 100%; text-align: left; display: flex; flex-direction: column; gap: .4rem; font-weight: 400; line-height: 1.4; border-width: 0 0 0 .5rem; border-color: var(--boru); padding: 1rem 1.1rem }
+.senaryolar button:hover { border-color: var(--murekkep) }
+.senaryolar strong { font-size: 1.3rem; line-height: 1.2 }
+.senaryolar small { font-size: .95rem; color: var(--soluk); margin-top: auto }
 
 [hidden] { display: none !important }
 @media (prefers-reduced-motion: reduce) { .yeni details { animation: none } }

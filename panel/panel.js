@@ -26,6 +26,12 @@ const SENARYOLAR = [
   { ad: "yayilma", baslik: "Saldırgan yayılıyor", ne: "İçeri girdikten sonra aynı adresten çalışan hesaplarını deniyor.", tur: "Lab kaydı, betikle.", sure: 15 },
   { ad: "elle", baslik: "Elle yapılan saldırı", ne: "Parolalar klavyeden girildi, 26 Aralık 2026.", tur: "Lab kaydı.", sure: 31 },
 ];
+// Yalnızca girişin biçimi kaynaklardan; adlar, adresler ve saatler uydurma (docs/8-dunyadan-olaylar.md)
+const DUNYADAN = [
+  { ad: "microsoft-2023", baslik: "Microsoft, 2023", ne: "Birkaç hesapta tek tük deneme, sonra MFA'sız eski bir test hesabına giriş.", tur: "Olaya göre üretilmiş örnek veri.", sure: 18 },
+  { ad: "change-2024", baslik: "Change Healthcare, 2024", ne: "Çalınmış parola, MFA'sız uzaktan erişim. Hesap bu kez uyumuyor, kullanımda.", tur: "Olaya göre üretilmiş örnek veri.", sure: 14 },
+  { ad: "snowflake-2024", baslik: "Snowflake müşterileri, 2024", ne: "Çalınmış parolalarla birçok hesaba, her birine ilk seferde giriş.", tur: "Olaya göre üretilmiş örnek veri.", sure: 14 },
+];
 const YENI = 10 * 60 * 1000; // bundan eski alarm, sayfa açıldığında geçmiş olay sayılır
 const PENCERE = 10 * 60 * 1000; // canlı akışta görünen süre
 
@@ -296,7 +302,7 @@ async function oynatListe(liste) {
 
 // ---------------------------------------------------------------- düğmeler
 
-bul("senaryo-listesi").append(...SENARYOLAR.map((secilen) => {
+const kart = (secilen) => {
   const li = yap("li");
   const dugme = yap("button");
   dugme.type = "button";
@@ -304,8 +310,10 @@ bul("senaryo-listesi").append(...SENARYOLAR.map((secilen) => {
   dugme.addEventListener("click", () => oynatListe([secilen]));
   li.append(dugme);
   return li;
-}));
-bul("hepsi").addEventListener("click", () => oynatListe(SENARYOLAR));
+};
+bul("senaryo-listesi").append(...SENARYOLAR.map(kart));
+bul("dunya-listesi").append(...DUNYADAN.map(kart));
+bul("hepsi").addEventListener("click", () => oynatListe([...SENARYOLAR, ...DUNYADAN]));
 bul("don").addEventListener("click", canli);
 bul("indir").addEventListener("click", () => {
   const bag = yap("a");

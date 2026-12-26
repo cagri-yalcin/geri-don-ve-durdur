@@ -6,7 +6,7 @@
 <title>Geri Dön ve Durdur</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3l14 10V3L1 13z' fill='%2318242b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="stil.css?6">
+<link rel="stylesheet" href="stil.css?7">
 </head>
 <body>
 <header>
@@ -45,11 +45,16 @@
       <p>Lab kapalıyken de çalışır. Araç, logu o anda yeniden inceler.</p>
       <button id="hepsi" type="button">Hepsini sırayla oynat</button>
     </div>
-    <ul id="senaryo-listesi"></ul>
+    <ul id="senaryo-listesi" class="senaryolar"></ul>
+    <h3 id="dunya-baslik">Dünyadan benzer olaylar</h3>
+    <ul id="dunya-listesi" class="senaryolar" aria-labelledby="dunya-baslik"></ul>
   </section>
 
   <section id="hat-bolumu" aria-labelledby="hat-baslik">
-    <h2 id="hat-baslik">Saldırı nereye kadar geldi?</h2>
+    <div class="baslik">
+      <h2 id="hat-baslik">Saldırı nereye kadar geldi?</h2>
+      <p>Alttaki tarihler Colonial'ın takvimi.</p>
+    </div>
     <ol id="hat"></ol>
   </section>
 
@@ -62,6 +67,6 @@
     <ol id="alarmlar"></ol>
   </section>
 </main>
-<script type="module" src="panel.js?6"></script>
+<script type="module" src="panel.js?7"></script>
 </body>
 </html>
