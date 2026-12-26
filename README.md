@@ -12,7 +12,7 @@ Bu depo o girişi kapalı bir lab'da yeniden canlandırır ve şu soruya cevap a
 
 | Yönerge | Dosya |
 |---|---|
-| 1. Olay analizi ve ATT&CK haritası (Ek A) | `docs/1-olay-analizi.pdf` |
+| 1. Olay analizi ve ATT&CK haritası (Ek A) | [`docs/1-olay-analizi.pdf`](docs/1-olay-analizi.pdf) |
 | 2. Lab ortamı ve saldırı adımları | [`lab/docker-compose.yml`](lab/docker-compose.yml), [`docs/2-lab-ve-saldiri-adimlari.md`](docs/2-lab-ve-saldiri-adimlari.md) |
 | 3. Tasarım ve mimari diyagram | [`docs/3-tasarim.md`](docs/3-tasarim.md) |
 | 4. Tespit aracı ve testler | [`detector.py`](detector.py), [`tespit/`](tespit), [`tests/`](tests) |
