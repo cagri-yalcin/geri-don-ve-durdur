@@ -30,8 +30,9 @@ def test_dosya_henuz_yoksa_bos_doner(adres):
 
 def test_alarmlari_oldugu_gibi_verir(adres):
     dosya, kok, _ = adres
-    dosya.write_text('{"onem": "yüksek"}\n', encoding="utf-8")
-    assert oku(kok + "/alarmlar") == '{"onem": "yüksek"}\n'
+    metin = '{"onem": "yüksek"}\r\n'  # Windows'ta satır sonu iki karakter
+    dosya.write_bytes(metin.encode("utf-8"))
+    assert oku(kok + "/alarmlar") == metin
 
 
 def test_sayfayi_verir(adres):
