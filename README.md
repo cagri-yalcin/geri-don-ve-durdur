@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/lab-no%20internet%20access-f3b70c" alt="The lab has no internet access">
 </p>
 
-<p align="center"><b><a href="#quick-start">Quick start</a> · <a href="#the-seven-rules">Rules</a> · <a href="#results">Results</a> · <a href="#the-lab">Lab</a> · <a href="README.tr.md">Türkçe README</a></b></p>
+<p align="center"><b><a href="#-türkçe-özet">🇹🇷 Türkçe özet</a> · <a href="#quick-start">Quick start</a> · <a href="#the-seven-rules">Rules</a> · <a href="#results">Results</a> · <a href="#the-lab">Lab</a> · <a href="README.tr.md">Türkçe README</a></b></p>
 
 On 29 April 2021 someone logged in to Colonial Pipeline's network with a VPN account that was no longer in use. The password was correct. Nobody asked for a second factor, and nobody noticed. Eight days later there was a ransom note on a screen, and a pipeline carrying almost half of the US East Coast's fuel was shut down.
 
@@ -19,8 +19,23 @@ This project rebuilds that login in a closed lab and answers one question: **if 
 <p align="center"><img src="gorseller/demo.gif" alt="The panel during a recorded attack: the first alert arrives on the first wrong password, then the panel turns red when the attacker gets in" width="820"></p>
 <p align="center"><sub>A recorded lab attack, played 1.5× faster. The panel says so on screen. <a href="kayitlar/ekran/panel-senaryolar.mp4">Full video, five recorded scenarios</a></sub></p>
 
-> ### 🇹🇷 Türkçe özet
-> 2021'deki Colonial Pipeline saldırısının ilk adımını kapalı bir lab'da yeniden canlandıran ve yakalayan bir araç. Saldırganın parolası doğruydu; araç bu yüzden parolaya değil, hesabın davranışına bakıyor: Tek adımla mı girildi? Öncesinde yanlış denemeler var mı? Hesap aylardır boş muydu? Yer ve saat tanıdık mı? Unityverse Academy bireysel bitirme projesi. Ayrıntılı Türkçe anlatım: [README.tr.md](README.tr.md).
+## 🇹🇷 Türkçe özet
+
+**Ne?** 2021 Colonial Pipeline saldırısının ilk adımını — kapatılmamış, MFA'sız, atıl bir uzaktan erişim hesabıyla yapılan girişi — kapalı bir Docker lab'da yeniden canlandıran ve yakalayan bir tespit aracı. Unityverse Academy bireysel bitirme projesi, Olay 5.
+
+**Neden davranışa bakıyor?** Saldırganın parolası doğruydu, ikinci adım sorulmadı; parolayı kontrol eden bir araç bu olayı göremezdi. Bu yüzden araç hesabın davranışına bakıyor ve her girişe yedi soru soruyor:
+
+> **K1** MFA'sız parola · **K2** yanlışlardan sonra doğru · **K3** uyuyan hesap · **K4** alışılmadık giriş · **K5** çok hesaba parola denemesi · **K6** şüpheli adres yayılıyor · **K7** yöntem değişti
+
+**Neler var?** Komut satırı aracı (`detector.py`), kapalı lab (Docker, internete çıkışsız), iki işletim sisteminde otomatik testler, 8 senaryolu canlı web paneli, Sigma kuralları ve ATT&CK Navigator katmanı.
+
+**Atlatma öz testi.** Aracı kendim izin verilen tekniklerle denedim: yavaşlatma K2'yi atlattı ama K3 tuttu; kaynak IP değiştirme K5 ve K6'yı atlattı, bunun üzerine K5'i adresten bağımsız yaptım. Ayrıntı: [`docs/6-atlatma-kaydi.md`](docs/6-atlatma-kaydi.md).
+
+**Diğer dört olay.** Log4Shell, Equifax, Heartbleed ve Mirai için — zafiyetli ortam kurup saldırı çalıştırmadan — savunmacı analiz: [`docs/9-diger-olaylar-analizi.md`](docs/9-diger-olaylar-analizi.md).
+
+**Sonuç.** Saldırı ilk yanlış parolada, saldırgan daha içeri girmeden yakalanıyor; 2021'deki gibi parola ilk seferde doğruysa ilk girişte. Saldırısız 20 günde 5 yanlış alarm, hiçbiri yüksek önemde değil.
+
+Tam Türkçe anlatım: **[README.tr.md](README.tr.md)**.
 
 ## Demo
 
