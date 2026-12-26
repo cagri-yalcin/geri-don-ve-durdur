@@ -1,7 +1,7 @@
 """Geri Dön ve Durdur: uzaktan erişim loglarında Colonial Pipeline izlerini arar.
 
 python detector.py --baseline ornekler/gecmis.log --input ornekler/saldiri_kart.log
-python detector.py --baseline ornekler/gecmis.log --input lab/loglar/auth.log --follow --output alarmlar.jsonl
+python detector.py --baseline ornekler/gecmis.log ornekler/temiz.log --input lab/loglar/auth.log --follow
 """
 
 from __future__ import annotations
@@ -47,7 +47,12 @@ def main(argumanlar: list[str] | None = None) -> int:
     )
     ayristirici.add_argument("--input", required=True, type=Path, metavar="LOG", help="incelenecek log")
     ayristirici.add_argument(
-        "--baseline", type=Path, metavar="LOG", help="geçmiş log; hesapların alışkanlıkları buradan öğrenilir"
+        "--baseline",
+        type=Path,
+        nargs="+",
+        default=[],
+        metavar="LOG",
+        help="geçmiş loglar, eskiden yeniye; hesapların alışkanlıkları buradan öğrenilir",
     )
     ayristirici.add_argument("--follow", action="store_true", help="dosyanın sonunda durma, yeni satırları bekle")
     ayristirici.add_argument(
@@ -58,13 +63,13 @@ def main(argumanlar: list[str] | None = None) -> int:
     for akis in (sys.stdout, sys.stderr):
         if hasattr(akis, "reconfigure"):
             akis.reconfigure(encoding="utf-8")  # Windows'ta Türkçe karakterler bozulmasın
-    for dosya in (secenek.input, secenek.baseline):
-        if dosya is not None and not dosya.is_file():
+    for dosya in (secenek.input, *secenek.baseline):
+        if not dosya.is_file():
             ayristirici.error(f"dosya bulunamadı: {dosya}")
 
-    if secenek.baseline is None:
+    if not secenek.baseline:
         print("uyarı: --baseline yok, K3 ve K4 kuralları kapalı", file=sys.stderr)
-    motor = Motor(olaylar(secenek.baseline) if secenek.baseline else ())
+    motor = Motor(olay for log in secenek.baseline for olay in olaylar(log))
 
     okunan = 0
     cikti = secenek.output.open("w", encoding="utf-8") if secenek.output else sys.stdout

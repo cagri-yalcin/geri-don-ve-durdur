@@ -37,14 +37,14 @@ python detector.py --baseline ornekler/gecmis.log --input ornekler/saldiri_kart.
 | Seçenek | Ne yapar |
 |---|---|
 | `--input LOG` | incelenecek sshd logu |
-| `--baseline LOG` | geçmiş log; hesapların alışkanlıkları buradan öğrenilir. Verilmezse K3 ve K4 çalışmaz |
+| `--baseline LOG ...` | geçmiş loglar, eskiden yeniye; hesapların alışkanlıkları buradan öğrenilir. Verilmezse K3 ve K4 çalışmaz |
 | `--follow` | dosyanın sonunda durmaz, yeni satırları bekler (canlı izleme) |
 | `--output DOSYA` | JSON alarmları dosyaya yazar, ekranda kısa özet gösterir |
 
-Canlı izleme, lab açıkken:
+Canlı izleme, lab açıkken. Geçmiş, 20 Aralık'a kadar uzansın diye iki log birden verilir:
 
 ```
-python detector.py --baseline ornekler/gecmis.log --input lab/loglar/auth.log --follow --output alarmlar.jsonl
+python detector.py --baseline ornekler/gecmis.log ornekler/temiz.log --input lab/loglar/auth.log --follow --output alarmlar.jsonl
 ```
 
 ## Canlı panel (bonus)
@@ -52,7 +52,7 @@ python detector.py --baseline ornekler/gecmis.log --input lab/loglar/auth.log --
 Alarmları tarayıcıda, olayın hangi adımında çaldıklarıyla birlikte gösterir. Lab açıkken iki pencerede:
 
 ```
-python detector.py --baseline ornekler/gecmis.log --input lab/loglar/auth.log --follow --output alarmlar.jsonl
+python detector.py --baseline ornekler/gecmis.log ornekler/temiz.log --input lab/loglar/auth.log --follow --output alarmlar.jsonl
 python panel.py alarmlar.jsonl
 ```
 

@@ -21,7 +21,7 @@ jobs:
         working-directory: lab
         run: |
           sleep 3
-          docker compose exec -T calisan bash /istemci/calisanlar.sh
+          docker compose exec -T calisan bash /istemci/calisanlar.sh hepsi
           docker compose exec -T saldirgan bash /istemci/saldiri.sh kart
           docker compose exec -T saldirgan bash /istemci/saldiri.sh gercek
           sleep 2

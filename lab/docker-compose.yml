@@ -3,7 +3,7 @@
 #   docker compose up -d --build
 #
 # Üç ağın üçü de "internal": konteynerlerin internete çıkış yolu yoktur.
-# IP adresleri belgeler için ayrılmış bloklardan seçildi (RFC 5737), kimseye ait değildir.
+# Çalışanın ve saldırganın adresleri belgeler için ayrılmış bloklardan (RFC 5737), kimseye ait değildir.
 name: geri-don-lab
 
 services:

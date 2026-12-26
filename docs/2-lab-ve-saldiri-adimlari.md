@@ -20,7 +20,7 @@ flowchart LR
 | `calisan` | sıradan çalışan girişleri | `ev` 198.51.100.0/24 |
 | `saldirgan` | sıradan bir SSH istemcisi, başka araç yok | `dis` 203.0.113.0/24 |
 
-**Dışarıya kapalı.** Üç ağ da `internal`: makinelerin varsayılan ağ geçidi yoktur, internete paket gönderemezler. Adresler belgeler için ayrılmış bloklardandır (RFC 5737), kimseye ait değildir. Hepsi Ubuntu 24.04 imajından çıkar; zararlı yazılım ya da exploit içermez.
+**Dışarıya kapalı.** Üç ağ da `internal`: makinelerin varsayılan ağ geçidi yoktur, internete paket gönderemezler. Çalışanın ve saldırganın adresleri belgeler için ayrılmış bloklardandır (RFC 5737), kimseye ait değildir. Hepsi Ubuntu 24.04 imajından çıkar; zararlı yazılım ya da exploit içermez.
 
 **İki tür hesap var:**
 
@@ -44,13 +44,15 @@ docker compose exec saldirgan ip route
 
 Çıktıda yalnızca `203.0.113.0/24` görünür, `default` satırı yoktur.
 
-## Önce sıradan bir gün
+## Önce sıradan trafik
 
 ```powershell
 docker compose exec calisan bash /istemci/calisanlar.sh
 ```
 
-Altı çalışan bağlanır, Ayşe parolasını iki kez yanlış yazar.
+O saatte mesaide olan çalışanlar bağlanır: gündüz altı kişi, gece yalnızca nöbetçi. Nöbetçi önce parolasını iki kez yanlış yazar. Bu trafikte alarm çalmamalı.
+
+Sonuna `hepsi` yazılırsa saate bakmadan altısı da bağlanır. Gece denenirse K4 çalar, çünkü bu kişiler o saatte hiç bağlanmamıştır; aracın yanlış alarmını görmek için iyi bir yol.
 
 ## Saldırı, elle
 
